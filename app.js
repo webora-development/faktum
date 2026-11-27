@@ -128,7 +128,7 @@ function streakInfo() {
   const msg = doneToday()
     ? `🔥 ${n} ${n === 1 ? "Tag" : "Tage"} am Stück · Rekord ${s.best}`
     : n ? `Noch nicht gelernt heute – sonst reißt deine Serie von ${n} Tagen`
-    : "Lies den Fakt des Tages und tippe „Gelernt“, um eine Serie zu starten";
+    : "Lerne den Fakt des Tages oder schaffe die Mythos-Runde, um eine Serie zu starten";
   toast(msg);
   if (!doneToday()) { showView("feed"); if (activeCat !== "alle") { activeCat = "alle"; renderStories(); resetFeed(); } }
 }
@@ -291,86 +291,147 @@ function showView(view) {
   window.scrollTo({ top: 0 });
 }
 
-// ---------- Mythos oder Fakt? ----------
-// Aussagen in myths.json; je Aussage merkt sich das Handy, ob richtig geraten wurde.
+// ---------- Mythos oder Fakt? (Tagesrunde) ----------
+// Jeden Tag eine Runde mit 5 Aussagen, um Mitternacht kommt eine neue.
+// faktum-myths: { id: true|false } – letzte Antwort je Aussage (für die Auswahl)
+// faktum-myth-stats: { answered, right } – Gesamtstatistik über alle Runden
+// faktum-myth-round: { date, ids, answers: { id: true|false } } – die Runde von heute
+const ROUND_SIZE = 5;
 let MYTHS = null;
-let mythQueue = [];
-let mythCurrent = null;
-const mythState = () => store.get("faktum-myths", {}); // { id: true|false }
+const mythSeen = () => store.get("faktum-myths", {});
+const mythStats = () => {
+  let s = store.get("faktum-myth-stats", null);
+  if (!s) { // einmalig aus den bisherigen Antworten übernehmen
+    const seen = Object.values(mythSeen());
+    s = { answered: seen.length, right: seen.filter(Boolean).length };
+    store.set("faktum-myth-stats", s);
+  }
+  return s;
+};
+
+// Auswahl: Neues von heute, dann nie Gesehenes, dann früher falsch Beantwortetes (Wiederholung), dann der Rest
+function buildRound() {
+  const seen = mythSeen();
+  const groups = [
+    MYTHS.filter((m) => m.added === TODAY && !(m.id in seen)),
+    MYTHS.filter((m) => m.added !== TODAY && !(m.id in seen)),
+    MYTHS.filter((m) => seen[m.id] === false),
+    MYTHS.filter((m) => seen[m.id] === true),
+  ];
+  const ids = groups.flatMap(shuffle).map((m) => m.id).slice(0, ROUND_SIZE);
+  const round = { date: TODAY, ids, answers: {} };
+  store.set("faktum-myth-round", round);
+  return round;
+}
+const getRound = () => {
+  const r = store.get("faktum-myth-round", null);
+  return r && r.date === TODAY ? r : buildRound();
+};
 
 async function startMyths() {
   if (!MYTHS) {
     try { MYTHS = await (await fetch("myths.json", { cache: "no-cache" })).json(); } catch { MYTHS = []; }
   }
-  if (mythCurrent && !mythCurrent.answered) return renderMythStats(); // laufende Frage behalten
-  const done = mythState();
-  const open = MYTHS.filter((m) => !(m.id in done));
-  mythQueue = [...shuffle(open.filter((m) => m.added === TODAY)), ...shuffle(open.filter((m) => m.added !== TODAY))]; // Neues von heute zuerst
-  nextMyth();
+  if (!MYTHS.length) { $("#myth-stage").innerHTML = `<p class="empty">Gerade keine Verbindung. Versuch es gleich nochmal.</p>`; return; }
+  renderMyth();
 }
 
-function renderMythStats() {
-  const s = mythState(), ids = Object.keys(s).filter((id) => MYTHS.some((m) => m.id === id));
-  const right = ids.filter((id) => s[id]).length;
-  $("#myth-score").textContent = ids.length ? `${right} von ${ids.length} richtig` : "";
-  $("#myth-progress").style.width = `${MYTHS.length ? (ids.length / MYTHS.length) * 100 : 0}%`;
+function renderMythStats(round) {
+  const done = Object.keys(round.answers).length;
+  const right = Object.values(round.answers).filter(Boolean).length;
+  const s = mythStats();
+  $("#myth-score").innerHTML = done ? `Heute <b>${right} von ${done}</b> richtig` : `Heute <b>${round.ids.length} Aussagen</b>`;
+  $("#myth-total").textContent = s.answered ? `Insgesamt ${fmt(s.right)} von ${fmt(s.answered)} richtig (${Math.round((s.right / s.answered) * 100)} %)` : "Fünf Aussagen pro Tag – um Mitternacht kommt eine neue Runde.";
+  $("#myth-progress").innerHTML = round.ids
+    .map((id, i) => `<span class="${id in round.answers ? (round.answers[id] ? "ok" : "bad") : i === done ? "now" : ""}"></span>`)
+    .join("");
 }
 
-function nextMyth() {
-  renderMythStats();
-  const m = mythQueue.shift();
-  mythCurrent = m ? { m, answered: false } : null;
-  const stage = $("#myth-stage");
-  if (!m) {
-    const s = mythState(), right = Object.values(s).filter(Boolean).length;
-    stage.innerHTML = MYTHS.length ? `
-      <div class="feed-end">
-        <div class="check">✓</div>
-        <b>Alle ${MYTHS.length} Aussagen geschafft</b>
-        <p>${right} davon hast du richtig eingeschätzt. Bald kommen neue dazu.</p>
-        <button class="again myth-reset">Nochmal von vorn</button>
-      </div>` : `<p class="empty">Gerade keine Verbindung. Versuch es gleich nochmal.</p>`;
-    return;
-  }
+// Die Seite zeigt immer den Stand der Runde: offene Frage, aufgelöste Frage oder Abschluss
+let mythReveal = null; // id der gerade aufgelösten Aussage (bis „Weiter“)
+function renderMyth() {
+  const round = getRound();
+  renderMythStats(round);
+  const openId = mythReveal || round.ids.find((id) => !(id in round.answers));
+  if (!openId) return renderRoundEnd(round);
+  const m = MYTHS.find((x) => x.id === openId);
+  if (!m) { round.answers[openId] = true; store.set("faktum-myth-round", round); return renderMyth(); } // Eintrag verschwunden
   const c = CATS[m.cat] || CATS.alltag;
-  stage.innerHTML = `
+  const answered = openId in round.answers;
+  const right = round.answers[openId];
+  const pos = round.ids.indexOf(openId) + 1;
+  $("#myth-stage").innerHTML = `
     <div class="myth-card" style="background:${gradient(c)}">
-      <span class="kicker">${c.emoji} ${c.name}</span>
+      <span class="kicker">${c.emoji} ${c.name} · ${pos} von ${round.ids.length}</span>
       <p class="fact">${esc(m.claim)}</p>
-      <span class="myth-stamp" hidden></span>
+      ${answered ? `<span class="myth-stamp ${m.answer ? "yes" : "no"}">${m.answer ? "Fakt" : "Mythos"}</span>` : ""}
     </div>
+    ${answered ? `
+    <div class="myth-result">
+      <b class="${right ? "right" : "wrong"}">${right ? "Richtig!" : "Leider daneben."}</b>
+      <p>${esc(m.explain)}</p>
+      <span class="source">Quelle: ${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)}</a>` : esc(m.source)}</span>
+      <button class="learn myth-next">${pos === round.ids.length ? "Runde abschließen →" : "Nächste Aussage →"}</button>
+    </div>` : `
     <div class="myth-choices">
       <button class="myth-btn no" data-guess="false">✗ Mythos</button>
       <button class="myth-btn yes" data-guess="true">✓ Fakt</button>
-    </div>
-    <div class="myth-result" hidden></div>`;
+    </div>`}`;
 }
 
 function answerMyth(guess) {
-  if (!mythCurrent || mythCurrent.answered) return;
-  mythCurrent.answered = true;
-  const m = mythCurrent.m, right = guess === m.answer;
-  const s = mythState(); s[m.id] = right; store.set("faktum-myths", s);
-  renderMythStats();
-  const stamp = $("#myth-stage .myth-stamp");
-  stamp.hidden = false;
-  stamp.textContent = m.answer ? "Fakt" : "Mythos";
-  stamp.classList.add(m.answer ? "yes" : "no");
-  $("#myth-stage .myth-choices").hidden = true;
-  const res = $("#myth-stage .myth-result");
-  res.hidden = false;
-  res.innerHTML = `
-    <b class="${right ? "right" : "wrong"}">${right ? "Richtig!" : "Leider daneben."}</b>
-    <p>${esc(m.explain)}</p>
-    <span class="source">Quelle: ${esc(m.source)}</span>
-    <button class="learn myth-next">Nächste Aussage →</button>`;
+  if (mythReveal) return;
+  const round = getRound();
+  const id = round.ids.find((x) => !(x in round.answers));
+  if (!id) return;
+  const m = MYTHS.find((x) => x.id === id);
+  const right = guess === m.answer;
+  round.answers[id] = right;
+  store.set("faktum-myth-round", round);
+  const seen = mythSeen(); seen[id] = right; store.set("faktum-myths", seen);
+  const s = mythStats(); s.answered++; if (right) s.right++; store.set("faktum-myth-stats", s);
+  mythReveal = id;
+  renderMyth();
+  if (Object.keys(round.answers).length === round.ids.length) markLearned(); // geschaffte Runde zählt für die Serie
+}
+
+let countdownTimer;
+function renderRoundEnd(round) {
+  const right = Object.values(round.answers).filter(Boolean).length;
+  const n = round.ids.length;
+  const msg = right === n ? "Perfekt, alles richtig!" : right >= n - 1 ? "Stark!" : right >= n / 2 ? "Gut gemacht!" : "Morgen klappt es besser!";
+  const streak = streakNow();
+  $("#myth-stage").innerHTML = `
+    <div class="round-end">
+      <div class="check">${right}/${n}</div>
+      <b>${msg}</b>
+      <p>Die Tagesrunde ist geschafft${doneToday() ? ` · 🔥 ${streak} ${streak === 1 ? "Tag" : "Tage"} am Stück` : ""}.</p>
+      <p class="next-round">Neue Runde in <b id="myth-countdown"></b></p>
+      <ul class="round-list">
+        ${round.ids.map((id) => {
+          const m = MYTHS.find((x) => x.id === id);
+          return m ? `<li class="${round.answers[id] ? "ok" : "bad"}"><span>${round.answers[id] ? "✓" : "✗"}</span><p>${esc(m.claim)} <em>${m.answer ? "Fakt" : "Mythos"}</em></p></li>` : "";
+        }).join("")}
+      </ul>
+    </div>`;
+  const tick = () => {
+    const el = $("#myth-countdown");
+    if (!el) return clearInterval(countdownTimer);
+    if (todayStr() !== TODAY) { clearInterval(countdownTimer); return location.reload(); } // Mitternacht: neuer Tag
+    const mid = new Date(); mid.setHours(24, 0, 0, 0);
+    const left = mid - Date.now();
+    const h = Math.floor(left / 3.6e6), mnt = Math.floor((left % 3.6e6) / 6e4), sec = Math.floor((left % 6e4) / 1e3);
+    el.textContent = `${h} Std. ${String(mnt).padStart(2, "0")} Min. ${String(sec).padStart(2, "0")} Sek.`;
+  };
+  clearInterval(countdownTimer);
+  tick();
+  countdownTimer = setInterval(tick, 1000);
 }
 
 $("#myth-stage").addEventListener("click", (e) => {
   const g = e.target.closest(".myth-btn");
   if (g) return answerMyth(g.dataset.guess === "true");
-  if (e.target.closest(".myth-next")) { nextMyth(); window.scrollTo({ top: 0 }); return; }
-  if (e.target.closest(".myth-reset")) { store.set("faktum-myths", {}); mythCurrent = null; startMyths(); }
+  if (e.target.closest(".myth-next")) { mythReveal = null; renderMyth(); window.scrollTo({ top: 0 }); }
 });
 
 // ---------- Events ----------

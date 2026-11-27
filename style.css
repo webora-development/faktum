@@ -128,8 +128,6 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .myth-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .myth h2 { font-family: var(--serif); font-size: 24px; }
 .myth-score { color: var(--muted); font-size: 13px; font-weight: 600; }
-.myth-bar { height: 4px; border-radius: 4px; background: var(--line); margin: 10px 0 16px; overflow: hidden; }
-.myth-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--save)); transition: width .4s ease; }
 .myth-card { position: relative; aspect-ratio: 4 / 4.2; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; padding: 30px 26px; overflow: hidden; animation: rise .4s ease both; }
 .myth-card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 10%, rgba(255,255,255,.18), transparent 45%); pointer-events: none; }
 .myth-card .kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin-bottom: 16px; }
@@ -152,3 +150,24 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 
 /* hidden-Attribut muss display-Regeln schlagen */
 [hidden] { display: none !important; }
+
+/* Tagesrunde Mythos oder Fakt */
+.myth-score b { color: var(--text); }
+.myth-total { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.myth-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0 16px; }
+.myth-dots span { height: 5px; border-radius: 5px; background: var(--line); transition: background .3s; }
+.myth-dots span.now { background: color-mix(in srgb, var(--text) 45%, var(--line)); }
+.myth-dots span.ok { background: #4ade80; }
+.myth-dots span.bad { background: #fb7185; }
+.round-end { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 4px 8px; text-align: center; animation: rise .4s ease both; }
+.round-end .check { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 26px; font-weight: 800; color: var(--bg); background: conic-gradient(from 200deg, var(--accent), var(--save), var(--accent)); margin-bottom: 4px; }
+.round-end > b { font-family: var(--serif); font-size: 24px; }
+.round-end > p { color: var(--muted); font-size: 14px; }
+.round-list { list-style: none; width: 100%; margin: 14px 0 6px; display: grid; gap: 8px; text-align: left; }
+.round-list li { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+.round-list li > span { flex: 0 0 auto; font-weight: 800; }
+.round-list li.ok > span { color: #4ade80; }
+.round-list li.bad > span { color: #fb7185; }
+.round-list em { display: inline-block; margin-left: 4px; font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.next-round { margin-top: 6px; }
+.next-round b { color: var(--text); font-variant-numeric: tabular-nums; }
