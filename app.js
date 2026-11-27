@@ -10,7 +10,6 @@ const TODAY = todayStr();
 const YESTERDAY = (() => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toLocaleDateString("sv-SE"); })();
 
 let FACTS = [];
-let likes = new Set(store.get("faktum-likes").map(String));
 let saves = new Set(store.get("faktum-saves").map(String));
 let activeCat = "alle";
 let queue = [];
@@ -19,8 +18,6 @@ let shownCount = 0;
 let DAILY = null; // Fakt des Tages – für alle gleich
 
 const ICON = {
-  heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>',
-  share: '<svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
   save: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
 };
 
@@ -36,9 +33,8 @@ function shuffle(arr) {
   return a;
 }
 
-// Stabile Pseudo-Likezahl pro Fakt, damit der Feed lebendig wirkt
+// Stabiler Zahlenwert aus einem Text (für die Wahl des Fakts des Tages)
 const hash = (id) => [...String(id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-const baseLikes = (id) => (hash(id) % 9000) + 400;
 const fmt = (n) => n.toLocaleString(LOCALE);
 const dayWord = (n) => t(n === 1 ? "day" : "days");
 const gradient = (c) => `linear-gradient(150deg, ${c.grad[0]}, ${c.grad[1]})`;
@@ -179,39 +175,35 @@ function splitDetail(text) {
 function postHTML(f, daily = false) {
   const c = CATS[f.cat];
   const id = String(f.id);
-  const liked = likes.has(id), saved = saves.has(id);
+  const saved = saves.has(id);
   const isNew = f.added === TODAY;
   const [head, rest] = splitDetail(f.detail || "");
   const bg = f.image
-    ? `linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.8)), url('${esc(f.image)}') center/cover, ${gradient(c)}`
+    ? `linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55) 40%, rgba(0,0,0,.88)), url('${esc(f.image)}') center/cover, ${gradient(c)}`
     : gradient(c);
   const sourceHTML = f.url
     ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source)}</a>`
     : esc(f.source);
+  // Kicker nur, wenn er etwas sagt: Fakt des Tages oder „Heute vor … Jahren“
+  const kicker = daily ? t("daily", { d: new Date().toLocaleDateString(LOCALE, { day: "numeric", month: "long" }) }) : f.kicker ? esc(f.kicker) : "";
+  // Karteikarte: Kategorie + Nummer oben, Fakt groß, darunter Erklärung, Quelle und Speichern
   return `
   <article class="post ${daily ? "daily" : ""}" data-id="${esc(id)}">
-    <div class="post-head">
-      <span class="avatar" style="background:${gradient(c)}">${c.emoji}</span>
-      <div><b>${c.name}${isNew ? `<span class="new">${t("newBadge")}</span>` : ""}</b><small>${t("source")}: ${esc(f.source)}</small></div>
-    </div>
     <div class="card ${f.image ? "photo" : ""}" style="background:${bg}">
-      <span class="kicker">${daily ? t("daily", { d: new Date().toLocaleDateString(LOCALE, { day: "numeric", month: "long" }) }) : esc(f.kicker || t("didYouKnow"))}</span>
+      <div class="card-top">
+        <span class="card-cat">${c.emoji} ${c.name}${isNew ? `<span class="new">${t("newBadge")}</span>` : ""}</span>
+        ${typeof f.id === "number" ? `<span class="num">${t("factNo", { n: String(f.id).padStart(3, "0") })}</span>` : ""}
+      </div>
+      ${kicker ? `<span class="kicker">${kicker}</span>` : ""}
       <p class="fact">${esc(f.fact)}</p>
-      ${typeof f.id === "number" ? `<span class="num">${t("factNo", { n: String(f.id).padStart(3, "0") })}</span>` : ""}
-      ${f.image ? "" : `<span class="emoji">${c.emoji}</span>`}
-      <div class="burst">${ICON.heart}</div>
+      <div class="card-body">
+        <p class="detail">${esc(head)}<span class="more-text"> ${esc(rest)}</span>${rest ? ` <button class="more-btn">${t("more")}</button>` : ""}</p>
+        <div class="card-foot">
+          <span class="source">${t("source")}: ${sourceHTML}</span>
+          <button class="save ${saved ? "on" : ""}" aria-label="${t("save")}">${ICON.save}</button>
+        </div>
+      </div>
     </div>
-    <div class="actions">
-      <button class="like ${liked ? "on" : ""}" aria-label="${t("like")}">${ICON.heart}</button>
-      <button class="share" aria-label="${t("share")}">${ICON.share}</button>
-      <span class="spacer"></span>
-      <button class="save ${saved ? "on" : ""}" aria-label="${t("save")}">${ICON.save}</button>
-    </div>
-    <div class="likes">${fmt(baseLikes(id) + (liked ? 1 : 0))} ${t("like")}</div>
-    <p class="detail"><b>faktum</b> ${esc(head)}<span class="more-text"> ${esc(rest)}</span>
-      ${rest ? `<button class="more-btn">${t("more")}</button>` : ""}
-      <span class="source">${t("source")}: ${sourceHTML}</span>
-    </p>
     ${daily ? `<button class="learn ${doneToday() ? "done" : ""}">${doneToday() ? t("doneStreak", { n: streakNow(), d: dayWord(streakNow()) }) : t("learnBtn")}</button>` : ""}
   </article>`;
 }
@@ -243,15 +235,6 @@ function resetFeed() {
 }
 
 // ---------- Aktionen ----------
-function toggleLike(post, forceOn = false) {
-  const id = post.dataset.id;
-  if (likes.has(id) && !forceOn) likes.delete(id); else likes.add(id);
-  store.set("faktum-likes", [...likes]);
-  const on = likes.has(id);
-  post.querySelector(".like").classList.toggle("on", on);
-  post.querySelector(".likes").textContent = `${fmt(baseLikes(id) + (on ? 1 : 0))} ${t("like")}`;
-}
-
 function toggleSave(post) {
   const id = post.dataset.id;
   const data = store.get("faktum-saved-data", {}); // Kopie, damit Wikipedia-Beiträge auch morgen noch da sind
@@ -261,15 +244,6 @@ function toggleSave(post) {
   store.set("faktum-saved-data", data);
   post.querySelector(".save").classList.toggle("on", saves.has(id));
   toast(saves.has(id) ? t("saved") : t("removed"));
-}
-
-async function share(post) {
-  const f = findFact(post.dataset.id);
-  const text = `${f.kicker || t("didYouKnow")} ${f.fact} (${t("source")}: ${f.source}${f.url ? " " + f.url : ""})`;
-  try {
-    if (navigator.share) await navigator.share({ title: "faktum", text });
-    else { await navigator.clipboard.writeText(text); toast(t("copied")); }
-  } catch { /* Teilen abgebrochen */ }
 }
 
 let toastTimer;
@@ -389,11 +363,10 @@ function feedQuizCard() {
   quizzedNow.add(id);
   return `
   <article class="post quizcard">
-    <div class="post-head">
-      <span class="avatar quiz-avatar">🧠</span>
-      <div><b>${t("quickQuiz")}</b><small>${t("remember")}</small></div>
+    <div class="quiz-box">
+      <div class="card-top"><span class="card-cat">🧠 ${t("quickQuiz")}</span><span class="num">${t("remember")}</span></div>
+      ${quizHTML(id, "feed")}
     </div>
-    ${quizHTML(id, "feed")}
   </article>`;
 }
 
@@ -621,25 +594,14 @@ $("#stories").addEventListener("click", (e) => {
   resetFeed();
 });
 
-let lastTap = 0;
 $("#feed").addEventListener("click", (e) => {
   if (e.target.closest(".again")) { resetFeed(); toast(t("shuffled")); return; }
   const post = e.target.closest(".post");
   if (!post) return;
-  if (e.target.closest(".like")) return toggleLike(post);
   if (e.target.closest(".save")) return toggleSave(post);
-  if (e.target.closest(".share")) return share(post);
   if (e.target.closest(".learn")) return markLearned();
-  if (e.target.closest(".more-btn")) return post.querySelector(".detail").classList.add("open");
-  if (e.target.closest(".card")) {
-    const now = Date.now();
-    if (now - lastTap < 320) { // Doppeltipp = Like
-      toggleLike(post, true);
-      const burst = post.querySelector(".burst");
-      burst.classList.remove("go"); void burst.offsetWidth; burst.classList.add("go");
-    }
-    lastTap = now;
-  }
+  // Erklärung aufklappen: per „… mehr“ oder Tipp auf den Text
+  if (e.target.closest(".more-btn, .detail") && !e.target.closest("a")) return post.querySelector(".detail")?.classList.add("open");
 });
 
 $("#saved-grid").addEventListener("click", (e) => {

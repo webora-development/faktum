@@ -36,38 +36,39 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .story.active .ring { background: conic-gradient(from 200deg, var(--accent), var(--save), var(--accent)); }
 .story:active .ring { transform: scale(.94); }
 
-/* Post */
-.post { border-bottom: 1px solid var(--line); padding-bottom: 14px; animation: rise .45s ease both; }
+/* Karteikarte: schwebende Karte, alles Wichtige steht darin */
+.post { padding: 10px 14px 14px; animation: rise .45s ease both; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-.post-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
-.avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; }
-.post-head b { display: block; font-size: 14px; }
-.post-head small { color: var(--muted); font-size: 12px; }
+.post:first-child { padding-top: 16px; }
 
-.card { position: relative; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: center; padding: 34px 30px; overflow: hidden; user-select: none; }
-.card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 10%, rgba(255,255,255,.18), transparent 45%); pointer-events: none; }
-.card .kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-bottom: 18px; }
-.card .fact { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 6.6vw, 31px); line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance; }
-.card .emoji { position: absolute; right: 22px; bottom: 18px; font-size: 54px; opacity: .9; }
-.card .num { position: absolute; left: 30px; bottom: 24px; font-size: 12px; opacity: .6; font-weight: 600; }
-.burst { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-.burst svg { width: 110px; height: 110px; fill: #fff; stroke: none; opacity: 0; transform: scale(.3); filter: drop-shadow(0 6px 20px rgba(0,0,0,.35)); }
-.burst.go svg { animation: pop .8s ease forwards; }
-@keyframes pop { 15% { opacity: 1; transform: scale(1.15); } 30% { transform: scale(.95); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+.card { position: relative; display: flex; flex-direction: column; min-height: 380px; padding: 18px 20px 14px; border-radius: 22px; overflow: hidden; box-shadow: 0 14px 34px -18px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.08); }
+.card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 88% 6%, rgba(255,255,255,.16), transparent 42%); pointer-events: none; }
+.card > * { position: relative; z-index: 1; }
 
-.actions { display: flex; align-items: center; gap: 14px; padding: 10px 14px 4px; }
-.actions .spacer { flex: 1; }
-.actions button:active { transform: scale(.85); }
-.like.on svg { fill: var(--accent); stroke: var(--accent); animation: thump .35s ease; }
-.save.on svg { fill: var(--save); stroke: var(--save); }
-@keyframes thump { 50% { transform: scale(1.25); } }
-.likes { padding: 2px 14px; font-size: 14px; font-weight: 600; }
-.detail { padding: 4px 14px 0; font-size: 14px; line-height: 1.45; color: #d8d7d3; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.card .num { font-size: 12px; font-weight: 600; letter-spacing: .06em; opacity: .65; font-variant-numeric: tabular-nums; }
+
+.card .kicker { margin-top: 26px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.card .fact { flex: 1; display: flex; align-items: center; padding: 26px 2px 28px; font-family: var(--serif); font-weight: 600; font-size: clamp(25px, 6.8vw, 32px); line-height: 1.17; letter-spacing: -0.01em; text-wrap: balance; }
+.card .kicker + .fact { padding-top: 10px; align-items: flex-start; }
+
+.card-body { border-top: 1px solid rgba(255,255,255,.22); padding-top: 14px; }
+.detail { font-size: 14.5px; line-height: 1.5; color: rgba(255,255,255,.88); cursor: pointer; }
 .detail .more-text { display: none; }
+.detail.open { cursor: auto; }
 .detail.open .more-text { display: inline; }
 .detail.open .more-btn { display: none; }
-.more-btn { color: var(--muted); }
-.source { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+.more-btn { color: rgba(255,255,255,.6); font-weight: 600; }
+
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.source { color: rgba(255,255,255,.6); font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(255,255,255,.35); }
+.save { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; margin: -4px -6px -4px 0; border-radius: 50%; background: rgba(0,0,0,.18); }
+.save svg { width: 21px; height: 21px; }
+.save:active { transform: scale(.88); }
+.save.on svg { fill: var(--save); stroke: var(--save); animation: thump .35s ease; }
+@keyframes thump { 50% { transform: scale(1.25); } }
 
 .sentinel { height: 40px; }
 
@@ -94,8 +95,7 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .new { margin-left: 8px; padding: 2px 7px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .06em; vertical-align: 2px; }
 .story .ring.fresh { background: conic-gradient(from 200deg, #be123c, #fb7185, #be123c); }
 .card.photo { text-shadow: 0 2px 14px rgba(0,0,0,.5); }
-.card.photo .fact { font-size: clamp(21px, 5.6vw, 27px); }
-.source a { color: var(--muted); }
+.card.photo .fact { font-size: clamp(22px, 5.9vw, 28px); }
 
 /* Ende des Feeds */
 .feed-end { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 24px 56px; text-align: center; }
@@ -118,10 +118,9 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .streak.lit { color: var(--text); border-color: color-mix(in srgb, var(--save) 50%, var(--line)); background: color-mix(in srgb, var(--save) 10%, transparent); }
 .streak.lit span { filter: none; opacity: 1; }
 .streak.pop { animation: thump .45s ease; }
-.post.daily { border-bottom: 1px solid color-mix(in srgb, var(--save) 35%, var(--line)); }
-.post.daily .card { box-shadow: inset 0 0 0 3px var(--save); }
+.post.daily .card { box-shadow: 0 14px 34px -18px rgba(0,0,0,.8), inset 0 0 0 2px var(--save); }
 .post.daily .kicker { color: var(--save); opacity: 1; }
-.learn { display: block; margin: 12px 14px 0; width: calc(100% - 28px); padding: 12px; border-radius: 12px; background: var(--save); color: #1a1408; font-weight: 700; font-size: 15px; }
+.learn { display: block; margin: 10px 0 0; width: 100%; padding: 12px; border-radius: 12px; background: var(--save); color: #1a1408; font-weight: 700; font-size: 15px; }
 .learn:active { transform: scale(.98); }
 .learn.done { background: var(--surface); color: var(--text); border: 1px solid var(--line); pointer-events: none; }
 
@@ -188,8 +187,10 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .quiz-after b.wrong { color: #fb7185; }
 .quiz-after small { display: block; margin-top: 6px; opacity: .7; font-size: 12px; }
 .quiz-after .learn { margin: 14px 0 0; width: 100%; }
-.quizcard .quiz { margin: 0 14px; padding: 20px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
-.quiz-avatar { background: conic-gradient(from 200deg, var(--accent), var(--save), var(--accent)); }
+.quiz-box { padding: 18px 20px 20px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); }
+.quiz-box .card-top { margin-bottom: 14px; }
+.quiz-box .card-cat { color: var(--save); }
+.quiz-box .num { color: var(--muted); letter-spacing: 0; opacity: 1; font-size: 12px; }
 .quiz-card { position: relative; border-radius: 18px; padding: 24px 20px; overflow: hidden; animation: rise .4s ease both; }
 .quiz-card .kicker { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin-bottom: 14px; }
 .quiz-card .quiz-opt { background: rgba(0,0,0,.22); }
