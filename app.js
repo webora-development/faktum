@@ -7,6 +7,7 @@ const store = {
 };
 const todayStr = () => new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD in lokaler Zeit
 const TODAY = todayStr();
+const YESTERDAY = (() => { const d = new Date(); d.setDate(d.getDate() - 1); return d.toLocaleDateString("sv-SE"); })();
 
 let FACTS = [];
 let likes = new Set(store.get("faktum-likes").map(String));
@@ -15,6 +16,7 @@ let activeCat = "alle";
 let queue = [];
 let firstPass = true;
 let shownCount = 0;
+let DAILY = null; // Fakt des Tages – für alle gleich
 
 const ICON = {
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>',
@@ -84,6 +86,53 @@ async function loadWiki() {
   }
 }
 
+// ---------- Fakt des Tages + Serie ----------
+// Für alle Nutzer derselbe Fakt: bevorzugt einer von heute, sonst per Datum aus den eigenen Fakten gewählt.
+function pickDaily() {
+  const own = FACTS.filter((f) => typeof f.id === "number").sort((a, b) => a.id - b.id);
+  if (!own.length) return null;
+  const fresh = own.filter((f) => f.added === TODAY);
+  const pool = fresh.length ? fresh : own;
+  return pool[hash(TODAY) % pool.length];
+}
+
+// Serie = Tage am Stück, an denen der Fakt des Tages als „gelernt“ markiert wurde
+const getStreak = () => store.get("faktum-streak", { last: "", count: 0, best: 0 });
+const streakNow = () => { const s = getStreak(); return s.last === TODAY || s.last === YESTERDAY ? s.count : 0; };
+const doneToday = () => getStreak().last === TODAY;
+
+function markLearned() {
+  const s = getStreak();
+  if (s.last === TODAY) return;
+  s.count = s.last === YESTERDAY ? s.count + 1 : 1;
+  s.best = Math.max(s.best || 0, s.count);
+  s.last = TODAY;
+  store.set("faktum-streak", s);
+  renderStreak(true);
+  const btn = $("#feed .post.daily .learn");
+  if (btn) { btn.classList.add("done"); btn.textContent = `🔥 Erledigt – ${s.count} ${s.count === 1 ? "Tag" : "Tage"} am Stück`; }
+  toast(s.count === 1 ? "Serie gestartet! Komm morgen wieder." : s.count === s.best && s.count > 1 ? `Neuer Rekord: ${s.count} Tage!` : `${s.count} Tage am Stück!`);
+}
+
+function renderStreak(pop = false) {
+  const b = $("#btn-streak");
+  const n = streakNow();
+  b.querySelector("b").textContent = n;
+  b.classList.toggle("lit", doneToday());
+  b.setAttribute("aria-label", `Serie: ${n} Tage`);
+  if (pop) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+}
+
+function streakInfo() {
+  const s = getStreak(), n = streakNow();
+  const msg = doneToday()
+    ? `🔥 ${n} ${n === 1 ? "Tag" : "Tage"} am Stück · Rekord ${s.best}`
+    : n ? `Noch nicht gelernt heute – sonst reißt deine Serie von ${n} Tagen`
+    : "Lies den Fakt des Tages und tippe „Gelernt“, um eine Serie zu starten";
+  toast(msg);
+  if (!doneToday()) { showView("feed"); if (activeCat !== "alle") { activeCat = "alle"; renderStories(); resetFeed(); } }
+}
+
 // ---------- Rendering ----------
 function renderStories() {
   const cats = [["alle", { name: "Alle", emoji: "✨", grad: ["#ff4d6d", "#ffd166"] }], ...Object.entries(CATS)];
@@ -99,7 +148,7 @@ function renderStories() {
 
 // Jeder Fakt kommt genau einmal: Neues von heute zuerst, danach der Rest gemischt.
 function refill() {
-  const pool = FACTS.filter((f) => activeCat === "alle" || f.cat === activeCat);
+  const pool = FACTS.filter((f) => (activeCat === "alle" || f.cat === activeCat) && !(activeCat === "alle" && f === DAILY));
   queue = [...shuffle(pool.filter((f) => f.added === TODAY)), ...shuffle(pool.filter((f) => f.added !== TODAY))];
   shownCount = 0;
   firstPass = false;
@@ -124,7 +173,7 @@ function splitDetail(text) {
   return cut < 0 ? [text, ""] : [text.slice(0, cut + 1), text.slice(cut + 2)];
 }
 
-function postHTML(f) {
+function postHTML(f, daily = false) {
   const c = CATS[f.cat];
   const id = String(f.id);
   const liked = likes.has(id), saved = saves.has(id);
@@ -137,13 +186,13 @@ function postHTML(f) {
     ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source)}</a>`
     : esc(f.source);
   return `
-  <article class="post" data-id="${esc(id)}">
+  <article class="post ${daily ? "daily" : ""}" data-id="${esc(id)}">
     <div class="post-head">
       <span class="avatar" style="background:${gradient(c)}">${c.emoji}</span>
       <div><b>${c.name}${isNew ? '<span class="new">NEU</span>' : ""}</b><small>Quelle: ${esc(f.source)}</small></div>
     </div>
     <div class="card ${f.image ? "photo" : ""}" style="background:${bg}">
-      <span class="kicker">${esc(f.kicker || "Wusstest du?")}</span>
+      <span class="kicker">${daily ? `★ Fakt des Tages · ${new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long" })}` : esc(f.kicker || "Wusstest du?")}</span>
       <p class="fact">${esc(f.fact)}</p>
       ${typeof f.id === "number" ? `<span class="num">Fakt #${String(f.id).padStart(3, "0")}</span>` : ""}
       ${f.image ? "" : `<span class="emoji">${c.emoji}</span>`}
@@ -160,6 +209,7 @@ function postHTML(f) {
       ${rest ? '<button class="more-btn">… mehr</button>' : ""}
       <span class="source">Quelle: ${sourceHTML}</span>
     </p>
+    ${daily ? `<button class="learn ${doneToday() ? "done" : ""}">${doneToday() ? `🔥 Erledigt – ${streakNow()} ${streakNow() === 1 ? "Tag" : "Tage"} am Stück` : "✓ Gelernt – Serie weiterführen"}</button>` : ""}
   </article>`;
 }
 
@@ -178,7 +228,7 @@ function loadMore(n = 5) {
 function resetFeed() {
   queue = [];
   firstPass = true;
-  $("#feed").innerHTML = "";
+  $("#feed").innerHTML = activeCat === "alle" && DAILY ? postHTML(DAILY, true) : "";
   window.scrollTo({ top: 0 });
   loadMore(4);
 }
@@ -256,6 +306,7 @@ $("#feed").addEventListener("click", (e) => {
   if (e.target.closest(".like")) return toggleLike(post);
   if (e.target.closest(".save")) return toggleSave(post);
   if (e.target.closest(".share")) return share(post);
+  if (e.target.closest(".learn")) return markLearned();
   if (e.target.closest(".more-btn")) return post.querySelector(".detail").classList.add("open");
   if (e.target.closest(".card")) {
     const now = Date.now();
@@ -285,6 +336,7 @@ document.querySelectorAll(".tab").forEach((t) =>
   })
 );
 
+$("#btn-streak").addEventListener("click", streakInfo);
 $("#btn-shuffle").addEventListener("click", () => { resetFeed(); toast("Neu gemischt"); });
 
 new IntersectionObserver((entries) => {
@@ -354,6 +406,8 @@ $("#btn-bell").addEventListener("click", toggleBell);
 (async function init() {
   const [own, wiki] = await Promise.all([loadFacts(), loadWiki()]);
   FACTS = [...own, ...wiki];
+  DAILY = pickDaily();
+  renderStreak();
   renderStories();
   resetFeed();
   updateBell();
