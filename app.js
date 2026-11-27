@@ -1,0 +1,298 @@
+// faktum – Feed-Logik.
+// Daten: facts.json (eigene, geprüfte Fakten – wird täglich ergänzt) + Wikipedia „Was geschah am …“ (live, pro Tag gecacht).
+const $ = (s, el = document) => el.querySelector(s);
+const store = {
+  get: (k, fallback = []) => JSON.parse(localStorage.getItem(k) || JSON.stringify(fallback)),
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+const todayStr = () => new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD in lokaler Zeit
+const TODAY = todayStr();
+
+let FACTS = [];
+let likes = new Set(store.get("faktum-likes").map(String));
+let saves = new Set(store.get("faktum-saves").map(String));
+let activeCat = "alle";
+let queue = [];
+let firstPass = true;
+let lastShown = null;
+
+const ICON = {
+  heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>',
+  share: '<svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+  save: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+};
+
+// Externe Texte (Wikipedia) nie ungeprüft als HTML einsetzen
+const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Stabile Pseudo-Likezahl pro Fakt, damit der Feed lebendig wirkt
+const hash = (id) => [...String(id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const baseLikes = (id) => (hash(id) % 9000) + 400;
+const fmt = (n) => n.toLocaleString("de-DE");
+const gradient = (c) => `linear-gradient(150deg, ${c.grad[0]}, ${c.grad[1]})`;
+const findFact = (id) => FACTS.find((x) => String(x.id) === String(id)) || store.get("faktum-saved-data", {})[id];
+
+// ---------- Daten laden ----------
+async function loadFacts() {
+  try {
+    const r = await fetch("facts.json", { cache: "no-cache" });
+    return await r.json();
+  } catch {
+    return [];
+  }
+}
+
+async function loadWiki() {
+  const cache = store.get("faktum-wiki", {});
+  if (cache[TODAY]?.length) return cache[TODAY];
+  try {
+    const [y, m, d] = TODAY.split("-");
+    const r = await fetch(`https://api.wikimedia.org/feed/v1/wikipedia/de/onthisday/selected/${m}/${d}`);
+    const j = await r.json();
+    const items = (j.selected || []).map((e, i) => {
+      const p = e.pages?.find((p) => p.thumbnail) || e.pages?.[0] || {};
+      // Wikimedia liefert nur feste Thumbnail-Größen – darum Original (wenn klein genug) oder das gelieferte Thumbnail unverändert
+      const img = p.originalimage?.width <= 1200 ? p.originalimage.source : p.thumbnail?.source;
+      const yearLabel = e.year < 0 ? `${-e.year} vor Christus` : e.year;
+      return {
+        id: `w${TODAY}-${i}`,
+        cat: "heute",
+        kicker: `Heute vor ${+y - e.year} Jahren · ${yearLabel}`,
+        fact: e.text,
+        detail: p.extract || "",
+        source: "Wikipedia",
+        url: p.content_urls?.mobile?.page || p.content_urls?.desktop?.page,
+        image: img,
+        added: TODAY,
+      };
+    });
+    cache[TODAY] = items;
+    Object.keys(cache).sort().slice(0, -7).forEach((k) => delete cache[k]); // nur letzte 7 Tage behalten
+    store.set("faktum-wiki", cache);
+    return items;
+  } catch {
+    return []; // offline oder API weg: App läuft mit eigenen Fakten weiter
+  }
+}
+
+// ---------- Rendering ----------
+function renderStories() {
+  const cats = [["alle", { name: "Alle", emoji: "✨", grad: ["#ff4d6d", "#ffd166"] }], ...Object.entries(CATS)];
+  $("#stories").innerHTML = cats
+    .filter(([key]) => key === "alle" || FACTS.some((f) => f.cat === key))
+    .map(([key, c]) => `
+      <button class="story ${key === activeCat ? "active" : ""}" data-cat="${key}">
+        <span class="ring ${key === "heute" ? "fresh" : ""}"><span class="bubble" style="background:${gradient(c)}">${c.emoji}</span></span>
+        ${c.name}
+      </button>`)
+    .join("");
+}
+
+function refill() {
+  const pool = FACTS.filter((f) => activeCat === "alle" || f.cat === activeCat);
+  let next;
+  if (firstPass) {
+    // Neues von heute zuerst, danach der Rest gemischt
+    next = [...shuffle(pool.filter((f) => f.added === TODAY)), ...shuffle(pool.filter((f) => f.added !== TODAY))];
+    firstPass = false;
+  } else {
+    next = shuffle(pool);
+    if (next.length > 1 && next[0].id === lastShown) next.push(next.shift()); // keine direkte Wiederholung
+  }
+  queue.push(...next);
+}
+
+function splitDetail(text) {
+  // Erster Satz als Vorschau – Satzende = Buchstabe + Punkt + Großbuchstabe (nicht "27. August")
+  const cut = text.search(/(?<=[a-zäöüß)])\.\s(?=[A-ZÄÖÜ])/);
+  return cut < 0 ? [text, ""] : [text.slice(0, cut + 1), text.slice(cut + 2)];
+}
+
+function postHTML(f) {
+  const c = CATS[f.cat];
+  const id = String(f.id);
+  const liked = likes.has(id), saved = saves.has(id);
+  const isNew = f.added === TODAY;
+  const [head, rest] = splitDetail(f.detail || "");
+  const bg = f.image
+    ? `linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.8)), url('${esc(f.image)}') center/cover, ${gradient(c)}`
+    : gradient(c);
+  const sourceHTML = f.url
+    ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.source)}</a>`
+    : esc(f.source);
+  return `
+  <article class="post" data-id="${esc(id)}">
+    <div class="post-head">
+      <span class="avatar" style="background:${gradient(c)}">${c.emoji}</span>
+      <div><b>${c.name}${isNew ? '<span class="new">NEU</span>' : ""}</b><small>Quelle: ${esc(f.source)}</small></div>
+    </div>
+    <div class="card ${f.image ? "photo" : ""}" style="background:${bg}">
+      <span class="kicker">${esc(f.kicker || "Wusstest du?")}</span>
+      <p class="fact">${esc(f.fact)}</p>
+      ${typeof f.id === "number" ? `<span class="num">Fakt #${String(f.id).padStart(3, "0")}</span>` : ""}
+      ${f.image ? "" : `<span class="emoji">${c.emoji}</span>`}
+      <div class="burst">${ICON.heart}</div>
+    </div>
+    <div class="actions">
+      <button class="like ${liked ? "on" : ""}" aria-label="Gefällt mir">${ICON.heart}</button>
+      <button class="share" aria-label="Teilen">${ICON.share}</button>
+      <span class="spacer"></span>
+      <button class="save ${saved ? "on" : ""}" aria-label="Speichern">${ICON.save}</button>
+    </div>
+    <div class="likes">${fmt(baseLikes(id) + (liked ? 1 : 0))} Gefällt mir</div>
+    <p class="detail"><b>faktum</b> ${esc(head)}<span class="more-text"> ${esc(rest)}</span>
+      ${rest ? '<button class="more-btn">… mehr</button>' : ""}
+      <span class="source">Quelle: ${sourceHTML}</span>
+    </p>
+  </article>`;
+}
+
+function loadMore(n = 5) {
+  if (!FACTS.length) return;
+  const feed = $("#feed");
+  for (let i = 0; i < n; i++) {
+    if (!queue.length) refill();
+    const f = queue.shift();
+    if (!f) return;
+    lastShown = f.id;
+    feed.insertAdjacentHTML("beforeend", postHTML(f));
+  }
+}
+
+function resetFeed() {
+  queue = [];
+  firstPass = true;
+  $("#feed").innerHTML = "";
+  window.scrollTo({ top: 0 });
+  loadMore(4);
+}
+
+// ---------- Aktionen ----------
+function toggleLike(post, forceOn = false) {
+  const id = post.dataset.id;
+  if (likes.has(id) && !forceOn) likes.delete(id); else likes.add(id);
+  store.set("faktum-likes", [...likes]);
+  const on = likes.has(id);
+  post.querySelector(".like").classList.toggle("on", on);
+  post.querySelector(".likes").textContent = `${fmt(baseLikes(id) + (on ? 1 : 0))} Gefällt mir`;
+}
+
+function toggleSave(post) {
+  const id = post.dataset.id;
+  const data = store.get("faktum-saved-data", {}); // Kopie, damit Wikipedia-Beiträge auch morgen noch da sind
+  if (saves.has(id)) { saves.delete(id); delete data[id]; }
+  else { saves.add(id); data[id] = findFact(id); }
+  store.set("faktum-saves", [...saves]);
+  store.set("faktum-saved-data", data);
+  post.querySelector(".save").classList.toggle("on", saves.has(id));
+  toast(saves.has(id) ? "Gespeichert" : "Entfernt");
+}
+
+async function share(post) {
+  const f = findFact(post.dataset.id);
+  const text = `${f.kicker || "Wusstest du?"} ${f.fact} (Quelle: ${f.source}${f.url ? " " + f.url : ""})`;
+  try {
+    if (navigator.share) await navigator.share({ title: "faktum", text });
+    else { await navigator.clipboard.writeText(text); toast("Kopiert – jetzt einfügen und teilen"); }
+  } catch { /* Teilen abgebrochen */ }
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function renderSaved() {
+  const items = [...saves].map(findFact).filter(Boolean);
+  $("#saved-empty").hidden = items.length > 0;
+  $("#saved-grid").innerHTML = items
+    .map((f) => `<button class="tile" data-id="${esc(f.id)}" style="background:${gradient(CATS[f.cat])}">${esc(f.fact)}</button>`)
+    .join("");
+}
+
+function showView(view) {
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === view));
+  const isSaved = view === "saved";
+  $("#saved").hidden = !isSaved;
+  $("#feed").hidden = $("#stories").hidden = $("#sentinel").hidden = isSaved;
+  if (isSaved) renderSaved();
+  window.scrollTo({ top: 0 });
+}
+
+// ---------- Events ----------
+$("#stories").addEventListener("click", (e) => {
+  const b = e.target.closest(".story");
+  if (!b) return;
+  activeCat = b.dataset.cat;
+  renderStories();
+  resetFeed();
+});
+
+let lastTap = 0;
+$("#feed").addEventListener("click", (e) => {
+  const post = e.target.closest(".post");
+  if (!post) return;
+  if (e.target.closest(".like")) return toggleLike(post);
+  if (e.target.closest(".save")) return toggleSave(post);
+  if (e.target.closest(".share")) return share(post);
+  if (e.target.closest(".more-btn")) return post.querySelector(".detail").classList.add("open");
+  if (e.target.closest(".card")) {
+    const now = Date.now();
+    if (now - lastTap < 320) { // Doppeltipp = Like
+      toggleLike(post, true);
+      const burst = post.querySelector(".burst");
+      burst.classList.remove("go"); void burst.offsetWidth; burst.classList.add("go");
+    }
+    lastTap = now;
+  }
+});
+
+$("#saved-grid").addEventListener("click", (e) => {
+  const tile = e.target.closest(".tile");
+  if (!tile) return;
+  const f = findFact(tile.dataset.id);
+  showView("feed");
+  $("#feed").insertAdjacentHTML("afterbegin", postHTML(f));
+});
+
+document.querySelectorAll(".tab").forEach((t) =>
+  t.addEventListener("click", () => {
+    const v = t.dataset.view;
+    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
+    if (v === "random") { showView("feed"); resetFeed(); toast("Neu gemischt"); return; }
+    showView(v);
+  })
+);
+
+$("#btn-shuffle").addEventListener("click", () => { resetFeed(); toast("Neu gemischt"); });
+
+new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !$("#feed").hidden) loadMore(4);
+}, { rootMargin: "800px" }).observe($("#sentinel"));
+
+// ---------- Start ----------
+(async function init() {
+  const [own, wiki] = await Promise.all([loadFacts(), loadWiki()]);
+  FACTS = [...own, ...wiki];
+  renderStories();
+  resetFeed();
+  const fresh = FACTS.filter((f) => f.added === TODAY).length;
+  if (fresh) toast(`${fresh} neue Beiträge heute`);
+})();
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
