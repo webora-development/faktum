@@ -107,3 +107,4 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .top-actions { display: flex; gap: 4px; }
 #btn-bell.on { color: var(--save); }
 #btn-bell.on svg { fill: var(--save); }
+#btn-bell.unsupported { opacity: .45; }

@@ -308,9 +308,9 @@ const postJSON = (path, data) =>
 
 async function updateBell() {
   const bell = $("#btn-bell");
-  // iPhone: Push gibt es nur in der installierten App – im Safari-Tab zeigen wir die Glocke mit Hinweis
-  if (!pushSupported && !(isIOS && !isStandalone)) return;
+  // Glocke immer zeigen – kann das Gerät kein Push, erklärt ein Tipp darauf den Grund
   bell.hidden = false;
+  bell.classList.toggle("unsupported", !pushSupported);
   const on = pushSupported && Notification.permission === "granted" && !!(await currentSub());
   bell.classList.toggle("on", on);
   bell.setAttribute("aria-label", on ? "Benachrichtigungen ausschalten" : "Benachrichtigungen einschalten");
@@ -318,7 +318,12 @@ async function updateBell() {
 
 async function toggleBell() {
   if (!pushSupported) {
-    return toast(isIOS ? "Erst faktum zum Home-Bildschirm hinzufügen" : "Dein Browser kann keine Benachrichtigungen");
+    const iosVersion = +(navigator.userAgent.match(/OS (\d+)_(\d+)/) || []).slice(1, 3).join(".") || 0;
+    return toast(
+      isIOS && !isStandalone ? "Öffne faktum über das Icon auf dem Home-Bildschirm"
+      : isIOS && iosVersion && iosVersion < 16.4 ? `Braucht iOS 16.4 oder neuer (du hast ${iosVersion})`
+      : "Dieser Browser kann keine Benachrichtigungen"
+    );
   }
   try {
     const existing = await currentSub();
@@ -357,5 +362,13 @@ $("#btn-bell").addEventListener("click", toggleBell);
 })();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then((reg) => reg.update()).catch(() => {});
+  // Hat sich eine neue App-Version installiert: einmal neu laden, damit sie sofort sichtbar ist
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController && !sessionStorage.getItem("faktum-reloaded")) {
+      sessionStorage.setItem("faktum-reloaded", "1");
+      location.reload();
+    }
+  });
 }
