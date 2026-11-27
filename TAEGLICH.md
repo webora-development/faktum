@@ -22,6 +22,11 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
    - `url` = die Seite, mit der du den Fakt belegt hast.
 6. Einträge ans Ende des Arrays in `facts.json` anhängen. Danach prüfen, dass die Datei gültiges JSON ist
    (z. B. `node -e "require('./facts.json')"`), und dass die ids eindeutig sind.
-7. Kurz melden: welche 5 Fakten neu sind, jeweils mit Quelle.
+7. **Online stellen:** in diesem Ordner
+   `git add facts.json && git commit -m "Fakten vom <heute YYYY-MM-DD>" && git push`
+   ausführen. GitHub Pages veröffentlicht die App danach automatisch unter
+   https://webora-development.github.io/faktum/ (dauert 1–2 Minuten).
+   Schlägt der Push fehl (z. B. Anmeldung abgelaufen): Commit lokal lassen, Fehler melden – nichts erzwingen (kein `--force`).
+8. Kurz melden: welche 5 Fakten neu sind, jeweils mit Quelle, und ob der Upload geklappt hat.
 
-Nichts anderes im Ordner verändern.
+Keine andere Datei im Ordner verändern.
