@@ -14,7 +14,7 @@ let saves = new Set(store.get("faktum-saves").map(String));
 let activeCat = "alle";
 let queue = [];
 let firstPass = true;
-let lastShown = null;
+let shownCount = 0;
 
 const ICON = {
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>',
@@ -97,18 +97,25 @@ function renderStories() {
     .join("");
 }
 
+// Jeder Fakt kommt genau einmal: Neues von heute zuerst, danach der Rest gemischt.
 function refill() {
   const pool = FACTS.filter((f) => activeCat === "alle" || f.cat === activeCat);
-  let next;
-  if (firstPass) {
-    // Neues von heute zuerst, danach der Rest gemischt
-    next = [...shuffle(pool.filter((f) => f.added === TODAY)), ...shuffle(pool.filter((f) => f.added !== TODAY))];
-    firstPass = false;
-  } else {
-    next = shuffle(pool);
-    if (next.length > 1 && next[0].id === lastShown) next.push(next.shift()); // keine direkte Wiederholung
-  }
-  queue.push(...next);
+  queue = [...shuffle(pool.filter((f) => f.added === TODAY)), ...shuffle(pool.filter((f) => f.added !== TODAY))];
+  shownCount = 0;
+  firstPass = false;
+}
+
+// Ende des Feeds statt Endlosschleife
+function showEnd() {
+  if ($("#feed .feed-end")) return;
+  const where = activeCat === "alle" ? "" : ` aus „${CATS[activeCat].name}“`;
+  $("#feed").insertAdjacentHTML("beforeend", `
+    <div class="feed-end">
+      <div class="check">✓</div>
+      <b>Du hast alle ${shownCount} Beiträge${where} gesehen</b>
+      <p>Morgen früh kommen neue Fakten dazu.</p>
+      <button class="again">Nochmal von vorn</button>
+    </div>`);
 }
 
 function splitDetail(text) {
@@ -159,11 +166,11 @@ function postHTML(f) {
 function loadMore(n = 5) {
   if (!FACTS.length) return;
   const feed = $("#feed");
+  if (firstPass) refill();
   for (let i = 0; i < n; i++) {
-    if (!queue.length) refill();
     const f = queue.shift();
-    if (!f) return;
-    lastShown = f.id;
+    if (!f) return showEnd();
+    shownCount++;
     feed.insertAdjacentHTML("beforeend", postHTML(f));
   }
 }
@@ -243,6 +250,7 @@ $("#stories").addEventListener("click", (e) => {
 
 let lastTap = 0;
 $("#feed").addEventListener("click", (e) => {
+  if (e.target.closest(".again")) { resetFeed(); toast("Neu gemischt"); return; }
   const post = e.target.closest(".post");
   if (!post) return;
   if (e.target.closest(".like")) return toggleLike(post);
