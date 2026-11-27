@@ -122,3 +122,33 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .learn { display: block; margin: 12px 14px 0; width: calc(100% - 28px); padding: 12px; border-radius: 12px; background: var(--save); color: #1a1408; font-weight: 700; font-size: 15px; }
 .learn:active { transform: scale(.98); }
 .learn.done { background: var(--surface); color: var(--text); border: 1px solid var(--line); pointer-events: none; }
+
+/* Mythos oder Fakt? */
+.myth { padding: 16px 16px 24px; }
+.myth-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.myth h2 { font-family: var(--serif); font-size: 24px; }
+.myth-score { color: var(--muted); font-size: 13px; font-weight: 600; }
+.myth-bar { height: 4px; border-radius: 4px; background: var(--line); margin: 10px 0 16px; overflow: hidden; }
+.myth-bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--save)); transition: width .4s ease; }
+.myth-card { position: relative; aspect-ratio: 4 / 4.2; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; padding: 30px 26px; overflow: hidden; animation: rise .4s ease both; }
+.myth-card::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 10%, rgba(255,255,255,.18), transparent 45%); pointer-events: none; }
+.myth-card .kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; margin-bottom: 16px; }
+.myth-card .fact { font-family: var(--serif); font-weight: 600; font-size: clamp(23px, 6.2vw, 29px); line-height: 1.2; text-wrap: balance; }
+.myth-stamp { position: absolute; right: 18px; bottom: 18px; padding: 6px 14px; border: 3px solid; border-radius: 10px; font-weight: 800; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; transform: rotate(-8deg); background: rgba(0,0,0,.25); animation: stamp .35s cubic-bezier(.2,1.6,.4,1) both; }
+.myth-stamp.yes { color: #4ade80; }
+.myth-stamp.no { color: #fb7185; }
+@keyframes stamp { from { transform: rotate(-8deg) scale(1.8); opacity: 0; } }
+.myth-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.myth-btn { padding: 16px 8px; border-radius: 14px; font-weight: 700; font-size: 16px; border: 1px solid var(--line); background: var(--surface); }
+.myth-btn.no { color: #fb7185; }
+.myth-btn.yes { color: #4ade80; }
+.myth-btn:active { transform: scale(.96); }
+.myth-result { margin-top: 16px; font-size: 15px; line-height: 1.5; color: #d8d7d3; animation: rise .35s ease both; }
+.myth-result b { display: block; font-family: var(--serif); font-size: 22px; margin-bottom: 6px; }
+.myth-result b.right { color: #4ade80; }
+.myth-result b.wrong { color: #fb7185; }
+.myth-result .learn { margin: 16px 0 0; width: 100%; }
+.tab { padding: 4px 14px; }
+
+/* hidden-Attribut muss display-Regeln schlagen */
+[hidden] { display: none !important; }

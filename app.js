@@ -282,12 +282,95 @@ function renderSaved() {
 
 function showView(view) {
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === view));
-  const isSaved = view === "saved";
-  $("#saved").hidden = !isSaved;
-  $("#feed").hidden = $("#stories").hidden = $("#sentinel").hidden = isSaved;
-  if (isSaved) renderSaved();
+  const inFeed = view === "feed" || view === "random";
+  $("#saved").hidden = view !== "saved";
+  $("#myth").hidden = view !== "myth";
+  $("#feed").hidden = $("#stories").hidden = $("#sentinel").hidden = !inFeed;
+  if (view === "saved") renderSaved();
+  if (view === "myth") startMyths();
   window.scrollTo({ top: 0 });
 }
+
+// ---------- Mythos oder Fakt? ----------
+// Aussagen in myths.json; je Aussage merkt sich das Handy, ob richtig geraten wurde.
+let MYTHS = null;
+let mythQueue = [];
+let mythCurrent = null;
+const mythState = () => store.get("faktum-myths", {}); // { id: true|false }
+
+async function startMyths() {
+  if (!MYTHS) {
+    try { MYTHS = await (await fetch("myths.json", { cache: "no-cache" })).json(); } catch { MYTHS = []; }
+  }
+  if (mythCurrent && !mythCurrent.answered) return renderMythStats(); // laufende Frage behalten
+  const done = mythState();
+  mythQueue = shuffle(MYTHS.filter((m) => !(m.id in done)));
+  nextMyth();
+}
+
+function renderMythStats() {
+  const s = mythState(), ids = Object.keys(s).filter((id) => MYTHS.some((m) => m.id === id));
+  const right = ids.filter((id) => s[id]).length;
+  $("#myth-score").textContent = ids.length ? `${right} von ${ids.length} richtig` : "";
+  $("#myth-progress").style.width = `${MYTHS.length ? (ids.length / MYTHS.length) * 100 : 0}%`;
+}
+
+function nextMyth() {
+  renderMythStats();
+  const m = mythQueue.shift();
+  mythCurrent = m ? { m, answered: false } : null;
+  const stage = $("#myth-stage");
+  if (!m) {
+    const s = mythState(), right = Object.values(s).filter(Boolean).length;
+    stage.innerHTML = MYTHS.length ? `
+      <div class="feed-end">
+        <div class="check">✓</div>
+        <b>Alle ${MYTHS.length} Aussagen geschafft</b>
+        <p>${right} davon hast du richtig eingeschätzt. Bald kommen neue dazu.</p>
+        <button class="again myth-reset">Nochmal von vorn</button>
+      </div>` : `<p class="empty">Gerade keine Verbindung. Versuch es gleich nochmal.</p>`;
+    return;
+  }
+  const c = CATS[m.cat] || CATS.alltag;
+  stage.innerHTML = `
+    <div class="myth-card" style="background:${gradient(c)}">
+      <span class="kicker">${c.emoji} ${c.name}</span>
+      <p class="fact">${esc(m.claim)}</p>
+      <span class="myth-stamp" hidden></span>
+    </div>
+    <div class="myth-choices">
+      <button class="myth-btn no" data-guess="false">✗ Mythos</button>
+      <button class="myth-btn yes" data-guess="true">✓ Fakt</button>
+    </div>
+    <div class="myth-result" hidden></div>`;
+}
+
+function answerMyth(guess) {
+  if (!mythCurrent || mythCurrent.answered) return;
+  mythCurrent.answered = true;
+  const m = mythCurrent.m, right = guess === m.answer;
+  const s = mythState(); s[m.id] = right; store.set("faktum-myths", s);
+  renderMythStats();
+  const stamp = $("#myth-stage .myth-stamp");
+  stamp.hidden = false;
+  stamp.textContent = m.answer ? "Fakt" : "Mythos";
+  stamp.classList.add(m.answer ? "yes" : "no");
+  $("#myth-stage .myth-choices").hidden = true;
+  const res = $("#myth-stage .myth-result");
+  res.hidden = false;
+  res.innerHTML = `
+    <b class="${right ? "right" : "wrong"}">${right ? "Richtig!" : "Leider daneben."}</b>
+    <p>${esc(m.explain)}</p>
+    <span class="source">Quelle: ${esc(m.source)}</span>
+    <button class="learn myth-next">Nächste Aussage →</button>`;
+}
+
+$("#myth-stage").addEventListener("click", (e) => {
+  const g = e.target.closest(".myth-btn");
+  if (g) return answerMyth(g.dataset.guess === "true");
+  if (e.target.closest(".myth-next")) { nextMyth(); window.scrollTo({ top: 0 }); return; }
+  if (e.target.closest(".myth-reset")) { store.set("faktum-myths", {}); mythCurrent = null; startMyths(); }
+});
 
 // ---------- Events ----------
 $("#stories").addEventListener("click", (e) => {

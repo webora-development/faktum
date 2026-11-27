@@ -31,6 +31,15 @@
     <main id="feed" class="feed"></main>
     <div id="sentinel" class="sentinel"></div>
 
+    <section id="myth" class="myth" hidden>
+      <div class="myth-top">
+        <h2>Mythos oder Fakt?</h2>
+        <span class="myth-score" id="myth-score"></span>
+      </div>
+      <div class="myth-bar"><span id="myth-progress"></span></div>
+      <div id="myth-stage"></div>
+    </section>
+
     <section id="saved" class="saved" hidden>
       <h2>Gespeichert</h2>
       <p class="empty" id="saved-empty">Noch nichts gespeichert. Tippe auf das Lesezeichen unter einem Fakt.</p>
@@ -43,6 +52,9 @@
       </button>
       <button class="tab" data-view="random" aria-label="Zufälliger Fakt">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" class="dot"/><circle cx="15.5" cy="15.5" r="1.3" class="dot"/><circle cx="12" cy="12" r="1.3" class="dot"/></svg>
+      </button>
+      <button class="tab" data-view="myth" aria-label="Mythos oder Fakt">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.6" r="1" class="dot"/></svg>
       </button>
       <button class="tab" data-view="saved" aria-label="Gespeichert">
         <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
