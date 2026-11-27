@@ -1,0 +1,20 @@
+name = "faktum-push"
+main = "src/index.js"
+compatibility_date = "2026-04-01"
+
+# Morgens alle 10 Minuten zwischen 6 und 8:50 Uhr UTC nachsehen, ob neue Fakten online sind.
+# Gesendet wird höchstens einmal pro Tag.
+[triggers]
+crons = ["*/10 6-8 * * *"]
+
+[vars]
+FACTS_URL = "https://webora-development.github.io/faktum/facts.json"
+APP_URL = "https://webora-development.github.io/faktum/"
+ALLOWED_ORIGINS = "https://webora-development.github.io,http://localhost:5181"
+
+# Speicher für die Push-Abos. Die id wird beim Einrichten eingetragen.
+[[kv_namespaces]]
+binding = "SUBS"
+id = "ed8f24425bf44bd3b729c902388e11aa"
+
+# Geheimnis (nicht hier, sondern per `wrangler secret put`): VAPID_PRIVATE_KEY

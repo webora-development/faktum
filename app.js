@@ -291,12 +291,67 @@ new IntersectionObserver((entries) => {
   if (entries[0].isIntersecting && !$("#feed").hidden) loadMore(4);
 }, { rootMargin: "800px" }).observe($("#sentinel"));
 
+// ---------- Benachrichtigungen (Web Push über den Worker faktum-push) ----------
+const PUSH_URL = "https://faktum-push.faktum-push.workers.dev"; // Cloudflare Worker (Ordner worker/)
+const VAPID_PUBLIC = "BBWx8xhtrhFrR3dLPQnpUv19XLmRK02aC6J6yXj7SZzVJWo3LKR_Rb-pkP1v-fzRtxwNsN53AcdtgSYtUsrIBlQ";
+const pushSupported = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+const urlB64ToBytes = (b64) => {
+  const raw = atob((b64 + "=".repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+};
+const currentSub = async () => (await navigator.serviceWorker.ready).pushManager.getSubscription();
+const postJSON = (path, data) =>
+  fetch(PUSH_URL + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+
+async function updateBell() {
+  const bell = $("#btn-bell");
+  // iPhone: Push gibt es nur in der installierten App – im Safari-Tab zeigen wir die Glocke mit Hinweis
+  if (!pushSupported && !(isIOS && !isStandalone)) return;
+  bell.hidden = false;
+  const on = pushSupported && Notification.permission === "granted" && !!(await currentSub());
+  bell.classList.toggle("on", on);
+  bell.setAttribute("aria-label", on ? "Benachrichtigungen ausschalten" : "Benachrichtigungen einschalten");
+}
+
+async function toggleBell() {
+  if (!pushSupported) {
+    return toast(isIOS ? "Erst faktum zum Home-Bildschirm hinzufügen" : "Dein Browser kann keine Benachrichtigungen");
+  }
+  try {
+    const existing = await currentSub();
+    if (existing && Notification.permission === "granted") {
+      await postJSON("/unsubscribe", { endpoint: existing.endpoint }).catch(() => {});
+      await existing.unsubscribe();
+      toast("Benachrichtigungen aus");
+    } else {
+      if ((await Notification.requestPermission()) !== "granted") {
+        toast("Benachrichtigungen sind nicht erlaubt");
+        return updateBell();
+      }
+      const reg = await navigator.serviceWorker.ready;
+      const sub = existing || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToBytes(VAPID_PUBLIC) }));
+      const res = await postJSON("/subscribe", sub.toJSON());
+      if (!res.ok) throw new Error(`Server antwortet ${res.status}`);
+      toast("Benachrichtigungen an");
+    }
+  } catch (err) {
+    console.error("Push:", err);
+    toast("Hat nicht geklappt – bitte später nochmal");
+  }
+  updateBell();
+}
+$("#btn-bell").addEventListener("click", toggleBell);
+
 // ---------- Start ----------
 (async function init() {
   const [own, wiki] = await Promise.all([loadFacts(), loadWiki()]);
   FACTS = [...own, ...wiki];
   renderStories();
   resetFeed();
+  updateBell();
   const fresh = FACTS.filter((f) => f.added === TODAY).length;
   if (fresh) toast(`${fresh} neue Beiträge heute`);
 })();

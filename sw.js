@@ -1,6 +1,33 @@
 // Einfacher Offline-Cache: App-Dateien einmal speichern, danach auch ohne Netz nutzbar.
-const CACHE = "faktum-v3";
-const FILES = ["./", "index.html", "style.css", "app.js", "cats.js", "facts.json", "manifest.json", "icon.svg"];
+const CACHE = "faktum-v4";
+const FILES = ["./", "index.html", "style.css", "app.js", "cats.js", "facts.json", "manifest.json", "icon.svg", "icon-192.png"];
+
+// Push-Benachrichtigung vom faktum-push-Worker anzeigen
+self.addEventListener("push", (e) => {
+  let data = {};
+  try { data = e.data ? e.data.json() : {}; } catch { data = { body: e.data?.text() }; }
+  e.waitUntil(
+    self.registration.showNotification(data.title || "faktum", {
+      body: data.body || "Neue Fakten sind da.",
+      icon: "icon-192.png",
+      badge: "icon-192.png",
+      tag: "faktum-neu", // ersetzt eine ältere, noch ungelesene Nachricht
+      data: { url: data.url || "./" },
+    })
+  );
+});
+
+// Tipp auf die Nachricht: offene App nach vorn holen oder neu öffnen
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = e.notification.data?.url || "./";
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      const open = list.find((c) => c.url.startsWith(self.registration.scope));
+      return open ? open.focus().then((c) => c.navigate(url)) : self.clients.openWindow(url);
+    })
+  );
+});
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))));
 self.addEventListener("activate", (e) =>
