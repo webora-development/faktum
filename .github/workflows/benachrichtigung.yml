@@ -1,0 +1,45 @@
+# Schickt eine Handy-Benachrichtigung (über ntfy), sobald neue Fakten online sind.
+# Der Kanalname ist geheim und liegt als Repo-Secret NTFY_TOPIC, nicht hier im öffentlichen Code.
+name: Benachrichtigung bei neuen Fakten
+
+on:
+  push:
+    branches: [main]
+    paths: [facts.json]
+  workflow_dispatch: # Knopf "Run workflow" zum Testen
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Warten, bis die neue Version auf GitHub Pages online ist
+        run: |
+          want=$(sha256sum facts.json | cut -d' ' -f1)
+          for i in $(seq 1 30); do
+            got=$(curl -s "https://webora-development.github.io/faktum/facts.json?v=$RANDOM$i" | sha256sum | cut -d' ' -f1)
+            if [ "$got" = "$want" ]; then echo "Online nach Versuch $i"; exit 0; fi
+            sleep 20
+          done
+          echo "Nach 10 Minuten noch nicht aktualisiert – Nachricht geht trotzdem raus"
+
+      - name: Nachricht senden
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          today=$(TZ=Europe/Berlin date +%F)
+          n=$(jq --arg d "$today" '[.[] | select(.added == $d)] | length' facts.json)
+          first=$(jq -r --arg d "$today" '[.[] | select(.added == $d)][0].fact // empty' facts.json)
+          if [ "$n" = "0" ]; then
+            msg="Die App wurde aktualisiert."
+          else
+            msg="$n neue Fakten sind da. Zum Beispiel: $first"
+          fi
+          curl -sf \
+            -H "Title: faktum" \
+            -H "Tags: bulb" \
+            -H "Click: https://webora-development.github.io/faktum/" \
+            -d "$msg" \
+            "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
+          echo "Gesendet: $msg"
