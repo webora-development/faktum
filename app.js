@@ -222,6 +222,11 @@ function loadMore(n = 5) {
     if (!f) return showEnd();
     shownCount++;
     feed.insertAdjacentHTML("beforeend", postHTML(f));
+    seenObserver.observe(feed.lastElementChild);
+    if (shownCount % FEED_QUIZ_EVERY === 0) { // Platzhalter – gefüllt wird erst kurz bevor er ins Bild kommt
+      feed.insertAdjacentHTML("beforeend", '<div class="quiz-slot"></div>');
+      slotObserver.observe(feed.lastElementChild);
+    }
   }
 }
 
@@ -229,6 +234,7 @@ function resetFeed() {
   queue = [];
   firstPass = true;
   $("#feed").innerHTML = activeCat === "alle" && DAILY ? postHTML(DAILY, true) : "";
+  if ($("#feed .post.daily")) seenObserver.observe($("#feed .post.daily"));
   window.scrollTo({ top: 0 });
   loadMore(4);
 }
@@ -282,14 +288,182 @@ function renderSaved() {
 
 function showView(view) {
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === view));
-  const inFeed = view === "feed" || view === "random";
+  const inFeed = view === "feed";
   $("#saved").hidden = view !== "saved";
+  $("#quiz").hidden = view !== "quiz";
   $("#myth").hidden = view !== "myth";
   $("#feed").hidden = $("#stories").hidden = $("#sentinel").hidden = !inFeed;
   if (view === "saved") renderSaved();
   if (view === "myth") startMyths();
+  if (view === "quiz") startQuiz();
   window.scrollTo({ top: 0 });
 }
+
+// ---------- Quiz: gelesene Fakten wiederholen ----------
+// faktum-learn: { factId: { box, due } } – Lernkarten-Prinzip: richtig = nächste Stufe, falsch = zurück auf Anfang.
+// Abstände je Stufe in Tagen. Ab Stufe 3 gilt ein Fakt als „sicher gemerkt“.
+const INTERVALS = [0, 1, 3, 7, 21, 60];
+const SURE_BOX = 3;
+const FEED_QUIZ_EVERY = 6; // nach so vielen Beiträgen kommt eine Quizkarte
+let QUIZ = {};             // factId -> { q, a, w }
+const sessionSeen = [];    // Reihenfolge der in dieser Sitzung gelesenen Fakten
+const quizzedNow = new Set();
+
+const learn = () => store.get("faktum-learn", {});
+const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
+const dueIds = () => Object.entries(learn()).filter(([id, c]) => c.due <= TODAY && QUIZ[id]).map(([id]) => id);
+
+async function loadQuiz() {
+  try {
+    const list = await (await fetch("quiz.json", { cache: "no-cache" })).json();
+    QUIZ = Object.fromEntries(list.map((q) => [String(q.id), q]));
+  } catch { QUIZ = {}; }
+}
+
+// Ein Fakt gilt als gelesen, wenn er eine Weile gut sichtbar war
+const seenTimers = new Map();
+const seenObserver = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    const id = e.target.dataset.id;
+    if (e.isIntersecting) seenTimers.set(id, setTimeout(() => markSeen(id), 1500));
+    else clearTimeout(seenTimers.get(id));
+  }
+}, { threshold: 0.6 });
+
+function markSeen(id) {
+  if (!QUIZ[id]) return;
+  if (!sessionSeen.includes(id)) sessionSeen.push(id);
+  const l = learn();
+  if (!l[id]) { l[id] = { box: 0, due: TODAY }; store.set("faktum-learn", l); }
+}
+
+function quizHTML(id, where) {
+  const q = QUIZ[id];
+  const opts = shuffle([q.a, ...q.w]);
+  return `
+    <div class="quiz" data-id="${esc(id)}" data-where="${where}">
+      <p class="quiz-q">${esc(q.q)}</p>
+      <div class="quiz-opts">${opts.map((o) => `<button class="quiz-opt" data-right="${o === q.a}">${esc(o)}</button>`).join("")}</div>
+      <div class="quiz-after" hidden></div>
+    </div>`;
+}
+
+function answerQuiz(btn) {
+  const box = btn.closest(".quiz");
+  if (box.classList.contains("done")) return;
+  box.classList.add("done");
+  const id = box.dataset.id, right = btn.dataset.right === "true";
+  box.querySelectorAll(".quiz-opt").forEach((b) => {
+    b.disabled = true;
+    if (b.dataset.right === "true") b.classList.add("right");
+  });
+  if (!right) btn.classList.add("wrong");
+  const l = learn();
+  const c = l[id] || { box: 0 };
+  c.box = right ? Math.min(c.box + 1, INTERVALS.length - 1) : 0;
+  c.due = addDays(right ? INTERVALS[c.box] : 1);
+  l[id] = c;
+  store.set("faktum-learn", l);
+  const f = findFact(id);
+  const after = box.querySelector(".quiz-after");
+  after.hidden = false;
+  const next = right ? (c.box >= SURE_BOX ? "Sitzt! Wir fragen erst in " + INTERVALS[c.box] + " Tagen wieder." : `Nächste Wiederholung in ${INTERVALS[c.box]} ${INTERVALS[c.box] === 1 ? "Tag" : "Tagen"}.`) : "Kommt morgen nochmal dran.";
+  after.innerHTML = `
+    <b class="${right ? "right" : "wrong"}">${right ? "Richtig!" : "Nicht ganz."}</b>
+    ${f ? `<p>${esc(f.fact)}</p>` : ""}
+    <small>${next}</small>
+    ${box.dataset.where === "page" ? `<button class="learn quiz-next">Weiter →</button>` : ""}`;
+  if (box.dataset.where === "page") quizSession.answered++, right && quizSession.right++;
+}
+
+// Quizkarte im Feed: ein fälliger Fakt, der nicht gerade eben erst gelesen wurde
+function feedQuizCard() {
+  const recent = new Set(sessionSeen.slice(-2));
+  const due = shuffle(dueIds()).filter((id) => !recent.has(id) && !quizzedNow.has(id));
+  const id = due[0];
+  if (!id) return "";
+  quizzedNow.add(id);
+  return `
+  <article class="post quizcard">
+    <div class="post-head">
+      <span class="avatar quiz-avatar">🧠</span>
+      <div><b>Kurz-Quiz</b><small>Erinnerst du dich?</small></div>
+    </div>
+    ${quizHTML(id, "feed")}
+  </article>`;
+}
+
+const slotObserver = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    slotObserver.unobserve(e.target);
+    const html = feedQuizCard();
+    if (html) e.target.outerHTML = html; else e.target.remove();
+  }
+}, { rootMargin: "200px" });
+
+// Quiz-Seite: alle fälligen Fragen nacheinander, danach freies Üben
+const quizSession = { ids: [], answered: 0, right: 0, free: false };
+
+function startQuiz() {
+  const due = shuffle(dueIds());
+  Object.assign(quizSession, { ids: due.slice(0, 10), answered: 0, right: 0, free: false });
+  renderQuizStats();
+  nextQuiz();
+}
+
+function renderQuizStats() {
+  const l = Object.entries(learn()).filter(([id]) => QUIZ[id]);
+  const sure = l.filter(([, c]) => c.box >= SURE_BOX).length;
+  const due = l.filter(([, c]) => c.due <= TODAY).length;
+  $("#quiz-stats").innerHTML = `
+    <div><b>${fmt(l.length)}</b><span>gelesen</span></div>
+    <div><b>${fmt(sure)}</b><span>sicher gemerkt</span></div>
+    <div><b>${fmt(due)}</b><span>heute fällig</span></div>`;
+}
+
+function nextQuiz() {
+  renderQuizStats();
+  const stage = $("#quiz-stage");
+  const id = quizSession.ids.shift();
+  if (id && QUIZ[id]) {
+    const f = findFact(id), c = CATS[f?.cat] || CATS.alltag;
+    stage.innerHTML = `
+      <div class="quiz-card" style="background:${gradient(c)}">
+        <span class="kicker">${c.emoji} ${c.name}${quizSession.free ? " · Freies Üben" : ""}</span>
+        ${quizHTML(id, "page")}
+      </div>`;
+    return;
+  }
+  const read = Object.keys(learn()).filter((x) => QUIZ[x]);
+  const l = learn();
+  const tomorrow = read.filter((x) => l[x].due === addDays(1)).length;
+  if (!read.length) {
+    stage.innerHTML = `<div class="feed-end"><div class="check">🧠</div><b>Noch nichts zum Abfragen</b>
+      <p>Lies ein paar Fakten im Feed. Danach fragen wir dich hier ab, damit sie hängen bleiben.</p></div>`;
+    return;
+  }
+  const result = quizSession.answered ? `<p>${quizSession.right} von ${quizSession.answered} richtig.</p>` : "";
+  stage.innerHTML = `
+    <div class="feed-end">
+      <div class="check">✓</div>
+      <b>${quizSession.free ? "Übungsrunde fertig" : "Alles wiederholt"}</b>
+      ${result}
+      <p>${tomorrow ? `Morgen ${tomorrow === 1 ? "ist 1 Frage" : `sind ${tomorrow} Fragen`} fällig.` : "Lies im Feed weiter – neue Fakten kommen dann hier dran."}</p>
+      <button class="again quiz-free">Freies Üben (10 Fragen)</button>
+    </div>`;
+}
+
+document.addEventListener("click", (e) => {
+  const opt = e.target.closest(".quiz-opt");
+  if (opt) return answerQuiz(opt);
+  if (e.target.closest(".quiz-next")) { nextQuiz(); window.scrollTo({ top: 0 }); return; }
+  if (e.target.closest(".quiz-free")) {
+    const read = Object.keys(learn()).filter((x) => QUIZ[x]);
+    Object.assign(quizSession, { ids: shuffle(read).slice(0, 10), answered: 0, right: 0, free: true });
+    nextQuiz();
+  }
+});
 
 // ---------- Mythos oder Fakt? (Tagesrunde) ----------
 // Jeden Tag eine Runde mit 5 Aussagen, um Mitternacht kommt eine neue.
@@ -476,7 +650,6 @@ document.querySelectorAll(".tab").forEach((t) =>
   t.addEventListener("click", () => {
     const v = t.dataset.view;
     document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
-    if (v === "random") { showView("feed"); resetFeed(); toast("Neu gemischt"); return; }
     showView(v);
   })
 );
@@ -549,7 +722,7 @@ $("#btn-bell").addEventListener("click", toggleBell);
 
 // ---------- Start ----------
 (async function init() {
-  const [own, wiki] = await Promise.all([loadFacts(), loadWiki()]);
+  const [own, wiki] = await Promise.all([loadFacts(), loadWiki(), loadQuiz()]);
   FACTS = [...own, ...wiki];
   DAILY = pickDaily();
   renderStreak();
