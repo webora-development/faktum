@@ -39,7 +39,8 @@ function shuffle(arr) {
 // Stabile Pseudo-Likezahl pro Fakt, damit der Feed lebendig wirkt
 const hash = (id) => [...String(id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const baseLikes = (id) => (hash(id) % 9000) + 400;
-const fmt = (n) => n.toLocaleString("de-DE");
+const fmt = (n) => n.toLocaleString(LOCALE);
+const dayWord = (n) => t(n === 1 ? "day" : "days");
 const gradient = (c) => `linear-gradient(150deg, ${c.grad[0]}, ${c.grad[1]})`;
 const findFact = (id) => FACTS.find((x) => String(x.id) === String(id)) || store.get("faktum-saved-data", {})[id];
 
@@ -47,28 +48,29 @@ const findFact = (id) => FACTS.find((x) => String(x.id) === String(id)) || store
 async function loadFacts() {
   try {
     const r = await fetch("facts.json", { cache: "no-cache" });
-    return await r.json();
+    return (await r.json()).map(localize).filter(Boolean);
   } catch {
     return [];
   }
 }
 
 async function loadWiki() {
-  const cache = store.get("faktum-wiki", {});
+  const WIKI_KEY = LANG === "en" ? "faktum-wiki-en" : "faktum-wiki";
+  const cache = store.get(WIKI_KEY, {});
   if (cache[TODAY]?.length) return cache[TODAY];
   try {
     const [y, m, d] = TODAY.split("-");
-    const r = await fetch(`https://api.wikimedia.org/feed/v1/wikipedia/de/onthisday/selected/${m}/${d}`);
+    const r = await fetch(`https://api.wikimedia.org/feed/v1/wikipedia/${LANG}/onthisday/selected/${m}/${d}`);
     const j = await r.json();
     const items = (j.selected || []).map((e, i) => {
       const p = e.pages?.find((p) => p.thumbnail) || e.pages?.[0] || {};
       // Wikimedia liefert nur feste Thumbnail-Größen – darum Original (wenn klein genug) oder das gelieferte Thumbnail unverändert
       const img = p.originalimage?.width <= 1200 ? p.originalimage.source : p.thumbnail?.source;
-      const yearLabel = e.year < 0 ? `${-e.year} vor Christus` : e.year;
+      const yearLabel = e.year < 0 ? t("bc", { n: -e.year }) : e.year;
       return {
-        id: `w${TODAY}-${i}`,
+        id: `w${LANG === "en" ? "en" : ""}${TODAY}-${i}`,
         cat: "heute",
-        kicker: `Heute vor ${+y - e.year} Jahren · ${yearLabel}`,
+        kicker: t("yearsAgo", { n: +y - e.year, y: yearLabel }),
         fact: e.text,
         detail: p.extract || "",
         source: "Wikipedia",
@@ -79,7 +81,7 @@ async function loadWiki() {
     });
     cache[TODAY] = items;
     Object.keys(cache).sort().slice(0, -7).forEach((k) => delete cache[k]); // nur letzte 7 Tage behalten
-    store.set("faktum-wiki", cache);
+    store.set(WIKI_KEY, cache);
     return items;
   } catch {
     return []; // offline oder API weg: App läuft mit eigenen Fakten weiter
@@ -110,8 +112,8 @@ function markLearned() {
   store.set("faktum-streak", s);
   renderStreak(true);
   const btn = $("#feed .post.daily .learn");
-  if (btn) { btn.classList.add("done"); btn.textContent = `🔥 Erledigt – ${s.count} ${s.count === 1 ? "Tag" : "Tage"} am Stück`; }
-  toast(s.count === 1 ? "Serie gestartet! Komm morgen wieder." : s.count === s.best && s.count > 1 ? `Neuer Rekord: ${s.count} Tage!` : `${s.count} Tage am Stück!`);
+  if (btn) { btn.classList.add("done"); btn.textContent = t("doneStreak", { n: s.count, d: dayWord(s.count) }); }
+  toast(s.count === 1 ? t("streakStart") : s.count === s.best && s.count > 1 ? t("streakRecord", { n: s.count }) : t("streakN", { n: s.count }));
 }
 
 function renderStreak(pop = false) {
@@ -119,23 +121,23 @@ function renderStreak(pop = false) {
   const n = streakNow();
   b.querySelector("b").textContent = n;
   b.classList.toggle("lit", doneToday());
-  b.setAttribute("aria-label", `Serie: ${n} Tage`);
+  b.setAttribute("aria-label", t("streakAriaN", { n }));
   if (pop) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
 }
 
 function streakInfo() {
   const s = getStreak(), n = streakNow();
   const msg = doneToday()
-    ? `🔥 ${n} ${n === 1 ? "Tag" : "Tage"} am Stück · Rekord ${s.best}`
-    : n ? `Noch nicht gelernt heute – sonst reißt deine Serie von ${n} Tagen`
-    : "Lerne den Fakt des Tages oder schaffe die Mythos-Runde, um eine Serie zu starten";
+    ? t("streakInfoDone", { n, d: dayWord(n), b: s.best })
+    : n ? t("streakInfoRisk", { n })
+    : t("streakInfoNone");
   toast(msg);
   if (!doneToday()) { showView("feed"); if (activeCat !== "alle") { activeCat = "alle"; renderStories(); resetFeed(); } }
 }
 
 // ---------- Rendering ----------
 function renderStories() {
-  const cats = [["alle", { name: "Alle", emoji: "✨", grad: ["#ff4d6d", "#ffd166"] }], ...Object.entries(CATS)];
+  const cats = [["alle", { name: t("all"), emoji: "✨", grad: ["#ff4d6d", "#ffd166"] }], ...Object.entries(CATS)];
   $("#stories").innerHTML = cats
     .filter(([key]) => key === "alle" || FACTS.some((f) => f.cat === key))
     .map(([key, c]) => `
@@ -157,19 +159,20 @@ function refill() {
 // Ende des Feeds statt Endlosschleife
 function showEnd() {
   if ($("#feed .feed-end")) return;
-  const where = activeCat === "alle" ? "" : ` aus „${CATS[activeCat].name}“`;
+  const where = activeCat === "alle" ? "" : t("endFrom", { c: CATS[activeCat].name });
   $("#feed").insertAdjacentHTML("beforeend", `
     <div class="feed-end">
       <div class="check">✓</div>
-      <b>Du hast alle ${shownCount} Beiträge${where} gesehen</b>
-      <p>Morgen früh kommen neue Fakten dazu.</p>
-      <button class="again">Nochmal von vorn</button>
+      <b>${t("endSeen", { n: shownCount, w: where })}</b>
+      <p>${t("endTomorrow")}</p>
+      <button class="again">${t("again")}</button>
     </div>`);
 }
 
 function splitDetail(text) {
   // Erster Satz als Vorschau – Satzende = Buchstabe + Punkt + Großbuchstabe (nicht "27. August")
-  const cut = text.search(/(?<=[a-zäöüß)])\.\s(?=[A-ZÄÖÜ])/);
+  // Englisch: auch nach Zahlen trennen ("in 2014. Blue whales"), dort gibt es kein "27. August"
+  const cut = text.search(LANG === "en" ? /(?<=[a-z0-9)%])\.\s(?=[A-Z])/ : /(?<=[a-zäöüß)])\.\s(?=[A-ZÄÖÜ])/);
   return cut < 0 ? [text, ""] : [text.slice(0, cut + 1), text.slice(cut + 2)];
 }
 
@@ -189,27 +192,27 @@ function postHTML(f, daily = false) {
   <article class="post ${daily ? "daily" : ""}" data-id="${esc(id)}">
     <div class="post-head">
       <span class="avatar" style="background:${gradient(c)}">${c.emoji}</span>
-      <div><b>${c.name}${isNew ? '<span class="new">NEU</span>' : ""}</b><small>Quelle: ${esc(f.source)}</small></div>
+      <div><b>${c.name}${isNew ? `<span class="new">${t("newBadge")}</span>` : ""}</b><small>${t("source")}: ${esc(f.source)}</small></div>
     </div>
     <div class="card ${f.image ? "photo" : ""}" style="background:${bg}">
-      <span class="kicker">${daily ? `★ Fakt des Tages · ${new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long" })}` : esc(f.kicker || "Wusstest du?")}</span>
+      <span class="kicker">${daily ? t("daily", { d: new Date().toLocaleDateString(LOCALE, { day: "numeric", month: "long" }) }) : esc(f.kicker || t("didYouKnow"))}</span>
       <p class="fact">${esc(f.fact)}</p>
-      ${typeof f.id === "number" ? `<span class="num">Fakt #${String(f.id).padStart(3, "0")}</span>` : ""}
+      ${typeof f.id === "number" ? `<span class="num">${t("factNo", { n: String(f.id).padStart(3, "0") })}</span>` : ""}
       ${f.image ? "" : `<span class="emoji">${c.emoji}</span>`}
       <div class="burst">${ICON.heart}</div>
     </div>
     <div class="actions">
-      <button class="like ${liked ? "on" : ""}" aria-label="Gefällt mir">${ICON.heart}</button>
-      <button class="share" aria-label="Teilen">${ICON.share}</button>
+      <button class="like ${liked ? "on" : ""}" aria-label="${t("like")}">${ICON.heart}</button>
+      <button class="share" aria-label="${t("share")}">${ICON.share}</button>
       <span class="spacer"></span>
-      <button class="save ${saved ? "on" : ""}" aria-label="Speichern">${ICON.save}</button>
+      <button class="save ${saved ? "on" : ""}" aria-label="${t("save")}">${ICON.save}</button>
     </div>
-    <div class="likes">${fmt(baseLikes(id) + (liked ? 1 : 0))} Gefällt mir</div>
+    <div class="likes">${fmt(baseLikes(id) + (liked ? 1 : 0))} ${t("like")}</div>
     <p class="detail"><b>faktum</b> ${esc(head)}<span class="more-text"> ${esc(rest)}</span>
-      ${rest ? '<button class="more-btn">… mehr</button>' : ""}
-      <span class="source">Quelle: ${sourceHTML}</span>
+      ${rest ? `<button class="more-btn">${t("more")}</button>` : ""}
+      <span class="source">${t("source")}: ${sourceHTML}</span>
     </p>
-    ${daily ? `<button class="learn ${doneToday() ? "done" : ""}">${doneToday() ? `🔥 Erledigt – ${streakNow()} ${streakNow() === 1 ? "Tag" : "Tage"} am Stück` : "✓ Gelernt – Serie weiterführen"}</button>` : ""}
+    ${daily ? `<button class="learn ${doneToday() ? "done" : ""}">${doneToday() ? t("doneStreak", { n: streakNow(), d: dayWord(streakNow()) }) : t("learnBtn")}</button>` : ""}
   </article>`;
 }
 
@@ -246,7 +249,7 @@ function toggleLike(post, forceOn = false) {
   store.set("faktum-likes", [...likes]);
   const on = likes.has(id);
   post.querySelector(".like").classList.toggle("on", on);
-  post.querySelector(".likes").textContent = `${fmt(baseLikes(id) + (on ? 1 : 0))} Gefällt mir`;
+  post.querySelector(".likes").textContent = `${fmt(baseLikes(id) + (on ? 1 : 0))} ${t("like")}`;
 }
 
 function toggleSave(post) {
@@ -257,15 +260,15 @@ function toggleSave(post) {
   store.set("faktum-saves", [...saves]);
   store.set("faktum-saved-data", data);
   post.querySelector(".save").classList.toggle("on", saves.has(id));
-  toast(saves.has(id) ? "Gespeichert" : "Entfernt");
+  toast(saves.has(id) ? t("saved") : t("removed"));
 }
 
 async function share(post) {
   const f = findFact(post.dataset.id);
-  const text = `${f.kicker || "Wusstest du?"} ${f.fact} (Quelle: ${f.source}${f.url ? " " + f.url : ""})`;
+  const text = `${f.kicker || t("didYouKnow")} ${f.fact} (${t("source")}: ${f.source}${f.url ? " " + f.url : ""})`;
   try {
     if (navigator.share) await navigator.share({ title: "faktum", text });
-    else { await navigator.clipboard.writeText(text); toast("Kopiert – jetzt einfügen und teilen"); }
+    else { await navigator.clipboard.writeText(text); toast(t("copied")); }
   } catch { /* Teilen abgebrochen */ }
 }
 
@@ -316,7 +319,7 @@ const dueIds = () => Object.entries(learn()).filter(([id, c]) => c.due <= TODAY 
 async function loadQuiz() {
   try {
     const list = await (await fetch("quiz.json", { cache: "no-cache" })).json();
-    QUIZ = Object.fromEntries(list.map((q) => [String(q.id), q]));
+    QUIZ = Object.fromEntries(list.map(localize).filter(Boolean).map((q) => [String(q.id), q]));
   } catch { QUIZ = {}; }
 }
 
@@ -367,12 +370,13 @@ function answerQuiz(btn) {
   const f = findFact(id);
   const after = box.querySelector(".quiz-after");
   after.hidden = false;
-  const next = right ? (c.box >= SURE_BOX ? "Sitzt! Wir fragen erst in " + INTERVALS[c.box] + " Tagen wieder." : `Nächste Wiederholung in ${INTERVALS[c.box]} ${INTERVALS[c.box] === 1 ? "Tag" : "Tagen"}.`) : "Kommt morgen nochmal dran.";
+  const n = INTERVALS[c.box];
+  const next = right ? (c.box >= SURE_BOX ? t("quizSure", { n }) : t("quizNext", { n, d: t(n === 1 ? "day" : "daysDat") })) : t("quizTomorrow");
   after.innerHTML = `
-    <b class="${right ? "right" : "wrong"}">${right ? "Richtig!" : "Nicht ganz."}</b>
+    <b class="${right ? "right" : "wrong"}">${right ? t("right") : t("notQuite")}</b>
     ${f ? `<p>${esc(f.fact)}</p>` : ""}
     <small>${next}</small>
-    ${box.dataset.where === "page" ? `<button class="learn quiz-next">Weiter →</button>` : ""}`;
+    ${box.dataset.where === "page" ? `<button class="learn quiz-next">${t("next")}</button>` : ""}`;
   if (box.dataset.where === "page") quizSession.answered++, right && quizSession.right++;
 }
 
@@ -387,7 +391,7 @@ function feedQuizCard() {
   <article class="post quizcard">
     <div class="post-head">
       <span class="avatar quiz-avatar">🧠</span>
-      <div><b>Kurz-Quiz</b><small>Erinnerst du dich?</small></div>
+      <div><b>${t("quickQuiz")}</b><small>${t("remember")}</small></div>
     </div>
     ${quizHTML(id, "feed")}
   </article>`;
@@ -417,9 +421,9 @@ function renderQuizStats() {
   const sure = l.filter(([, c]) => c.box >= SURE_BOX).length;
   const due = l.filter(([, c]) => c.due <= TODAY).length;
   $("#quiz-stats").innerHTML = `
-    <div><b>${fmt(l.length)}</b><span>gelesen</span></div>
-    <div><b>${fmt(sure)}</b><span>sicher gemerkt</span></div>
-    <div><b>${fmt(due)}</b><span>heute fällig</span></div>`;
+    <div><b>${fmt(l.length)}</b><span>${t("statRead")}</span></div>
+    <div><b>${fmt(sure)}</b><span>${t("statSure")}</span></div>
+    <div><b>${fmt(due)}</b><span>${t("statDue")}</span></div>`;
 }
 
 function nextQuiz() {
@@ -430,7 +434,7 @@ function nextQuiz() {
     const f = findFact(id), c = CATS[f?.cat] || CATS.alltag;
     stage.innerHTML = `
       <div class="quiz-card" style="background:${gradient(c)}">
-        <span class="kicker">${c.emoji} ${c.name}${quizSession.free ? " · Freies Üben" : ""}</span>
+        <span class="kicker">${c.emoji} ${c.name}${quizSession.free ? " · " + t("freePractice") : ""}</span>
         ${quizHTML(id, "page")}
       </div>`;
     return;
@@ -439,18 +443,18 @@ function nextQuiz() {
   const l = learn();
   const tomorrow = read.filter((x) => l[x].due === addDays(1)).length;
   if (!read.length) {
-    stage.innerHTML = `<div class="feed-end"><div class="check">🧠</div><b>Noch nichts zum Abfragen</b>
-      <p>Lies ein paar Fakten im Feed. Danach fragen wir dich hier ab, damit sie hängen bleiben.</p></div>`;
+    stage.innerHTML = `<div class="feed-end"><div class="check">🧠</div><b>${t("nothingTitle")}</b>
+      <p>${t("nothingText")}</p></div>`;
     return;
   }
-  const result = quizSession.answered ? `<p>${quizSession.right} von ${quizSession.answered} richtig.</p>` : "";
+  const result = quizSession.answered ? `<p>${t("xOfY", { r: quizSession.right, n: quizSession.answered })}</p>` : "";
   stage.innerHTML = `
     <div class="feed-end">
       <div class="check">✓</div>
-      <b>${quizSession.free ? "Übungsrunde fertig" : "Alles wiederholt"}</b>
+      <b>${quizSession.free ? t("practiceDone") : t("allRepeated")}</b>
       ${result}
-      <p>${tomorrow ? `Morgen ${tomorrow === 1 ? "ist 1 Frage" : `sind ${tomorrow} Fragen`} fällig.` : "Lies im Feed weiter – neue Fakten kommen dann hier dran."}</p>
-      <button class="again quiz-free">Freies Üben (10 Fragen)</button>
+      <p>${tomorrow ? (tomorrow === 1 ? t("dueTomorrow1") : t("dueTomorrowN", { n: tomorrow })) : t("keepReading")}</p>
+      <button class="again quiz-free">${t("freeBtn")}</button>
     </div>`;
 }
 
@@ -504,9 +508,9 @@ const getRound = () => {
 
 async function startMyths() {
   if (!MYTHS) {
-    try { MYTHS = await (await fetch("myths.json", { cache: "no-cache" })).json(); } catch { MYTHS = []; }
+    try { MYTHS = (await (await fetch("myths.json", { cache: "no-cache" })).json()).map(localize).filter(Boolean); } catch { MYTHS = []; }
   }
-  if (!MYTHS.length) { $("#myth-stage").innerHTML = `<p class="empty">Gerade keine Verbindung. Versuch es gleich nochmal.</p>`; return; }
+  if (!MYTHS.length) { $("#myth-stage").innerHTML = `<p class="empty">${t("noConnection")}</p>`; return; }
   renderMyth();
 }
 
@@ -514,8 +518,8 @@ function renderMythStats(round) {
   const done = Object.keys(round.answers).length;
   const right = Object.values(round.answers).filter(Boolean).length;
   const s = mythStats();
-  $("#myth-score").innerHTML = done ? `Heute <b>${right} von ${done}</b> richtig` : `Heute <b>${round.ids.length} Aussagen</b>`;
-  $("#myth-total").textContent = s.answered ? `Insgesamt ${fmt(s.right)} von ${fmt(s.answered)} richtig (${Math.round((s.right / s.answered) * 100)} %)` : "Fünf Aussagen pro Tag – um Mitternacht kommt eine neue Runde.";
+  $("#myth-score").innerHTML = done ? t("mythToday", { r: right, n: done }) : t("mythTodayN", { n: round.ids.length });
+  $("#myth-total").textContent = s.answered ? t("mythTotal", { r: fmt(s.right), n: fmt(s.answered), p: Math.round((s.right / s.answered) * 100) }) : t("mythIntro");
   $("#myth-progress").innerHTML = round.ids
     .map((id, i) => `<span class="${id in round.answers ? (round.answers[id] ? "ok" : "bad") : i === done ? "now" : ""}"></span>`)
     .join("");
@@ -536,20 +540,20 @@ function renderMyth() {
   const pos = round.ids.indexOf(openId) + 1;
   $("#myth-stage").innerHTML = `
     <div class="myth-card" style="background:${gradient(c)}">
-      <span class="kicker">${c.emoji} ${c.name} · ${pos} von ${round.ids.length}</span>
+      <span class="kicker">${c.emoji} ${c.name} · ${t("ofN", { i: pos, n: round.ids.length })}</span>
       <p class="fact">${esc(m.claim)}</p>
-      ${answered ? `<span class="myth-stamp ${m.answer ? "yes" : "no"}">${m.answer ? "Fakt" : "Mythos"}</span>` : ""}
+      ${answered ? `<span class="myth-stamp ${m.answer ? "yes" : "no"}">${m.answer ? t("fact") : t("myth")}</span>` : ""}
     </div>
     ${answered ? `
     <div class="myth-result">
-      <b class="${right ? "right" : "wrong"}">${right ? "Richtig!" : "Leider daneben."}</b>
+      <b class="${right ? "right" : "wrong"}">${right ? t("right") : t("missed")}</b>
       <p>${esc(m.explain)}</p>
-      <span class="source">Quelle: ${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)}</a>` : esc(m.source)}</span>
-      <button class="learn myth-next">${pos === round.ids.length ? "Runde abschließen →" : "Nächste Aussage →"}</button>
+      <span class="source">${t("source")}: ${m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.source)}</a>` : esc(m.source)}</span>
+      <button class="learn myth-next">${pos === round.ids.length ? t("finishRound") : t("nextClaim")}</button>
     </div>` : `
     <div class="myth-choices">
-      <button class="myth-btn no" data-guess="false">✗ Mythos</button>
-      <button class="myth-btn yes" data-guess="true">✓ Fakt</button>
+      <button class="myth-btn no" data-guess="false">${t("btnMyth")}</button>
+      <button class="myth-btn yes" data-guess="true">${t("btnFact")}</button>
     </div>`}`;
 }
 
@@ -573,18 +577,18 @@ let countdownTimer;
 function renderRoundEnd(round) {
   const right = Object.values(round.answers).filter(Boolean).length;
   const n = round.ids.length;
-  const msg = right === n ? "Perfekt, alles richtig!" : right >= n - 1 ? "Stark!" : right >= n / 2 ? "Gut gemacht!" : "Morgen klappt es besser!";
+  const msg = right === n ? t("perfect") : right >= n - 1 ? t("strong") : right >= n / 2 ? t("good") : t("tomorrowBetter");
   const streak = streakNow();
   $("#myth-stage").innerHTML = `
     <div class="round-end">
       <div class="check">${right}/${n}</div>
       <b>${msg}</b>
-      <p>Die Tagesrunde ist geschafft${doneToday() ? ` · 🔥 ${streak} ${streak === 1 ? "Tag" : "Tage"} am Stück` : ""}.</p>
-      <p class="next-round">Neue Runde in <b id="myth-countdown"></b></p>
+      <p>${t("roundDone", { s: doneToday() ? t("streakSuffix", { n: streak, d: dayWord(streak) }) : "" })}</p>
+      <p class="next-round">${t("newRoundIn")} <b id="myth-countdown"></b></p>
       <ul class="round-list">
         ${round.ids.map((id) => {
           const m = MYTHS.find((x) => x.id === id);
-          return m ? `<li class="${round.answers[id] ? "ok" : "bad"}"><span>${round.answers[id] ? "✓" : "✗"}</span><p>${esc(m.claim)} <em>${m.answer ? "Fakt" : "Mythos"}</em></p></li>` : "";
+          return m ? `<li class="${round.answers[id] ? "ok" : "bad"}"><span>${round.answers[id] ? "✓" : "✗"}</span><p>${esc(m.claim)} <em>${m.answer ? t("fact") : t("myth")}</em></p></li>` : "";
         }).join("")}
       </ul>
     </div>`;
@@ -595,7 +599,7 @@ function renderRoundEnd(round) {
     const mid = new Date(); mid.setHours(24, 0, 0, 0);
     const left = mid - Date.now();
     const h = Math.floor(left / 3.6e6), mnt = Math.floor((left % 3.6e6) / 6e4), sec = Math.floor((left % 6e4) / 1e3);
-    el.textContent = `${h} Std. ${String(mnt).padStart(2, "0")} Min. ${String(sec).padStart(2, "0")} Sek.`;
+    el.textContent = t("countdown", { h, m: String(mnt).padStart(2, "0"), s: String(sec).padStart(2, "0") });
   };
   clearInterval(countdownTimer);
   tick();
@@ -619,7 +623,7 @@ $("#stories").addEventListener("click", (e) => {
 
 let lastTap = 0;
 $("#feed").addEventListener("click", (e) => {
-  if (e.target.closest(".again")) { resetFeed(); toast("Neu gemischt"); return; }
+  if (e.target.closest(".again")) { resetFeed(); toast(t("shuffled")); return; }
   const post = e.target.closest(".post");
   if (!post) return;
   if (e.target.closest(".like")) return toggleLike(post);
@@ -655,7 +659,8 @@ document.querySelectorAll(".tab").forEach((t) =>
 );
 
 $("#btn-streak").addEventListener("click", streakInfo);
-$("#btn-shuffle").addEventListener("click", () => { resetFeed(); toast("Neu gemischt"); });
+$("#btn-shuffle").addEventListener("click", () => { resetFeed(); toast(t("shuffled")); });
+$("#btn-lang").addEventListener("click", () => setLang(LANG === "en" ? "de" : "en"));
 
 new IntersectionObserver((entries) => {
   if (entries[0].isIntersecting && !$("#feed").hidden) loadMore(4);
@@ -683,16 +688,16 @@ async function updateBell() {
   bell.classList.toggle("unsupported", !pushSupported);
   const on = pushSupported && Notification.permission === "granted" && !!(await currentSub());
   bell.classList.toggle("on", on);
-  bell.setAttribute("aria-label", on ? "Benachrichtigungen ausschalten" : "Benachrichtigungen einschalten");
+  bell.setAttribute("aria-label", on ? t("bellOff") : t("bellOn"));
 }
 
 async function toggleBell() {
   if (!pushSupported) {
     const iosVersion = +(navigator.userAgent.match(/OS (\d+)_(\d+)/) || []).slice(1, 3).join(".") || 0;
     return toast(
-      isIOS && !isStandalone ? "Öffne faktum über das Icon auf dem Home-Bildschirm"
-      : isIOS && iosVersion && iosVersion < 16.4 ? `Braucht iOS 16.4 oder neuer (du hast ${iosVersion})`
-      : "Dieser Browser kann keine Benachrichtigungen"
+      isIOS && !isStandalone ? t("iosHome")
+      : isIOS && iosVersion && iosVersion < 16.4 ? t("iosOld", { v: iosVersion })
+      : t("noPush")
     );
   }
   try {
@@ -700,21 +705,21 @@ async function toggleBell() {
     if (existing && Notification.permission === "granted") {
       await postJSON("/unsubscribe", { endpoint: existing.endpoint }).catch(() => {});
       await existing.unsubscribe();
-      toast("Benachrichtigungen aus");
+      toast(t("pushOff"));
     } else {
       if ((await Notification.requestPermission()) !== "granted") {
-        toast("Benachrichtigungen sind nicht erlaubt");
+        toast(t("pushDenied"));
         return updateBell();
       }
       const reg = await navigator.serviceWorker.ready;
       const sub = existing || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToBytes(VAPID_PUBLIC) }));
       const res = await postJSON("/subscribe", sub.toJSON());
       if (!res.ok) throw new Error(`Server antwortet ${res.status}`);
-      toast("Benachrichtigungen an");
+      toast(t("pushOn"));
     }
   } catch (err) {
     console.error("Push:", err);
-    toast("Hat nicht geklappt – bitte später nochmal");
+    toast(t("pushFail"));
   }
   updateBell();
 }
@@ -730,7 +735,7 @@ $("#btn-bell").addEventListener("click", toggleBell);
   resetFeed();
   updateBell();
   const fresh = FACTS.filter((f) => f.added === TODAY).length;
-  if (fresh) toast(`${fresh} neue Beiträge heute`);
+  if (fresh) toast(t("freshToday", { n: fresh }));
 })();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {

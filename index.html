@@ -16,24 +16,25 @@
     <header class="topbar">
       <h1 class="logo">faktum<span>.</span></h1>
       <div class="top-actions">
-        <button class="streak" id="btn-streak" aria-label="Serie"><span>🔥</span><b>0</b></button>
-        <button class="icon-btn" id="btn-bell" aria-label="Benachrichtigungen">
+        <button class="streak" id="btn-streak" data-i18n-aria="streakAria" aria-label="Serie"><span>🔥</span><b>0</b></button>
+        <button class="lang-btn" id="btn-lang" data-i18n="langBtn" data-i18n-aria="langAria" aria-label="Switch to English">EN</button>
+        <button class="icon-btn" id="btn-bell" data-i18n-aria="bellAria" aria-label="Benachrichtigungen">
           <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>
         </button>
-        <button class="icon-btn" id="btn-shuffle" aria-label="Neu mischen">
+        <button class="icon-btn" id="btn-shuffle" data-i18n-aria="shuffleAria" aria-label="Neu mischen">
           <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
         </button>
       </div>
     </header>
 
-    <nav class="stories" id="stories" aria-label="Kategorien"></nav>
+    <nav class="stories" id="stories" data-i18n-aria="catsAria" aria-label="Kategorien"></nav>
 
     <main id="feed" class="feed"></main>
     <div id="sentinel" class="sentinel"></div>
 
     <section id="myth" class="myth" hidden>
       <div class="myth-top">
-        <h2>Mythos oder Fakt?</h2>
+        <h2 data-i18n="mythTitle">Mythos oder Fakt?</h2>
         <span class="myth-score" id="myth-score"></span>
       </div>
       <p class="myth-total" id="myth-total"></p>
@@ -42,28 +43,28 @@
     </section>
 
     <section id="quiz" class="myth" hidden>
-      <div class="myth-top"><h2>Quiz</h2><span class="myth-score">Was hast du behalten?</span></div>
+      <div class="myth-top"><h2 data-i18n="quizTitle">Quiz</h2><span class="myth-score" data-i18n="quizSub">Was hast du behalten?</span></div>
       <div class="quiz-stats" id="quiz-stats"></div>
       <div id="quiz-stage"></div>
     </section>
 
     <section id="saved" class="saved" hidden>
-      <h2>Gespeichert</h2>
-      <p class="empty" id="saved-empty">Noch nichts gespeichert. Tippe auf das Lesezeichen unter einem Fakt.</p>
+      <h2 data-i18n="savedTitle">Gespeichert</h2>
+      <p class="empty" id="saved-empty" data-i18n="savedEmpty">Noch nichts gespeichert. Tippe auf das Lesezeichen unter einem Fakt.</p>
       <div class="grid" id="saved-grid"></div>
     </section>
 
     <nav class="tabbar">
-      <button class="tab active" data-view="feed" aria-label="Feed">
+      <button class="tab active" data-view="feed" data-i18n-aria="tabFeed" aria-label="Feed">
         <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
       </button>
-      <button class="tab" data-view="quiz" aria-label="Quiz">
+      <button class="tab" data-view="quiz" data-i18n-aria="tabQuiz" aria-label="Quiz">
         <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
       </button>
-      <button class="tab" data-view="myth" aria-label="Mythos oder Fakt">
+      <button class="tab" data-view="myth" data-i18n-aria="tabMyth" aria-label="Mythos oder Fakt">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><circle cx="12" cy="17.6" r="1" class="dot"/></svg>
       </button>
-      <button class="tab" data-view="saved" aria-label="Gespeichert">
+      <button class="tab" data-view="saved" data-i18n-aria="tabSaved" aria-label="Gespeichert">
         <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
       </button>
     </nav>
@@ -71,6 +72,7 @@
 
   <div class="toast" id="toast" role="status"></div>
 
+  <script src="i18n.js"></script>
   <script src="cats.js"></script>
   <script src="app.js"></script>
 </body>

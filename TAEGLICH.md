@@ -21,6 +21,8 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
    `{"id":<nächste Zahl>,"cat":"...","fact":"Überschrift, max. 110 Zeichen","detail":"Zwei kurze Sätze Erklärung.","source":"Name der Quelle","url":"https://…","added":"<heute YYYY-MM-DD>"}`
    - Deutsch, Du-Ton, locker, keine Abkürzungen mit Punkt (kein „ca.“, „z. B.“, „v. Chr.“) im `detail`.
    - `url` = die Seite, mit der du den Fakt belegt hast.
+   - **Englische Fassung** im Feld `en` am Ende des Eintrags: `"en":{"fact":"…","detail":"…"}`. Inhaltlich exakt dieselbe Aussage und dieselben Zahlen,
+     natürliches Englisch, Du-Ton wird zu „you“, Zahlen mit englischem Format (1,000 / 0.69). Ohne `en` taucht der Fakt in der englischen App nicht auf.
 6. Einträge ans Ende des Arrays in `facts.json` anhängen. Danach prüfen, dass die Datei gültiges JSON ist
    (z. B. `node -e "require('./facts.json')"`), und dass die ids eindeutig sind.
 6a. **Quizfrage zu jedem neuen Fakt** in `quiz.json` (die App fragt damit ab, was man gelesen hat):
@@ -28,6 +30,7 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
    - Die richtige Antwort muss direkt aus `fact` oder `detail` des geprüften Fakts stammen, nichts Neues dazuerfinden.
    - Die beiden falschen Antworten müssen eindeutig falsch sein, aber plausibel klingen. Keine Antwort, die man mit gutem Grund auch für richtig halten könnte.
    - Kurz halten: Frage max. 90 Zeichen, Antworten max. 45 Zeichen.
+   - Englische Fassung im Feld `en`: `"en":{"q":"…","a":"…","w":["…","…"]}`, gleiche Reihenfolge der falschen Antworten.
    - Danach `node -e "require('./quiz.json')"` prüfen und dass jede neue Fakt-id genau einen Quiz-Eintrag hat.
 6b. **2 neue Aussagen für „Mythos oder Fakt?“** in `myths.json`:
    - Eine davon ein verbreiteter Irrtum (`"answer": false`), die andere eine wahre Aussage, die viele für falsch halten (`"answer": true`).
@@ -35,7 +38,8 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
    - Keine Dopplung mit vorhandenen Einträgen in `myths.json` oder `facts.json`.
    - **Per Websuche prüfen** wie in Schritt 4, sowohl die Antwort als auch jede Zahl in `explain`. Absolute Wörter („alle“, „nie“, „einzige“) nur, wenn die Quelle sie genau so deckt.
    - Format je Eintrag (eine Zeile, wie die vorhandenen):
-     `{"id":"m<nächste Zahl>","cat":"...","claim":"Die Behauptung, max. 110 Zeichen","answer":true|false,"explain":"Zwei kurze Sätze, warum.","source":"Name der Quelle","url":"https://…","added":"<heute YYYY-MM-DD>"}`
+     `{"id":"m<nächste Zahl>","cat":"...","claim":"Die Behauptung, max. 110 Zeichen","answer":true|false,"explain":"Zwei kurze Sätze, warum.","source":"Name der Quelle","url":"https://…","added":"<heute YYYY-MM-DD>","en":{"claim":"…","explain":"…"}}`
+   - `en` = englische Fassung von `claim` und `explain`, inhaltlich identisch.
    - Ans Ende des Arrays anhängen, danach `node -e "require('./myths.json')"` und eindeutige ids prüfen.
 7. **Online stellen:** in diesem Ordner
    `git add facts.json myths.json quiz.json && git commit -m "Fakten vom <heute YYYY-MM-DD>" && git push`
