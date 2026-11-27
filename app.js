@@ -304,7 +304,8 @@ async function startMyths() {
   }
   if (mythCurrent && !mythCurrent.answered) return renderMythStats(); // laufende Frage behalten
   const done = mythState();
-  mythQueue = shuffle(MYTHS.filter((m) => !(m.id in done)));
+  const open = MYTHS.filter((m) => !(m.id in done));
+  mythQueue = [...shuffle(open.filter((m) => m.added === TODAY)), ...shuffle(open.filter((m) => m.added !== TODAY))]; // Neues von heute zuerst
   nextMyth();
 }
 

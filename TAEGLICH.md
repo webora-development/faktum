@@ -5,8 +5,9 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
 
 ## Auftrag
 
-1. `facts.json` in diesem Ordner lesen. Höchste `id` merken, alle vorhandenen Fakten als Ausschlussliste nehmen.
-2. Prüfen, ob es schon Einträge mit `"added": "<heutiges Datum YYYY-MM-DD>"` gibt. Wenn ja: nichts tun, kurz melden, Ende.
+1. `facts.json` und `myths.json` in diesem Ordner lesen. Höchste `id` merken, alle vorhandenen Einträge als Ausschlussliste nehmen.
+2. Prüfen, ob es in `facts.json` schon Einträge mit `"added": "<heutiges Datum YYYY-MM-DD>"` gibt. Wenn ja: Fakten-Teil (Schritt 3 bis 6) überspringen.
+   Dasselbe für `myths.json`: gibt es dort schon Einträge von heute, Mythen-Teil (Schritt 6a) überspringen. Ist beides erledigt: kurz melden, Ende.
 3. **5 neue Fakten** auswählen:
    - Kategorien (`cat`): weltall, tiere, koerper, geschichte, natur, technik, essen, sprache, alltag.
      Bevorzugt die Kategorien, die in facts.json am wenigsten Einträge haben.
@@ -22,11 +23,19 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
    - `url` = die Seite, mit der du den Fakt belegt hast.
 6. Einträge ans Ende des Arrays in `facts.json` anhängen. Danach prüfen, dass die Datei gültiges JSON ist
    (z. B. `node -e "require('./facts.json')"`), und dass die ids eindeutig sind.
+6a. **2 neue Aussagen für „Mythos oder Fakt?“** in `myths.json`:
+   - Eine davon ein verbreiteter Irrtum (`"answer": false`), die andere eine wahre Aussage, die viele für falsch halten (`"answer": true`).
+   - Die Aussage (`claim`) muss eindeutig richtig oder falsch sein. Nichts, wo Fachleute streiten oder „kommt drauf an“ die ehrliche Antwort ist.
+   - Keine Dopplung mit vorhandenen Einträgen in `myths.json` oder `facts.json`.
+   - **Per Websuche prüfen** wie in Schritt 4, sowohl die Antwort als auch jede Zahl in `explain`. Absolute Wörter („alle“, „nie“, „einzige“) nur, wenn die Quelle sie genau so deckt.
+   - Format je Eintrag (eine Zeile, wie die vorhandenen):
+     `{"id":"m<nächste Zahl>","cat":"...","claim":"Die Behauptung, max. 110 Zeichen","answer":true|false,"explain":"Zwei kurze Sätze, warum.","source":"Name der Quelle","url":"https://…","added":"<heute YYYY-MM-DD>"}`
+   - Ans Ende des Arrays anhängen, danach `node -e "require('./myths.json')"` und eindeutige ids prüfen.
 7. **Online stellen:** in diesem Ordner
-   `git add facts.json && git commit -m "Fakten vom <heute YYYY-MM-DD>" && git push`
+   `git add facts.json myths.json && git commit -m "Fakten vom <heute YYYY-MM-DD>" && git push`
    ausführen. GitHub Pages veröffentlicht die App danach automatisch unter
    https://webora-development.github.io/faktum/ (dauert 1–2 Minuten).
    Schlägt der Push fehl (z. B. Anmeldung abgelaufen): Commit lokal lassen, Fehler melden – nichts erzwingen (kein `--force`).
-8. Kurz melden: welche 5 Fakten neu sind, jeweils mit Quelle, und ob der Upload geklappt hat.
+8. Kurz melden: welche 5 Fakten und welche 2 Mythos-Aussagen neu sind, jeweils mit Quelle, und ob der Upload geklappt hat.
 
-Keine andere Datei im Ordner verändern.
+Keine andere Datei im Ordner verändern als `facts.json` und `myths.json`.
