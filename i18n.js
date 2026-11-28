@@ -10,7 +10,7 @@ const STRINGS = {
     streakAria: "Serie", bellAria: "Benachrichtigungen", shuffleAria: "Neu mischen", catsAria: "Kategorien",
     langAria: "Switch to English", langBtn: "EN",
     mythTitle: "Mythos oder Fakt?", quizTitle: "Quiz", quizSub: "Was hast du behalten?",
-    savedTitle: "Gespeichert", savedEmpty: "Noch nichts gespeichert. Tippe auf das Lesezeichen unter einem Fakt.",
+    savedTitle: "Gespeichert", savedEmpty: "Noch nichts gespeichert. Tippe auf das Lesezeichen unter einem Fakt.", savedSearch: "Gespeicherte Fakten durchsuchen", allCats: "Alle", savedNone: "Nichts gefunden für „{q}“.", savedNoneCat: "Hier ist nichts gespeichert.",
     tabFeed: "Feed", tabQuiz: "Quiz", tabMyth: "Mythos oder Fakt", tabSaved: "Gespeichert",
     all: "Alle", day: "Tag", days: "Tage", daysDat: "Tagen",
     bc: "{n} vor Christus", yearsAgo: "Heute vor {n} Jahren · {y}",
@@ -22,7 +22,7 @@ const STRINGS = {
     endFrom: " aus „{c}“", endSeen: "Du hast alle {n} Beiträge{w} gesehen", endTomorrow: "Morgen früh kommen neue Fakten dazu.", again: "Nochmal von vorn",
     newBadge: "NEU", source: "Quelle", daily: "★ Fakt des Tages · {d}", factNo: "Nr. {n}",
     save: "Speichern", more: "… mehr",
-    saved: "Gespeichert", removed: "Entfernt", shuffled: "Neu gemischt",
+    saved: "Gespeichert", removed: "Entfernt", undo: "Rückgängig", shuffled: "Neu gemischt",
     quizSure: "Sitzt! Wir fragen erst in {n} Tagen wieder.", quizNext: "Nächste Wiederholung in {n} {d}.", quizTomorrow: "Kommt morgen nochmal dran.",
     right: "Richtig!", notQuite: "Nicht ganz.", next: "Weiter →",
     quickQuiz: "Kurz-Quiz", remember: "Erinnerst du dich?",
@@ -50,7 +50,7 @@ const STRINGS = {
     streakAria: "Streak", bellAria: "Notifications", shuffleAria: "Shuffle", catsAria: "Categories",
     langAria: "Auf Deutsch umschalten", langBtn: "DE",
     mythTitle: "Myth or Fact?", quizTitle: "Quiz", quizSub: "What do you remember?",
-    savedTitle: "Saved", savedEmpty: "Nothing saved yet. Tap the bookmark below a fact.",
+    savedTitle: "Saved", savedEmpty: "Nothing saved yet. Tap the bookmark below a fact.", savedSearch: "Search saved facts", allCats: "All", savedNone: "Nothing found for “{q}”.", savedNoneCat: "Nothing saved here.",
     tabFeed: "Feed", tabQuiz: "Quiz", tabMyth: "Myth or Fact", tabSaved: "Saved",
     all: "All", day: "day", days: "days", daysDat: "days",
     bc: "{n} BC", yearsAgo: "{n} years ago today · {y}",
@@ -62,7 +62,7 @@ const STRINGS = {
     endFrom: " from “{c}”", endSeen: "You've seen all {n} posts{w}", endTomorrow: "New facts arrive tomorrow morning.", again: "Start over",
     newBadge: "NEW", source: "Source", daily: "★ Fact of the day · {d}", factNo: "No. {n}",
     save: "Save", more: "… more",
-    saved: "Saved", removed: "Removed", shuffled: "Shuffled",
+    saved: "Saved", removed: "Removed", undo: "Undo", shuffled: "Shuffled",
     quizSure: "Got it! We'll ask again in {n} days.", quizNext: "Next review in {n} {d}.", quizTomorrow: "You'll get this one again tomorrow.",
     right: "Correct!", notQuite: "Not quite.", next: "Next →",
     quickQuiz: "Quick quiz", remember: "Do you remember?",
@@ -100,4 +100,5 @@ window.setLang = (lang) => { localStorage.setItem("faktum-lang", lang); location
 document.documentElement.lang = LANG;
 document.title = t("title");
 document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+document.querySelectorAll("[data-i18n-ph]").forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
 document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));

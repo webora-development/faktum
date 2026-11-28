@@ -49,9 +49,17 @@
     </section>
 
     <section id="saved" class="saved" hidden>
-      <h2 data-i18n="savedTitle">Gespeichert</h2>
+      <h2><span data-i18n="savedTitle">Gespeichert</span> <span class="saved-count" id="saved-count"></span></h2>
       <p class="empty" id="saved-empty" data-i18n="savedEmpty">Noch nichts gespeichert. Tippe auf das Lesezeichen unter einem Fakt.</p>
-      <div class="grid" id="saved-grid"></div>
+      <div class="saved-tools" id="saved-tools" hidden>
+        <div class="saved-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="saved-q" data-i18n-ph="savedSearch" placeholder="Gespeicherte Fakten durchsuchen" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="saved-chips" id="saved-chips"></div>
+      </div>
+      <p class="empty" id="saved-none" hidden></p>
+      <div class="saved-list" id="saved-grid"></div>
     </section>
 
     <nav class="tabbar">

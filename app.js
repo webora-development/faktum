@@ -235,33 +235,98 @@ function resetFeed() {
 }
 
 // ---------- Aktionen ----------
-function toggleSave(post) {
-  const id = post.dataset.id;
+// Speichern/Entfernen. Gleicher Fakt kann mehrfach im Bild sein (Fakt des Tages + Feed) – alle Lesezeichen mitziehen.
+function setSaved(id, on) {
+  id = String(id);
   const data = store.get("faktum-saved-data", {}); // Kopie, damit Wikipedia-Beiträge auch morgen noch da sind
-  if (saves.has(id)) { saves.delete(id); delete data[id]; }
-  else { saves.add(id); data[id] = findFact(id); }
+  const f = findFact(id);
+  if (on && f) { saves.delete(id); saves.add(id); data[id] = f; } // ans Ende = neuestes
+  else { saves.delete(id); delete data[id]; }
   store.set("faktum-saves", [...saves]);
   store.set("faktum-saved-data", data);
-  post.querySelector(".save").classList.toggle("on", saves.has(id));
-  toast(saves.has(id) ? t("saved") : t("removed"));
+  document.querySelectorAll(".post").forEach((p) => {
+    if (p.dataset.id === id) p.querySelector(".save")?.classList.toggle("on", saves.has(id));
+  });
+  updateSavedCount();
+}
+
+function toggleSave(post) {
+  const id = post.dataset.id;
+  const on = !saves.has(id);
+  setSaved(id, on);
+  if (on) return toast(t("saved"));
+  // Entfernen rückgängig machbar; in der Gespeichert-Liste verschwindet die Karte
+  if (post.closest("#saved-grid")) {
+    post.classList.add("gone");
+    setTimeout(() => { post.remove(); $("#saved-empty").hidden = saves.size > 0; }, 250);
+  }
+  toast(t("removed"), t("undo"), () => {
+    setSaved(id, true);
+    if (!$("#saved").hidden) renderSaved();
+  });
 }
 
 let toastTimer;
-function toast(msg) {
-  const t = $("#toast");
-  t.textContent = msg;
-  t.classList.add("show");
+function toast(msg, actionLabel, onAction) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.toggle("has-action", !!actionLabel);
+  if (actionLabel) {
+    const b = document.createElement("button");
+    b.className = "toast-action";
+    b.textContent = actionLabel;
+    b.onclick = () => { el.classList.remove("show"); onAction(); };
+    el.append(b);
+  }
+  el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  toastTimer = setTimeout(() => el.classList.remove("show"), actionLabel ? 4000 : 1800);
 }
 
-function renderSaved() {
-  const items = [...saves].map(findFact).filter(Boolean);
-  $("#saved-empty").hidden = items.length > 0;
-  $("#saved-grid").innerHTML = items
-    .map((f) => `<button class="tile" data-id="${esc(f.id)}" style="background:${gradient(CATS[f.cat])}">${esc(f.fact)}</button>`)
-    .join("");
+function updateSavedCount() {
+  const c = $("#saved-count");
+  if (c) c.textContent = saves.size ? `(${saves.size})` : "";
 }
+
+// Gespeicherte Fakten als vollständige Karten, neueste zuerst – filterbar nach Suchtext und Kategorie
+let savedCat = "alle";
+// Für die Suche: Groß/klein und Akzente egal („Kafer“ findet „Käfer“)
+const norm = (s = "") => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+function renderSaved() {
+  const items = [...saves].reverse().map(findFact).filter((f) => f && CATS[f.cat]);
+  $("#saved-empty").hidden = items.length > 0;
+  $("#saved-tools").hidden = items.length === 0;
+
+  // Kategorie-Chips nur für Kategorien, in denen etwas gespeichert ist
+  const counts = {};
+  for (const f of items) counts[f.cat] = (counts[f.cat] || 0) + 1;
+  if (savedCat !== "alle" && !counts[savedCat]) savedCat = "alle";
+  const chip = (key, label, n) =>
+    `<button class="chip ${savedCat === key ? "on" : ""}" data-cat="${key}">${label} <span>${n}</span></button>`;
+  $("#saved-chips").innerHTML =
+    chip("alle", t("allCats"), items.length) +
+    Object.keys(CATS).filter((k) => counts[k]).map((k) => chip(k, `${CATS[k].emoji} ${esc(CATS[k].name)}`, counts[k])).join("");
+
+  const q = norm($("#saved-q").value.trim());
+  const shown = items.filter((f) =>
+    (savedCat === "alle" || f.cat === savedCat) &&
+    (!q || norm([f.fact, f.detail, f.source, f.kicker, CATS[f.cat].name].join(" ")).includes(q))
+  );
+  const none = $("#saved-none");
+  none.hidden = !items.length || shown.length > 0;
+  none.textContent = q ? t("savedNone", { q: $("#saved-q").value.trim() }) : t("savedNoneCat");
+  $("#saved-grid").innerHTML = shown.map((f) => postHTML(f)).join("");
+  updateSavedCount();
+}
+
+$("#saved-q").addEventListener("input", renderSaved);
+$("#saved-chips").addEventListener("click", (e) => {
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  savedCat = c.dataset.cat;
+  renderSaved();
+});
 
 function showView(view) {
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === view));
@@ -605,11 +670,10 @@ $("#feed").addEventListener("click", (e) => {
 });
 
 $("#saved-grid").addEventListener("click", (e) => {
-  const tile = e.target.closest(".tile");
-  if (!tile) return;
-  const f = findFact(tile.dataset.id);
-  showView("feed");
-  $("#feed").insertAdjacentHTML("afterbegin", postHTML(f));
+  const post = e.target.closest(".post");
+  if (!post) return;
+  if (e.target.closest(".save")) return toggleSave(post);
+  if (e.target.closest(".more-btn, .detail") && !e.target.closest("a")) return post.querySelector(".detail")?.classList.add("open");
 });
 
 document.querySelectorAll(".tab").forEach((t) =>

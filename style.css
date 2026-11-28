@@ -198,3 +198,26 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .quiz-stats div { padding: 10px 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); text-align: center; }
 .quiz-stats b { display: block; font-family: var(--serif); font-size: 22px; }
 .quiz-stats span { font-size: 11px; color: var(--muted); }
+
+/* Gespeichert: volle Karten, neueste zuerst */
+.saved { padding: 16px 0; }
+.saved h2, .saved .empty { padding: 0 16px; }
+.saved-count { color: var(--muted); font-size: 16px; font-family: var(--sans); }
+.saved-list .post { transition: opacity .25s, transform .25s; }
+.saved-list .post.gone { opacity: 0; transform: scale(.96); }
+.toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 14px; }
+.toast-action { color: var(--save); font-weight: 700; font-size: 14px; }
+
+/* Gespeichert: Suche + Kategorie-Filter */
+.saved-tools { position: sticky; top: 58px; z-index: 5; padding: 4px 16px 10px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); }
+.saved-search { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 40px; border: 1px solid var(--line); border-radius: 12px; }
+.saved-search:focus-within { border-color: var(--muted); }
+.saved-search svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.saved-search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 16px; }
+.saved-search input::placeholder { color: var(--muted); }
+.saved-chips { display: flex; gap: 6px; overflow-x: auto; margin: 10px -16px 0; padding: 0 16px; scrollbar-width: none; }
+.saved-chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.chip span { opacity: .6; font-weight: 400; }
+.chip.on { background: var(--text); border-color: var(--text); color: var(--bg); }
+#saved-none { padding: 24px 16px; text-align: center; }
