@@ -1,0 +1,15 @@
+# Faktencheck Teil 5g (ids 203-215)
+
+203 – OK – Beleg: https://www.historytoday.com/archive/months-past/bikini (Test 1. Juli 1946, Réard stellt Bikini am 5. Juli 1946 vor; "wenige Tage" passt)
+204 – KORRIGIEREN: Fakt, Detail und richtige Antwort stimmen. Falsche Antwort "Nach dem Planeten Jupiter" ist nicht sauber falsch: Donnerstag ist eine Lehnübersetzung von lateinisch dies Iovis (Jupitertag), also indirekt nach dem römischen Gott Jupiter benannt. Neu w de: ["Nach einem römischen Kaiser","Nach einem Bauernfest"]; en w: ["A Roman emperor","A harvest festival"]; Beleg: https://www.etymonline.com/word/thursday
+205 – OK – Beleg: https://www.smithsonianmag.com/arts-culture/the-inventive-mind-of-walter-hunt-yankee-mechanical-genius-5331323/ (Patent 10.4.1849, 15-Dollar-Schuld, ca. 3 Stunden, 400 Dollar; einzelne Quellen nennen 100 Dollar, 400 ist die gängige Angabe; "Millionen" Gewinn ist nur schwach belegt, vertretbar)
+206 – OK – Beleg: https://en.wikipedia.org/wiki/Reeding (Rillen gegen Clipping/Abfeilen bei Gold- und Silbermünzen; Tastbarkeit für Blinde ist nur Nebennutzen, Frage sagt "ursprünglich", daher w ok)
+207 – OK – Beleg: https://www.history.com/this-day-in-history/levi-strauss-and-jacob-davis-receive-patent-for-blue-jeans (Patent 139,121 vom 20.5.1873, Davis und Strauss, Nieten an Taschenöffnungen gegen Aufreißen)
+208 – KORRIGIEREN: Inhalt stimmt (Loch verhindert vollständiges Blockieren der Atemwege, ISO 11540, BIC-FAQ bestätigt), aber die angegebene url https://www.bicworld.com/en/faq konnte nicht bestätigt werden. Neue url: https://us.bic.com/en_us/stationary-faq (Text unverändert; Hinweis: BIC spricht von versehentlichem Einatmen, "verschlucken" ist umgangssprachlich vertretbar); Beleg: https://us.bic.com/en_us/stationary-faq
+209 – KORRIGIEREN: Inhalt stimmt (Loch in mittlerer Scheibe, äußere Scheibe trägt die Last, weniger Beschlagen), aber die url https://en.wikipedia.org/wiki/Breather_hole ließ sich nicht finden/bestätigen. Neue url: https://time.com/4725944/tiny-hole-airplane-windows-travel (source: "Time"); Beleg: https://time.com/4725944/tiny-hole-airplane-windows-travel
+210 – OK – Beleg: https://en.wikipedia.org/wiki/Telephone_keypad (Bell Labs, Deininger 1960; Rechenmaschinen-Layout 7-8-9 oben)
+211 – OK – Beleg: https://www.epo.org/learning-events/european-inventor/finalists/2014/hara.html (Denso, 1994, Autoteile-Verfolgung)
+212 – OK – Beleg: https://www.invent.org/blog/inventors/walk-in-the-woods-velcro (1941, Kletten im Hundefell, Mikroskop; manche Quellen nennen 1948, 1941 ist die gängige Angabe)
+213 – OK – Beleg: https://health.clevelandclinic.org/why-do-we-dream (die meisten träumen jede Nacht, Erinnerung nur beim Aufwachen aus dem Traum; "sehr wahrscheinlich" ist angemessen vorsichtig)
+214 – OK – Beleg: https://en.wikipedia.org/wiki/History_of_traffic_lights (Westminster, Dez. 1868, Gaslampen, Polizist bedient; Explosion Anfang Jan. 1869, Polizist verletzt)
+215 – OK – Beleg: https://cube20.org/ (43.252.003.274.489.856.000 Stellungen, Gottes Zahl 20, 2010 bewiesen)

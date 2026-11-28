@@ -1,0 +1,17 @@
+# Faktencheck Teil 5a (ids 113-127)
+
+113 – OK – Beleg: https://science.nasa.gov/mercury/facts/ (88 Erdtage; 365/88 = gut vier Runden stimmt; Quiz ok)
+114 – OK – Beleg: https://spaceplace.nasa.gov/all-about-venus/ (Sonne geht im Westen auf, rückläufige Rotation; Quiz ok)
+115 – OK – Beleg: https://www.universetoday.com/articles/why-is-uranus-on-its-side (ca. 98 Grad, vermutlich Kollision; "vermutlich" korrekt; Quiz ok)
+116 – OK – Beleg: https://www.nasa.gov/solar-system/the-apollo-experiment-that-keeps-on-giving/ (3,8 cm/Jahr, Apollo-Reflektoren; Quiz ok; die url science.nasa.gov/moon/ ist nur allgemein, besser obige URL)
+117 – OK – Beleg: https://www.space.com/42649-solar-mass.html (NASA: 99,8 %; Wikipedia genauer 99,86 %; Jupiter ca. 70 % des Rests; Quiz ok)
+118 – KORRIGIEREN: "im Vergleich zu anderen Sternen nur mittelgroß" ist falsch/irreführend, die Sonne ist größer/massereicher als rund 75-90 % aller Sterne (Rote Zwerge); 1,3 Mio. Erden (Volumen) und 109-fach ok. Neuer Text de detail: "Ihr Durchmesser ist etwa 109-mal so groß wie der der Erde. Trotzdem gibt es Sterne, die um ein Vielfaches größer sind." en detail: "Its diameter is about 109 times that of Earth. Even so, there are stars many times bigger still." fact/Quiz unverändert; Beleg: https://www.scientificamerican.com/article/most-planets-in-the-galaxy-orbit-stars-you-cant-even-see/ und https://solar-center.stanford.edu/vitalstats
+119 – OK – Beleg: https://coolcosmos.ipac.caltech.edu/ask/89-How-long-is-a-day-on-Jupiter- (ca. 9 h 56 min, schnellster Planet; Quiz ok)
+120 – OK – Beleg: https://www.rmg.co.uk/stories/space-astronomy/how-far-away-moon (384.400 km / c = 1,28 s; Quiz ok)
+121 – OK – Beleg: https://www.scientificamerican.com/article/astronauts-get-taller-in-space/ (bis 3 %, ca. 5 cm; temporär; Quiz ok)
+122 – OK – Beleg: https://science.nasa.gov/solar-system/comets/1p-halley/ (2061, zuletzt 1986, Periode im Mittel 76 Jahre; Quiz ok)
+123 – OK – Beleg: https://science.nasa.gov/mars/moons/ (Phobos = Furcht, Deimos = Schrecken/Grauen, Söhne des Ares; Quiz ok)
+124 – OK – Beleg: https://science.nasa.gov/dwarf-planets/pluto/facts/ (Pluto ca. 2.370-2.377 km, Mond 3.475 km, 2006 Zwergplanet; Quiz ok)
+125 – KORRIGIEREN: "bis zu 25 Zentimeter" ist zu niedrig angesetzt, Quellen nennen "über 25 cm" (ca. 28 cm). Neuer Text de detail: "Fast alle Säugetiere haben sieben Halswirbel. Bei der Giraffe ist jeder einzelne über 25 Zentimeter lang." en detail: "Almost all mammals have seven neck vertebrae. In giraffes, each one is more than 25 centimeters long." Fact und Quiz ok; Beleg: https://www.worldatlas.com/animals/the-long-neck-truth-about-giraffe-bones.html und https://pmc.ncbi.nlm.nih.gov/articles/PMC4632521/
+126 – OK – Beleg: https://www.guinnessworldrecords.com/world-records/516760-largest-eyes-for-a-land-animal (Strauß größte Augen Landtiere, ca. 5 cm, Auge größer als Gehirn; https://www.iflscience.com/the-largest-bird-on-earth-also-has-the-largest-eyes-of-any-land-animal-73982; Quiz ok; Hinweis: Gehirn-vs-Auge-Vergleich kommt aus Populärquellen, leicht weichbar)
+127 – OK – Beleg: https://www.nhm.org/stories/spotting-species-zebra-stripes-mammalogy-collection (Muster individuell wie Fingerabdruck, Identifikation per StripeSpotter: https://audubon.org/news/new-technology-identifies-zebras-their-stripes; "Kein Zebra gleicht dem anderen" ist verbreitete Verallgemeinerung, nie populationsweit getestet, aber vertretbar; Quiz ok)
