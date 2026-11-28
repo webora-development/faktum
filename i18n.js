@@ -7,7 +7,7 @@ window.LOCALE = LANG === "en" ? "en-US" : "de-DE";
 const STRINGS = {
   de: {
     title: "faktum – jeden Tag schlauer",
-    streakAria: "Serie", bellAria: "Benachrichtigungen", shuffleAria: "Neu mischen", catsAria: "Kategorien",
+    streakAria: "Serie", bellAria: "Benachrichtigungen", shuffleAria: "Neu mischen", worldAria: "Welt: Fakten nach Land", catsAria: "Kategorien",
     langAria: "Switch to English", langBtn: "EN",
     mythTitle: "Mythos oder Fakt?", quizTitle: "Quiz", quizSub: "Was hast du behalten?",
     savedTitle: "Gespeichert", savedEmpty: "Noch nichts gespeichert. Tippe auf das Lesezeichen unter einem Fakt.", savedSearch: "Gespeicherte Fakten durchsuchen", allCats: "Alle", savedNone: "Nichts gefunden für „{q}“.", savedNoneCat: "Hier ist nichts gespeichert.",
@@ -74,7 +74,7 @@ const STRINGS = {
   },
   en: {
     title: "faktum – smarter every day",
-    streakAria: "Streak", bellAria: "Notifications", shuffleAria: "Shuffle", catsAria: "Categories",
+    streakAria: "Streak", bellAria: "Notifications", shuffleAria: "Shuffle", worldAria: "World: facts by country", catsAria: "Categories",
     langAria: "Auf Deutsch umschalten", langBtn: "DE",
     mythTitle: "Myth or Fact?", quizTitle: "Quiz", quizSub: "What do you remember?",
     savedTitle: "Saved", savedEmpty: "Nothing saved yet. Tap the bookmark below a fact.", savedSearch: "Search saved facts", allCats: "All", savedNone: "Nothing found for “{q}”.", savedNoneCat: "Nothing saved here.",

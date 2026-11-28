@@ -1,0 +1,87 @@
+{
+  "JP": {
+    "added": "2026-11-28",
+    "facts": [
+      {
+        "fact": "Japan hat über 14.000 Inseln – doppelt so viele, wie man jahrzehntelang dachte.",
+        "detail": "1987 zählte die Küstenwache von Hand auf Papierkarten 6.852 Inseln. Die Landesvermessung zählte 2023 digital neu und kam auf 14.125. Japan ist dadurch nicht größer geworden, die Inseln waren nur nie einzeln gezählt.",
+        "source": "nippon.com / Geospatial Information Authority of Japan",
+        "url": "https://www.nippon.com/en/japan-data/h01615",
+        "en": {
+          "fact": "Japan has more than 14,000 islands – twice as many as people thought for decades.",
+          "detail": "In 1987 the coast guard counted 6,852 islands by hand on paper maps. A digital recount by the national mapping agency in 2023 found 14,125. Japan didn't get bigger – the islands had simply never been counted one by one."
+        }
+      }
+    ]
+  },
+  "IS": {
+    "added": "2026-11-28",
+    "facts": [
+      {
+        "fact": "Islands Parlament wurde im Jahr 930 gegründet – unter freiem Himmel in einer Felsspalte.",
+        "detail": "Das Althing traf sich in Þingvellir, wo die Nordamerikanische und die Eurasische Platte auseinanderdriften. Es gehört zu den ältesten Parlamenten der Welt. Ganz ohne Pause lief es allerdings nicht: 1800 wurde es aufgelöst und 1845 neu einberufen.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/topic/Althing",
+        "en": {
+          "fact": "Iceland's parliament was founded in 930 – in the open air, in a rift valley.",
+          "detail": "The Althing met at Þingvellir, where the North American and Eurasian plates drift apart. It is one of the oldest parliaments in the world. It wasn't continuous, though: it was dissolved in 1800 and reconvened in 1845."
+        }
+      }
+    ]
+  },
+  "CA": {
+    "added": "2026-11-28",
+    "facts": [
+      {
+        "fact": "Kanada hat die längste Küste aller Länder der Erde.",
+        "detail": "Je nach Zählweise sind es gut 200.000 bis 243.000 Kilometer an drei Ozeanen – das reicht rund fünfmal um den Äquator. Den größten Teil machen die Zehntausenden Inseln im arktischen Norden aus.",
+        "source": "Statistics Canada",
+        "url": "https://www150.statcan.gc.ca/n1/pub/11-402-x/2011000/chap/geo/geo01-eng.htm",
+        "en": {
+          "fact": "Canada has the longest coastline of any country on Earth.",
+          "detail": "Depending on how you count, it's about 200,000 to 243,000 kilometres along three oceans – enough to circle the equator roughly five times. Most of it belongs to the tens of thousands of islands in the Arctic north."
+        }
+      }
+    ]
+  },
+  "BT": {
+    "added": "2026-11-28",
+    "facts": [
+      {
+        "fact": "Bhutans Verfassung schreibt vor, dass für immer mindestens 60 % des Landes Wald bleiben.",
+        "detail": "Das steht in Artikel 5 der Verfassung von 2008. Heute ist sogar über 70 % des Landes bewaldet.",
+        "source": "Weltbank",
+        "url": "https://blogs.worldbank.org/en/endpovertyinsouthasia/investing-bhutans-forests-sustainable-future",
+        "en": {
+          "fact": "Bhutan's constitution requires that at least 60% of the country stays forest – forever.",
+          "detail": "It's written in Article 5 of the 2008 constitution. Today more than 70% of the country is forested."
+        }
+      },
+      {
+        "fact": "In Bhutan steht das Glück der Menschen in der Verfassung.",
+        "detail": "Artikel 9 verpflichtet den Staat, Bedingungen zu schaffen, unter denen das „Bruttonationalglück“ wachsen kann. Bhutan misst es regelmäßig mit einem eigenen Index – als Gegenstück zum reinen Wirtschaftswachstum.",
+        "source": "Verfassung von Bhutan, Art. 9",
+        "url": "https://www.futurepolicy.org/?p=1890",
+        "en": {
+          "fact": "In Bhutan, people's happiness is written into the constitution.",
+          "detail": "Article 9 obliges the state to create conditions in which \"Gross National Happiness\" can grow. Bhutan measures it regularly with its own index – as a counterweight to pure economic growth."
+        }
+      }
+    ]
+  },
+  "BO": {
+    "added": "2026-11-28",
+    "facts": [
+      {
+        "fact": "Bolivien hat zwei Hauptstädte.",
+        "detail": "Sucre ist laut Verfassung die Hauptstadt und Sitz des Obersten Gerichts. Regierung und Parlament sitzen aber seit dem Bürgerkrieg von 1898/99 in La Paz.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/place/Bolivia",
+        "en": {
+          "fact": "Bolivia has two capitals.",
+          "detail": "According to the constitution, Sucre is the capital and home to the Supreme Court. But the government and parliament have sat in La Paz since the civil war of 1898/99."
+        }
+      }
+    ]
+  }
+}
