@@ -8,7 +8,7 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
 1. `facts.json` und `myths.json` in diesem Ordner lesen. Höchste `id` merken, alle vorhandenen Einträge als Ausschlussliste nehmen.
 2. Prüfen, ob es in `facts.json` schon Einträge mit `"added": "<heutiges Datum YYYY-MM-DD>"` gibt. Wenn ja: Fakten-Teil (Schritt 3 bis 6a) überspringen.
    Dasselbe für `myths.json`: gibt es dort schon Einträge von heute, Mythen-Teil (Schritt 6b) überspringen. Ist beides erledigt: kurz melden, Ende.
-3. **5 neue Fakten** auswählen:
+3. **10 neue Fakten** auswählen (je Kategorie höchstens 2):
    - Kategorien (`cat`): weltall, tiere, koerper, geschichte, natur, technik, essen, sprache, alltag.
      Bevorzugt die Kategorien, die in facts.json am wenigsten Einträge haben.
    - Keine Dopplung oder starke Ähnlichkeit zu vorhandenen Fakten.
@@ -32,8 +32,8 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
    - Kurz halten: Frage max. 90 Zeichen, Antworten max. 45 Zeichen.
    - Englische Fassung im Feld `en`: `"en":{"q":"…","a":"…","w":["…","…"]}`, gleiche Reihenfolge der falschen Antworten.
    - Danach `node -e "require('./quiz.json')"` prüfen und dass jede neue Fakt-id genau einen Quiz-Eintrag hat.
-6b. **2 neue Aussagen für „Mythos oder Fakt?“** in `myths.json`:
-   - Eine davon ein verbreiteter Irrtum (`"answer": false`), die andere eine wahre Aussage, die viele für falsch halten (`"answer": true`).
+6b. **4 neue Aussagen für „Mythos oder Fakt?“** in `myths.json`:
+   - Zwei davon verbreitete Irrtümer (`"answer": false`), zwei wahre Aussagen, die viele für falsch halten (`"answer": true`).
    - Die Aussage (`claim`) muss eindeutig richtig oder falsch sein. Nichts, wo Fachleute streiten oder „kommt drauf an“ die ehrliche Antwort ist.
    - Keine Dopplung mit vorhandenen Einträgen in `myths.json` oder `facts.json`.
    - **Per Websuche prüfen** wie in Schritt 4, sowohl die Antwort als auch jede Zahl in `explain`. Absolute Wörter („alle“, „nie“, „einzige“) nur, wenn die Quelle sie genau so deckt.
@@ -46,6 +46,6 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
    ausführen. GitHub Pages veröffentlicht die App danach automatisch unter
    https://webora-development.github.io/faktum/ (dauert 1–2 Minuten).
    Schlägt der Push fehl (z. B. Anmeldung abgelaufen): Commit lokal lassen, Fehler melden – nichts erzwingen (kein `--force`).
-8. Kurz melden: welche 5 Fakten und welche 2 Mythos-Aussagen neu sind, jeweils mit Quelle, und ob der Upload geklappt hat.
+8. Kurz melden: welche 10 Fakten und welche 4 Mythos-Aussagen neu sind, jeweils mit Quelle, und ob der Upload geklappt hat.
 
 Keine andere Datei im Ordner verändern als `facts.json`, `quiz.json` und `myths.json`.
