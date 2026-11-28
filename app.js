@@ -106,6 +106,8 @@ function markLearned() {
   s.best = Math.max(s.best || 0, s.count);
   s.last = TODAY;
   store.set("faktum-streak", s);
+  if (new Date().getHours() < 8) bumpStat((st) => st.early++);
+  setTimeout(checkBadges, 1900); // nach dem Serien-Hinweis
   renderStreak(true);
   const btn = $("#feed .post.daily .learn");
   if (btn) { btn.classList.add("done"); btn.textContent = t("doneStreak", { n: s.count, d: dayWord(s.count) }); }
@@ -248,6 +250,7 @@ function setSaved(id, on) {
     if (p.dataset.id === id) p.querySelector(".save")?.classList.toggle("on", saves.has(id));
   });
   updateSavedCount();
+  if (on) setTimeout(checkBadges, 1900);
 }
 
 function toggleSave(post) {
@@ -334,10 +337,12 @@ function showView(view) {
   $("#saved").hidden = view !== "saved";
   $("#quiz").hidden = view !== "quiz";
   $("#myth").hidden = view !== "myth";
+  $("#profile").hidden = view !== "profile";
   $("#feed").hidden = $("#stories").hidden = $("#sentinel").hidden = !inFeed;
   if (view === "saved") renderSaved();
   if (view === "myth") startMyths();
   if (view === "quiz") startQuiz();
+  if (view === "profile") renderProfile();
   window.scrollTo({ top: 0 });
 }
 
@@ -376,7 +381,7 @@ function markSeen(id) {
   if (!QUIZ[id]) return;
   if (!sessionSeen.includes(id)) sessionSeen.push(id);
   const l = learn();
-  if (!l[id]) { l[id] = { box: 0, due: TODAY }; store.set("faktum-learn", l); }
+  if (!l[id]) { l[id] = { box: 0, due: TODAY }; store.set("faktum-learn", l); checkBadges(); }
 }
 
 function quizHTML(id, where) {
@@ -417,6 +422,8 @@ function answerQuiz(btn) {
     <small>${next}</small>
     ${box.dataset.where === "page" ? `<button class="learn quiz-next">${t("next")}</button>` : ""}`;
   if (box.dataset.where === "page") quizSession.answered++, right && quizSession.right++;
+  bumpStat((st) => { st.quizAnswered++; if (right) st.quizRight++; });
+  setTimeout(checkBadges, 600);
 }
 
 // Quizkarte im Feed: ein fälliger Fakt, der nicht gerade eben erst gelesen wurde
@@ -608,7 +615,11 @@ function answerMyth(guess) {
   const s = mythStats(); s.answered++; if (right) s.right++; store.set("faktum-myth-stats", s);
   mythReveal = id;
   renderMyth();
-  if (Object.keys(round.answers).length === round.ids.length) markLearned(); // geschaffte Runde zählt für die Serie
+  if (Object.keys(round.answers).length === round.ids.length) {
+    if (Object.values(round.answers).every(Boolean)) bumpStat((st) => st.perfectRounds++);
+    markLearned(); // geschaffte Runde zählt für die Serie
+  }
+  setTimeout(checkBadges, 1900);
 }
 
 let countdownTimer;
@@ -649,6 +660,249 @@ $("#myth-stage").addEventListener("click", (e) => {
   if (g) return answerMyth(g.dataset.guess === "true");
   if (e.target.closest(".myth-next")) { mythReveal = null; renderMyth(); window.scrollTo({ top: 0 }); }
 });
+
+// ---------- Profil: Statistik + Abzeichen ----------
+// faktum-stats: Zähler, die es sonst nirgends gibt. faktum-badges: { badgeId: "YYYY-MM-DD" } – wann freigeschaltet.
+const getStats = () => ({ quizAnswered: 0, quizRight: 0, perfectRounds: 0, early: 0, days: 0, lastDay: "", ...store.get("faktum-stats", {}) });
+function bumpStat(fn) { const st = getStats(); fn(st); store.set("faktum-stats", st); }
+function countDay() { bumpStat((st) => { if (st.lastDay !== TODAY) { st.days++; st.lastDay = TODAY; } }); }
+
+// Alles, was Profil und Abzeichen brauchen, an einer Stelle ausrechnen
+function profileData() {
+  const l = learn();
+  const readIds = Object.keys(l);
+  const perCat = {}, totalCat = {};
+  for (const f of FACTS) if (typeof f.id === "number") totalCat[f.cat] = (totalCat[f.cat] || 0) + 1;
+  for (const id of readIds) { const f = findFact(id); if (f) perCat[f.cat] = (perCat[f.cat] || 0) + 1; }
+  const st = getStats(), streak = getStreak(), myth = store.get("faktum-myth-stats", { answered: 0, right: 0 });
+  return {
+    ...st,
+    read: readIds.length,
+    sure: Object.values(l).filter((c) => c.box >= SURE_BOX).length,
+    streak: streakNow(), best: Math.max(streak.best || 0, streakNow()),
+    mythRight: myth.right, mythAnswered: myth.answered,
+    saved: saves.size, perCat, totalCat,
+    catsTouched: Object.keys(totalCat).filter((k) => perCat[k] >= 3).length,
+  };
+}
+
+// Abzeichen: Wert und Ziel. Reihenfolge = Anzeige.
+const BADGES = [
+  { id: "read1",    icon: "👀", goal: 1,   val: (d) => d.read },
+  { id: "read25",   icon: "📖", goal: 25,  val: (d) => d.read },
+  { id: "read100",  icon: "📚", goal: 100, val: (d) => d.read },
+  { id: "streak3",  icon: "🔥", goal: 3,   val: (d) => d.best },
+  { id: "streak7",  icon: "🗓️", goal: 7,   val: (d) => d.best },
+  { id: "streak30", icon: "🏆", goal: 30,  val: (d) => d.best },
+  { id: "sure10",   icon: "🧠", goal: 10,  val: (d) => d.sure },
+  { id: "sure50",   icon: "🎓", goal: 50,  val: (d) => d.sure },
+  { id: "quiz50",   icon: "💡", goal: 50,  val: (d) => d.quizRight },
+  { id: "myth25",   icon: "🕵️", goal: 25,  val: (d) => d.mythRight },
+  { id: "perfect",  icon: "💯", goal: 1,   val: (d) => d.perfectRounds },
+  { id: "saved10",  icon: "🔖", goal: 10,  val: (d) => d.saved },
+  { id: "allround", icon: "🌍", goal: 9,   val: (d) => d.catsTouched },
+  { id: "early",    icon: "🌅", goal: 1,   val: (d) => d.early },
+];
+
+// Rang nach gelesenen Fakten
+const RANKS = [0, 10, 30, 60, 100, 200];
+const RANK_ICONS = ["🌱", "🔎", "🧭", "🦉", "🎓", "🏛️"];
+const rankOf = (n) => { let i = 0; while (i + 1 < RANKS.length && n >= RANKS[i + 1]) i++; return i; };
+
+// Neu erreichte Abzeichen merken und feiern. silent: beim Start nur nachtragen, ohne Hinweis.
+function checkBadges(silent = false) {
+  if (!FACTS.length) return;
+  const got = store.get("faktum-badges", {});
+  const d = profileData();
+  const fresh = BADGES.filter((b) => !got[b.id] && b.val(d) >= b.goal);
+  if (!fresh.length) return;
+  for (const b of fresh) got[b.id] = TODAY;
+  store.set("faktum-badges", got);
+  if (silent) return;
+  toast(t("badgeNew", { i: fresh[0].icon, b: t("b_" + fresh[0].id) }));
+  if ($("#profile").hidden) $('.tab[data-view="profile"]').classList.add("dot-new");
+  else renderProfile();
+}
+
+// ---------- Eigenes Profil: Name, Bild, Status ----------
+// faktum-profile: { name, photo (kleines JPEG als data-URL), emoji, status } – bleibt nur auf diesem Gerät.
+const STATUSES = [
+  ["explorer", "🧭"], ["nature", "🌿"], ["space", "🪐"], ["animals", "🐾"], ["history", "🏛️"],
+  ["tech", "💾"], ["foodie", "🍌"], ["curious", "🧠"], ["myth", "🕵️"], ["quiz", "🎲"],
+  ["words", "💬"], ["nightowl", "🦉"], ["earlybird", "🌅"], ["knowitall", "🤓"],
+];
+const AVATAR_EMOJIS = ["🦊", "🐙", "🦉", "🐢", "🦄", "🐼", "🐧", "🦁", "🐝", "🐳", "🌵", "🚀"];
+const getMe = () => store.get("faktum-profile", null);
+const statusLabel = (id) => { const s = STATUSES.find((x) => x[0] === id); return s ? `${s[1]} ${t("st_" + id)}` : ""; };
+
+function avatarHTML(me, cls = "avatar") {
+  if (me?.photo) return `<span class="${cls}" style="background-image:url('${me.photo}')"></span>`;
+  return `<span class="${cls} emoji">${me?.emoji || "🙂"}</span>`;
+}
+
+function meCardHTML() {
+  const me = getMe();
+  if (!me) return `
+    <button class="me-card me-empty" data-act="edit-me">
+      ${avatarHTML(null)}
+      <span class="me-text"><b>${t("meCreate")}</b><span>${t("meCreateSub")}</span></span>
+      <span class="me-go">›</span>
+    </button>`;
+  return `
+    <div class="me-card">
+      ${avatarHTML(me)}
+      <span class="me-text">
+        <b>${esc(me.name || t("meNoName"))}</b>
+        ${me.status ? `<span class="me-status">${statusLabel(me.status)}</span>` : ""}
+      </span>
+      <button class="me-edit" data-act="edit-me">${t("meEdit")}</button>
+    </div>`;
+}
+
+// Profilbild im Tab statt Personen-Symbol
+function renderMeTab() {
+  const tab = $('.tab[data-view="profile"]');
+  const me = getMe();
+  tab.querySelector(".tab-avatar")?.remove();
+  tab.querySelector("svg").style.display = me ? "none" : "";
+  if (me) tab.insertAdjacentHTML("afterbegin", avatarHTML(me, "tab-avatar"));
+}
+
+// Bearbeiten-Fenster
+let draft = null;
+function openMeEditor() {
+  draft = { name: "", photo: "", emoji: AVATAR_EMOJIS[0], status: "", ...getMe() };
+  const dlg = $("#me-dialog");
+  $("#me-name").value = draft.name;
+  $("#me-emojis").innerHTML = AVATAR_EMOJIS.map((e) => `<button type="button" data-emoji="${e}">${e}</button>`).join("");
+  $("#me-statuses").innerHTML = STATUSES.map(([id, e]) => `<button type="button" class="chip" data-status="${id}">${e} ${t("st_" + id)}</button>`).join("");
+  $("#me-delete").hidden = !getMe();
+  updateDraftUI();
+  dlg.showModal();
+}
+
+function updateDraftUI() {
+  $("#me-preview").outerHTML = avatarHTML(draft, "avatar big").replace("<span ", '<span id="me-preview" ');
+  $("#me-photo-remove").hidden = !draft.photo;
+  document.querySelectorAll("#me-emojis button").forEach((b) => b.classList.toggle("on", !draft.photo && b.dataset.emoji === draft.emoji));
+  document.querySelectorAll("#me-statuses .chip").forEach((b) => b.classList.toggle("on", b.dataset.status === draft.status));
+}
+
+// Foto quadratisch zuschneiden und auf 256 px verkleinern, damit es in den Gerätespeicher passt (~20 KB)
+function loadPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 256, s = Math.min(img.width, img.height);
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+      URL.revokeObjectURL(img.src);
+      resolve(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+$("#me-file").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try { draft.photo = await loadPhoto(file); updateDraftUI(); }
+  catch { toast(t("mePhotoError")); }
+});
+
+$("#me-dialog").addEventListener("click", (e) => {
+  const dlg = $("#me-dialog");
+  if (e.target === dlg) return dlg.close(); // Tipp neben das Fenster
+  const em = e.target.closest("[data-emoji]");
+  if (em) { draft.emoji = em.dataset.emoji; draft.photo = ""; return updateDraftUI(); }
+  const st = e.target.closest("[data-status]");
+  if (st) { draft.status = draft.status === st.dataset.status ? "" : st.dataset.status; return updateDraftUI(); }
+  if (e.target.closest("#me-photo-btn")) return $("#me-file").click();
+  if (e.target.closest("#me-photo-remove")) { draft.photo = ""; return updateDraftUI(); }
+  if (e.target.closest("#me-cancel")) return dlg.close();
+  if (e.target.closest("#me-delete")) {
+    if (!confirm(t("meDeleteConfirm"))) return;
+    localStorage.removeItem("faktum-profile");
+    dlg.close(); renderMeTab(); renderProfile();
+    return;
+  }
+});
+
+$("#me-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  draft.name = $("#me-name").value.trim().slice(0, 24);
+  try { store.set("faktum-profile", draft); }
+  catch { return toast(t("mePhotoError")); } // Speicher voll
+  $("#me-dialog").close();
+  renderMeTab();
+  renderProfile();
+  toast(t("meSaved"));
+});
+
+$("#profile-body").addEventListener("click", (e) => {
+  if (e.target.closest('[data-act="edit-me"]')) openMeEditor();
+});
+
+function renderProfile() {
+  $('.tab[data-view="profile"]').classList.remove("dot-new");
+  const d = profileData();
+  const got = store.get("faktum-badges", {});
+  const r = rankOf(d.read), next = RANKS[r + 1];
+  const pct = (a, b) => (b ? Math.min(100, Math.round((a / b) * 100)) : 0);
+  const rate = (a, b) => (b ? `${pct(a, b)}<small>%</small>` : "–");
+  const stat = (v, label) => `<div><b>${v}</b><span>${label}</span></div>`;
+  const earned = BADGES.filter((b) => got[b.id]).length;
+
+  $("#profile-body").innerHTML = `
+    ${meCardHTML()}
+    <div class="rank">
+      <div class="rank-icon">${RANK_ICONS[r]}</div>
+      <div class="rank-text">
+        <b>${t("rank" + r)}</b>
+        <span>${next ? t("rankNext", { n: next - d.read, r: t("rank" + (r + 1)) }) : t("rankMax")}</span>
+        ${next ? `<div class="bar"><i style="width:${pct(d.read - RANKS[r], next - RANKS[r])}%"></i></div>` : ""}
+      </div>
+    </div>
+
+    <div class="quiz-stats profile-stats">
+      ${stat(fmt(d.read), t("statRead"))}
+      ${stat(fmt(d.sure), t("statSure"))}
+      ${stat(`${d.streak}<small>🔥</small>`, t("pStreak", { b: d.best }))}
+      ${stat(rate(d.quizRight, d.quizAnswered), t("pQuiz"))}
+      ${stat(rate(d.mythRight, d.mythAnswered), t("pMyth"))}
+      ${stat(fmt(d.days), t(d.days === 1 ? "pDays1" : "pDays"))}
+    </div>
+
+    <h3>${t("pCats")}</h3>
+    <div class="cat-bars">
+      ${Object.keys(CATS).filter((k) => d.totalCat[k]).map((k) => `
+        <div class="cat-bar">
+          <span>${CATS[k].emoji} ${esc(CATS[k].name)}</span>
+          <div class="bar"><i style="width:${pct(d.perCat[k] || 0, d.totalCat[k])}%;background:${gradient(CATS[k])}"></i></div>
+          <small>${d.perCat[k] || 0}/${d.totalCat[k]}</small>
+        </div>`).join("")}
+    </div>
+
+    <h3>${t("pBadges")} <span class="saved-count">${earned}/${BADGES.length}</span></h3>
+    <div class="badges">
+      ${BADGES.map((b) => {
+        const v = Math.min(b.val(d), b.goal), on = !!got[b.id];
+        const foot = on
+          ? `<small>✓ ${new Date(got[b.id] + "T12:00").toLocaleDateString(LOCALE, { day: "numeric", month: "short" })}</small>`
+          : b.goal > 1 ? `<div class="bar"><i style="width:${pct(v, b.goal)}%"></i></div><small>${v}/${b.goal}</small>` : `<small>${t("locked")}</small>`;
+        return `
+        <div class="badge ${on ? "on" : ""}">
+          <div class="badge-icon">${b.icon}</div>
+          <b>${t("b_" + b.id)}</b>
+          <span>${t("d_" + b.id, { n: b.goal })}</span>
+          ${foot}
+        </div>`;
+      }).join("")}
+    </div>`;
+}
 
 // ---------- Events ----------
 $("#stories").addEventListener("click", (e) => {
@@ -760,6 +1014,9 @@ $("#btn-bell").addEventListener("click", toggleBell);
   renderStories();
   resetFeed();
   updateBell();
+  countDay();
+  checkBadges(true);
+  renderMeTab();
   const fresh = FACTS.filter((f) => f.added === TODAY).length;
   if (fresh) toast(t("freshToday", { n: fresh }));
 })();
