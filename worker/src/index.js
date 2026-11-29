@@ -2,15 +2,21 @@
 //
 // POST /subscribe    Gerät meldet sich an (Push-Abo speichern) + Willkommens-Nachricht
 // POST /unsubscribe  Gerät meldet sich ab
+// POST /streak       Gerät meldet seinen Serienstand (nur für schon gespeicherte Abos)
 // Cron (morgens)     prüft facts.json; gibt es heute neue Fakten und wurde heute noch nicht
 //                    benachrichtigt → Nachricht an alle Abos.
+// Cron (abends)      erinnert Geräte, deren Serie gestern zuletzt weiterlief und heute
+//                    reißen würde.
 //
 // Es gibt bewusst keinen "Sende an alle"-Endpunkt: Gesendet wird nur, wenn sich facts.json
 // wirklich geändert hat. So kann niemand Fremdes Nachrichten auslösen.
 
 import { buildPushHTTPRequest } from "@pushforge/builder";
 
-const todayBerlin = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+const dayBerlin = (offset = 0) =>
+  new Date(Date.now() + offset * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+const todayBerlin = () => dayBerlin(0);
+const EVENING_CRON = "0 18 * * *";
 
 function cors(req, env) {
   const origin = req.headers.get("origin") || "";
@@ -40,14 +46,55 @@ function isValidSubscription(s) {
   }
 }
 
-async function sendPush(env, subscription, payload) {
+async function sendPush(env, subscription, payload, ttl = 6 * 3600) {
   const { endpoint, headers, body } = await buildPushHTTPRequest({
     privateJWK: JSON.parse(env.VAPID_PRIVATE_KEY),
     subscription,
-    message: { payload, adminContact: env.APP_URL, options: { ttl: 6 * 3600, urgency: "normal" } },
+    message: { payload, adminContact: env.APP_URL, options: { ttl, urgency: "normal" } },
   });
   const res = await fetch(endpoint, { method: "POST", headers, body });
   return res.status;
+}
+
+// Alle Abos durchgehen; pick(record) gibt die Nachricht zurück oder null (= überspringen)
+async function sendToAll(env, pick, ttl) {
+  let sent = 0, removed = 0, cursor;
+  do {
+    const page = await env.SUBS.list({ prefix: "sub:", cursor });
+    for (const { name } of page.keys) {
+      const rec = await env.SUBS.get(name, "json");
+      const payload = rec && pick(rec);
+      if (!payload) continue;
+      const sub = { endpoint: rec.endpoint, keys: rec.keys };
+      const status = await sendPush(env, sub, payload, ttl).catch(() => 0);
+      if (status === 404 || status === 410) { await env.SUBS.delete(name); removed++; } // Abo abgelaufen
+      else if (status >= 200 && status < 300) sent++;
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return `gesendet: ${sent}, abgelaufen entfernt: ${removed}`;
+}
+
+// Abends: Serie lief zuletzt gestern weiter, heute noch nichts gelernt → sie reißt um Mitternacht
+async function remindStreaks(env) {
+  const today = todayBerlin(), yesterday = dayBerlin(-1);
+  if ((await env.SUBS.get("last-reminded")) === today) return "heute schon erinnert";
+  const result = await sendToAll(env, (rec) => {
+    const s = rec.streak;
+    if (!s || s.last !== yesterday || !(s.count >= 1)) return null;
+    const en = rec.lang === "en";
+    const n = s.count;
+    return {
+      title: en ? `🔥 Your ${n}-day streak is at risk` : `🔥 Deine ${n}-Tage-Serie wackelt`,
+      body: en
+        ? "It ends at midnight. One fact is all it takes."
+        : "Um Mitternacht reißt sie. Ein Fakt reicht, um sie zu retten.",
+      url: env.APP_URL,
+      tag: "faktum-serie",
+    };
+  }, 5 * 3600); // nach Mitternacht ist die Nachricht sinnlos
+  await env.SUBS.put("last-reminded", today);
+  return "Serien-Erinnerung " + result;
 }
 
 async function notifyIfNew(env) {
@@ -65,21 +112,9 @@ async function notifyIfNew(env) {
     url: env.APP_URL,
   };
 
-  let sent = 0, removed = 0, cursor;
-  do {
-    const page = await env.SUBS.list({ prefix: "sub:", cursor });
-    for (const { name } of page.keys) {
-      const sub = await env.SUBS.get(name, "json");
-      if (!sub) continue;
-      const status = await sendPush(env, sub, payload).catch(() => 0);
-      if (status === 404 || status === 410) { await env.SUBS.delete(name); removed++; } // Abo abgelaufen
-      else if (status >= 200 && status < 300) sent++;
-    }
-    cursor = page.list_complete ? undefined : page.cursor;
-  } while (cursor);
-
+  const result = await sendToAll(env, () => payload);
   await env.SUBS.put("last-notified", today);
-  return `gesendet: ${sent}, abgelaufen entfernt: ${removed}`;
+  return result;
 }
 
 export default {
@@ -92,10 +127,14 @@ export default {
       const sub = await req.json().catch(() => null);
       if (!sub || !isValidSubscription(sub)) return json({ ok: false, error: "ungültiges Abo" }, 400, headers);
       const clean = { endpoint: sub.endpoint, keys: { p256dh: sub.keys.p256dh, auth: sub.keys.auth } };
-      await env.SUBS.put(await keyFor(clean.endpoint), JSON.stringify(clean));
+      const key = await keyFor(clean.endpoint);
+      const old = await env.SUBS.get(key, "json");
+      if (old?.streak) clean.streak = old.streak;
+      if (old?.lang) clean.lang = old.lang;
+      await env.SUBS.put(key, JSON.stringify(clean));
       const status = await sendPush(env, clean, {
         title: "faktum",
-        body: "Benachrichtigungen sind an. Du hörst von mir, sobald morgens neue Fakten da sind.",
+        body: "Benachrichtigungen sind an. Du hörst von mir, wenn morgens neue Fakten da sind – und abends, falls deine Serie zu reißen droht.",
         url: env.APP_URL,
       }).catch(() => 0);
       return json({ ok: true, welcome: status }, 200, headers);
@@ -107,10 +146,28 @@ export default {
       return json({ ok: true }, 200, headers);
     }
 
+    if (req.method === "POST" && pathname === "/streak") {
+      const body = await req.json().catch(() => null);
+      const last = String(body?.last || ""), count = Number(body?.count);
+      if (!body?.endpoint || !/^\d{4}-\d{2}-\d{2}$/.test(last) || !Number.isInteger(count) || count < 0 || count > 100000)
+        return json({ ok: false, error: "ungültig" }, 400, headers);
+      const key = await keyFor(body.endpoint);
+      const rec = await env.SUBS.get(key, "json");
+      if (!rec) return json({ ok: false, error: "kein Abo" }, 404, headers); // nur bekannte Geräte
+      const lang = body.lang === "en" ? "en" : "de";
+      if (rec.streak?.last === last && rec.streak?.count === count && rec.lang === lang)
+        return json({ ok: true, unchanged: true }, 200, headers); // spart KV-Schreibvorgänge
+      rec.streak = { last, count };
+      rec.lang = lang;
+      await env.SUBS.put(key, JSON.stringify(rec));
+      return json({ ok: true }, 200, headers);
+    }
+
     return json({ ok: true, service: "faktum-push" }, 200, headers);
   },
 
-  async scheduled(_event, env, ctx) {
-    ctx.waitUntil(notifyIfNew(env).then((r) => console.log("faktum-push:", r)));
+  async scheduled(event, env, ctx) {
+    const job = event.cron === EVENING_CRON ? remindStreaks(env) : notifyIfNew(env);
+    ctx.waitUntil(job.then((r) => console.log("faktum-push:", r)));
   },
 };

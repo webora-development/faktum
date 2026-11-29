@@ -1,5 +1,5 @@
 // Einfacher Offline-Cache: App-Dateien einmal speichern, danach auch ohne Netz nutzbar.
-const CACHE = "faktum-v17";
+const CACHE = "faktum-v18";
 const FILES = ["./", "index.html", "style.css", "app.js", "i18n.js", "cats.js", "facts.json", "myths.json", "quiz.json", "manifest.json", "icon.svg", "icon-192.png"];
 
 // Push-Benachrichtigung vom faktum-push-Worker anzeigen
@@ -11,7 +11,7 @@ self.addEventListener("push", (e) => {
       body: data.body || "Neue Fakten sind da.",
       icon: "icon-192.png",
       badge: "icon-192.png",
-      tag: "faktum-neu", // ersetzt eine ältere, noch ungelesene Nachricht
+      tag: data.tag || "faktum-neu", // ersetzt eine ältere, noch ungelesene Nachricht gleicher Art
       data: { url: data.url || "./" },
     })
   );

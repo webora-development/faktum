@@ -4,8 +4,10 @@ compatibility_date = "2026-04-01"
 
 # Morgens alle 10 Minuten zwischen 6 und 8:50 Uhr UTC nachsehen, ob neue Fakten online sind.
 # Gesendet wird höchstens einmal pro Tag.
+# Abends um 18 Uhr UTC (19 Uhr Winter / 20 Uhr Sommer in Berlin): Erinnerung an gefährdete Serien.
+# Muss zu EVENING_CRON in src/index.js passen.
 [triggers]
-crons = ["*/10 6-8 * * *"]
+crons = ["*/10 6-8 * * *", "0 18 * * *"]
 
 [vars]
 FACTS_URL = "https://webora-development.github.io/faktum/facts.json"

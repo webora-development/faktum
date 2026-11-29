@@ -166,6 +166,7 @@ function markLearned() {
   s.best = Math.max(s.best || 0, s.count);
   s.last = TODAY;
   store.set("faktum-streak", s);
+  syncStreak(); // Worker weiß dann, dass heute keine Abend-Erinnerung nötig ist
   if (new Date().getHours() < 8) bumpStat((st) => st.early++);
   setTimeout(checkBadges, 1900); // nach dem Serien-Hinweis
   renderStreak(true);
@@ -1061,6 +1062,18 @@ const currentSub = async () => (await navigator.serviceWorker.ready).pushManager
 const postJSON = (path, data) =>
   fetch(PUSH_URL + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
 
+// Serienstand an den Worker melden – nur wenn Push an ist. Damit erinnert er abends,
+// falls die Serie heute zu reißen droht. Fehler sind egal (nächster Abgleich holt es nach).
+async function syncStreak() {
+  try {
+    if (!pushSupported || Notification.permission !== "granted") return;
+    const sub = await currentSub();
+    if (!sub) return;
+    const s = getStreak();
+    await postJSON("/streak", { endpoint: sub.endpoint, last: s.last, count: s.count, lang: LANG });
+  } catch {}
+}
+
 async function updateBell() {
   const bell = $("#btn-bell");
   // Glocke immer zeigen – kann das Gerät kein Push, erklärt ein Tipp darauf den Grund
@@ -1096,6 +1109,7 @@ async function toggleBell() {
       const res = await postJSON("/subscribe", sub.toJSON());
       if (!res.ok) throw new Error(`Server antwortet ${res.status}`);
       toast(t("pushOn"));
+      syncStreak();
     }
   } catch (err) {
     console.error("Push:", err);
@@ -1114,6 +1128,7 @@ $("#btn-bell").addEventListener("click", toggleBell);
   renderStories();
   resetFeed();
   updateBell();
+  syncStreak(); // bestehende Abos und Sprachwechsel nachtragen (Worker schreibt nur bei Änderung)
   countDay();
   checkBadges(true);
   renderMeTab();
