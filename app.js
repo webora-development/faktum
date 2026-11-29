@@ -313,10 +313,23 @@ function loadMore(n = 5) {
   }
 }
 
+// Einstieg ins Tagesrätsel „Welches Land?“ (raetsel.html) – Nummer und Stand wie dort
+const PUZZLE_START = "2026-11-29"; // muss zu "start" in raetsel.json passen
+function puzzleCardHTML() {
+  const n = Math.round((Date.parse(TODAY) - Date.parse(PUZZLE_START)) / 864e5) + 1;
+  const g = store.get("faktum-raetsel", null);
+  const state = g && g.n === n && g.over ? (g.won ? t("puzzleWon", { n: g.guesses.length }) : t("puzzleLost")) : t("puzzlePlay");
+  return `<a class="puzzle-card ${g && g.n === n && g.over ? "done" : ""}" href="raetsel.html">
+    <span class="puzzle-globe">🌍</span>
+    <span><b>${t("puzzleTitle", { n })}</b><small>${t("puzzleSub")}</small></span>
+    <span class="puzzle-state">${state}</span>
+  </a>`;
+}
+
 function resetFeed() {
   queue = [];
   firstPass = true;
-  $("#feed").innerHTML = activeCat === "alle" && DAILY ? postHTML(DAILY, true) : "";
+  $("#feed").innerHTML = activeCat === "alle" && DAILY ? postHTML(DAILY, true) + puzzleCardHTML() : "";
   if ($("#feed .post.daily")) seenObserver.observe($("#feed .post.daily"));
   window.scrollTo({ top: 0 });
   loadMore(4);

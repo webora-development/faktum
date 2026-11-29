@@ -55,8 +55,10 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
      `{"fact":"…","detail":"Zwei kurze Sätze.","source":"…","url":"https://…","en":{"fact":"…","detail":"…"}}`
      Gleiche Stilregeln wie bei den Fakten (Deutsch, Du-Ton, `fact` max. 110 Zeichen, `en` inhaltlich identisch).
    - Datei mit node einlesen, ergänzen und mit `JSON.stringify(data, null, 2)` zurückschreiben, danach `node -e "require('./countries.json')"` prüfen.
+   - Danach immer `node tools/raetsel-build.mjs` ausführen (Tagesrätsel „Welches Land?“). Es hängt Länder, die jetzt 3 Fakten mit `en` haben,
+     hinten an die Rätsel-Liste an und schwärzt dort den Landesnamen. Die Reihenfolge der vorhandenen Rätsel ändert es nie.
 7. **Online stellen:** in diesem Ordner
-   `git add facts.json myths.json quiz.json countries.json && git commit -m "Fakten vom <heute YYYY-MM-DD>" && git push`
+   `git add facts.json myths.json quiz.json countries.json raetsel.json && git commit -m "Fakten vom <heute YYYY-MM-DD>" && git push`
    ausführen. GitHub Pages veröffentlicht die App danach automatisch unter
    https://webora-development.github.io/faktum/ (dauert 1–2 Minuten).
    Schlägt der Push fehl (z. B. Anmeldung abgelaufen): Commit lokal lassen, Fehler melden – nichts erzwingen (kein `--force`).

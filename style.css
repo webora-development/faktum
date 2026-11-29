@@ -313,3 +313,13 @@ a.icon-btn { display: inline-flex; color: inherit; }
 .me-note { margin-top: 16px; font-size: 12px; color: var(--muted); }
 .me-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 .me-delete { display: block; margin: 14px auto 0; font-size: 13px; color: var(--muted); text-decoration: underline; }
+
+/* Einstieg Tagesrätsel im Feed */
+.puzzle-card { display: flex; align-items: center; gap: 12px; margin: 4px 14px 6px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 22%, var(--surface)), var(--surface)); border: 1px solid var(--line); color: var(--text); text-decoration: none; animation: rise .45s ease both; }
+.puzzle-card:active { transform: scale(.98); }
+.puzzle-globe { font-size: 30px; }
+.puzzle-card > span:nth-child(2) { flex: 1; display: grid; gap: 2px; }
+.puzzle-card b { font-family: var(--serif); font-size: 18px; }
+.puzzle-card small { color: var(--muted); font-size: 13px; }
+.puzzle-state { padding: 7px 14px; border-radius: 999px; background: var(--save); color: #1a1408; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.puzzle-card.done .puzzle-state { background: var(--line); color: var(--text); }

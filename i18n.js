@@ -76,6 +76,7 @@ const STRINGS = {
     noPush: "Dieser Browser kann keine Benachrichtigungen", pushOff: "Benachrichtigungen aus", pushDenied: "Benachrichtigungen sind nicht erlaubt",
     pushOn: "Benachrichtigungen an", pushFail: "Hat nicht geklappt – bitte später nochmal",
     freshToday: "{n} neue Beiträge heute",
+    puzzleTitle: "Tagesrätsel #{n}", puzzleSub: "Welches Land ist gesucht?", puzzlePlay: "Spielen", puzzleWon: "✓ {n}/6", puzzleLost: "✗ X/6",
   },
   en: {
     title: "faktum – smarter every day",
@@ -148,6 +149,7 @@ const STRINGS = {
     noPush: "This browser doesn't support notifications", pushOff: "Notifications off", pushDenied: "Notifications aren't allowed",
     pushOn: "Notifications on", pushFail: "That didn't work – please try again later",
     freshToday: "{n} new posts today",
+    puzzleTitle: "Daily puzzle #{n}", puzzleSub: "Which country is it?", puzzlePlay: "Play", puzzleWon: "✓ {n}/6", puzzleLost: "✗ X/6",
   },
 };
 
