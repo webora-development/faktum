@@ -1106,7 +1106,7 @@ async function toggleBell() {
       }
       const reg = await navigator.serviceWorker.ready;
       const sub = existing || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToBytes(VAPID_PUBLIC) }));
-      const res = await postJSON("/subscribe", sub.toJSON());
+      const res = await postJSON("/subscribe", { ...sub.toJSON(), lang: LANG });
       if (!res.ok) throw new Error(`Server antwortet ${res.status}`);
       toast(t("pushOn"));
       syncStreak();

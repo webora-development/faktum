@@ -2,7 +2,7 @@
 // Daten: countries.json (eigene Fakten, Schlüssel = ISO-Code wie "JP") + Ländergrenzen von Natural Earth (gemeinfrei).
 const $ = (s) => document.querySelector(s);
 const LANG = localStorage.getItem("faktum-lang") || (/^de\b/i.test(navigator.language || "") ? "de" : "en");
-const GEO_URL = "https://cdn.jsdelivr.net/gh/vasturiano/globe.gl@master/example/datasets/ne_110m_admin_0_countries.geojson";
+const GEO_URL = "vendor/countries-110m.json";
 
 const TXT = {
   de: {

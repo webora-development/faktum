@@ -106,13 +106,14 @@ async function notifyIfNew(env) {
   const fresh = (await res.json()).filter((f) => f.added === today);
   if (!fresh.length) return "noch keine neuen Fakten";
 
-  const payload = {
-    title: "faktum",
-    body: `${fresh.length} neue Fakten sind da. ${fresh[0].fact}`,
-    url: env.APP_URL,
-  };
+  const de = { title: "faktum", body: `${fresh.length} neue Fakten sind da. ${fresh[0].fact}`, url: env.APP_URL };
+  // Englisch nur mit Fakten, die eine Übersetzung haben (ohne `en` blendet die App sie dort aus)
+  const freshEn = fresh.filter((f) => f.en?.fact);
+  const en = freshEn.length
+    ? { title: "faktum", body: `${freshEn.length} new facts are in. ${freshEn[0].en.fact}`, url: env.APP_URL }
+    : null;
 
-  const result = await sendToAll(env, () => payload);
+  const result = await sendToAll(env, (rec) => (rec.lang === "en" ? en : de));
   await env.SUBS.put("last-notified", today);
   return result;
 }
@@ -130,11 +131,13 @@ export default {
       const key = await keyFor(clean.endpoint);
       const old = await env.SUBS.get(key, "json");
       if (old?.streak) clean.streak = old.streak;
-      if (old?.lang) clean.lang = old.lang;
+      clean.lang = sub.lang === "en" || sub.lang === "de" ? sub.lang : old?.lang || "de";
       await env.SUBS.put(key, JSON.stringify(clean));
       const status = await sendPush(env, clean, {
         title: "faktum",
-        body: "Benachrichtigungen sind an. Du hörst von mir, wenn morgens neue Fakten da sind – und abends, falls deine Serie zu reißen droht.",
+        body: clean.lang === "en"
+          ? "Notifications are on. You'll hear from me when new facts arrive in the morning – and in the evening if your streak is about to break."
+          : "Benachrichtigungen sind an. Du hörst von mir, wenn morgens neue Fakten da sind – und abends, falls deine Serie zu reißen droht.",
         url: env.APP_URL,
       }).catch(() => 0);
       return json({ ok: true, welcome: status }, 200, headers);
@@ -149,15 +152,17 @@ export default {
     if (req.method === "POST" && pathname === "/streak") {
       const body = await req.json().catch(() => null);
       const last = String(body?.last || ""), count = Number(body?.count);
-      if (!body?.endpoint || !/^\d{4}-\d{2}-\d{2}$/.test(last) || !Number.isInteger(count) || count < 0 || count > 100000)
+      // last = "" heißt: noch keine Serie – dann nur die Sprache abgleichen
+      const noStreak = last === "" && count === 0;
+      if (!body?.endpoint || (!noStreak && !/^\d{4}-\d{2}-\d{2}$/.test(last)) || !Number.isInteger(count) || count < 0 || count > 100000)
         return json({ ok: false, error: "ungültig" }, 400, headers);
       const key = await keyFor(body.endpoint);
       const rec = await env.SUBS.get(key, "json");
       if (!rec) return json({ ok: false, error: "kein Abo" }, 404, headers); // nur bekannte Geräte
       const lang = body.lang === "en" ? "en" : "de";
-      if (rec.streak?.last === last && rec.streak?.count === count && rec.lang === lang)
+      if ((noStreak || (rec.streak?.last === last && rec.streak?.count === count)) && rec.lang === lang)
         return json({ ok: true, unchanged: true }, 200, headers); // spart KV-Schreibvorgänge
-      rec.streak = { last, count };
+      if (!noStreak) rec.streak = { last, count };
       rec.lang = lang;
       await env.SUBS.put(key, JSON.stringify(rec));
       return json({ ok: true }, 200, headers);
