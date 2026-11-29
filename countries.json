@@ -491,6 +491,16 @@
           "fact": "Four countries jointly made couscous a UNESCO cultural heritage.",
           "detail": "Algeria, Mauritania, Morocco and Tunisia submitted the joint nomination in 2020. Couscous is shaped by hand from semolina and then steamed."
         }
+      },
+      {
+        "fact": "Algeriens Raï-Musik singt über das Leben ohne Tabus.",
+        "detail": "Raï begann auf dem Land: Gesungen wurde in umgangssprachlichem Arabisch, über Liebe, Freiheit und Verzweiflung. Die UNESCO nahm die Musik 2022 ins immaterielle Kulturerbe der Menschheit auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/decisions/17.COM/7.B.38",
+        "en": {
+          "fact": "Algeria's raï music sings about life without taboos.",
+          "detail": "Raï began in the countryside: it was sung in vernacular Arabic about love, freedom and despair. In 2022 UNESCO added it to the Intangible Cultural Heritage of Humanity."
+        }
       }
     ]
   },
@@ -576,6 +586,26 @@
           "fact": "Angola's national animal was thought extinct for decades.",
           "detail": "The giant sable antelope lives only in Angola and is regarded as the country's national animal. It was believed wiped out during the long civil war until it was rediscovered in 2004."
         }
+      },
+      {
+        "fact": "Im Osten Angolas zeichnet man Muster mit den Fingern in feuchten Sand.",
+        "detail": "Die Lunda-Cokwe malen mit Zeige- und kleinem Finger Bezugspunkte in den Sand und ziehen Linien darum. „Sona“ gibt Geschichten und Wissen weiter und wird auch im Mathematikunterricht genutzt, die UNESCO nahm es 2023 auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/sona-drawings-and-geometric-figures-on-sand-01994",
+        "en": {
+          "fact": "In eastern Angola, people draw patterns with their fingers in wet sand.",
+          "detail": "The Lunda Cokwe mark reference points in the sand with the index finger and little finger and trace lines around them. \"Sona\" passes on stories and knowledge and is also used to teach mathematics, and UNESCO listed it in 2023."
+        }
+      },
+      {
+        "fact": "Das Wasser des Okavangodeltas in Botswana stammt aus dem Hochland von Angola.",
+        "detail": "Die Flüsse Cubango und Cuito fließen aus Angola über Namibia nach Botswana. Wie viel Wasser im Delta ankommt, hängt laut IUCN vom Regen im angolanischen Hochland ab.",
+        "source": "IUCN",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/okavango-delta",
+        "en": {
+          "fact": "The water of the Okavango Delta in Botswana comes from the highlands of Angola.",
+          "detail": "The Cubango and Cuito rivers flow from Angola through Namibia into Botswana. According to the IUCN, how much water reaches the delta depends on rainfall in the Angolan highlands."
+        }
       }
     ]
   },
@@ -590,6 +620,26 @@
         "en": {
           "fact": "Burkina Faso has a fortress of the gold trade that is over 1,000 years old.",
           "detail": "The ruins of Loropéni are at least 1,000 years old and belong to the stone fortresses of the trans-Saharan gold trade. In 2009 they became the country's first World Heritage site."
+        }
+      },
+      {
+        "fact": "Im Park W-Arly-Pendjari leben etwa 85 Prozent der Savannenelefanten Westafrikas.",
+        "detail": "Burkina Faso teilt sich das Schutzgebiet mit Benin und Niger. Laut IUCN lebt dort auch wohl die einzige überlebensfähige Löwenpopulation der Region.",
+        "source": "IUCN",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/w-arly-pendjari-complex",
+        "en": {
+          "fact": "About 85 percent of West Africa's savanna elephants live in the W-Arly-Pendjari park complex.",
+          "detail": "Burkina Faso shares the protected area with Benin and Niger. According to the IUCN, it also holds what is probably the only viable lion population in the region."
+        }
+      },
+      {
+        "fact": "Das Balafon aus Burkina Faso hat einen Verwandten in Indonesien: die Kolintang.",
+        "detail": "Beide sind Holzxylophone, die sich in Material, Form und Tasten ähneln. Die UNESCO nahm die Praxis 2024 gemeinsam für Mali, Burkina Faso, Côte d'Ivoire und Indonesien auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/cultural-practices-and-expressions-linked-to-balafon-and-kolintang-in-mali-burkina-faso-cote-d-ivoire-and-indonesia-02131",
+        "en": {
+          "fact": "Burkina Faso's balafon has a relative in Indonesia: the kolintang.",
+          "detail": "Both are wooden xylophones that are similar in material, shape and keys. In 2024, UNESCO jointly inscribed the practice for Mali, Burkina Faso, Côte d'Ivoire and Indonesia."
         }
       }
     ]
@@ -1725,6 +1775,856 @@
         "en": {
           "fact": "In 1913, Death Valley recorded about 56.7 degrees Celsius.",
           "detail": "The World Meteorological Organization recognizes the reading from July 10, 1913 at Furnace Creek as the highest reliably measured air temperature on Earth. That equals 134 degrees Fahrenheit."
+        }
+      }
+    ]
+  },
+  "AF": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Afghanistans erster Nationalpark schützt sechs tiefblaue Seen hinter natürlichen Dämmen aus Travertin.",
+        "detail": "Die Seen von Band-e Amir sind durch Dämme aus Travertin getrennt, einer Mineralablagerung. Der Park wurde 2009 als erster des Landes erklärt.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/adventure/article/afghanistan-declares-first-national-park",
+        "en": {
+          "fact": "Afghanistan's first national park protects six deep blue lakes behind natural travertine dams.",
+          "detail": "The lakes of Band-e Amir are separated by dams of travertine, a mineral deposit. The park was declared the country's first in 2009."
+        }
+      },
+      {
+        "fact": "Das Minarett von Jam ragt bis zu 65 Meter hoch in einem abgelegenen Bergtal auf.",
+        "detail": "Der Backsteinturm wurde laut einer Inschrift im Jahr 1192 gebaut. Er gilt als Siegesturm der Ghuriden und wurde erst 1957 wissenschaftlich untersucht.",
+        "source": "Französisches Kulturministerium",
+        "url": "https://archeologie.culture.gouv.fr/en/a-propos/jam",
+        "en": {
+          "fact": "The Minaret of Jam rises up to 65 metres in a remote mountain valley.",
+          "detail": "According to an inscription, the brick tower was built in 1192. It is regarded as a victory tower of the Ghurids and was first studied scientifically in 1957."
+        }
+      },
+      {
+        "fact": "Beim Nationalsport Buzkashi ist der „Ball“ ein Ziegen- oder Kälberkadaver.",
+        "detail": "Die Reiter müssen ihn um eine Fahne tragen und in einen Kreis legen, den „Kreis der Gerechtigkeit“. Der Name bedeutet auf Dari „Ziegen greifen“.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/2021/02/trouble-lurks-for-buzkashi-afghanistan-goat-grabbing-national-sport",
+        "en": {
+          "fact": "In the national sport buzkashi, the \"ball\" is a goat or calf carcass.",
+          "detail": "Riders have to carry it around a flag and drop it into a chalked circle called the \"circle of justice\". The name means \"goat grabbing\" in Dari."
+        }
+      }
+    ]
+  },
+  "BW": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Vom Okavango-Delta in der Kalahari verdunsten etwa 98 Prozent des Wassers.",
+        "detail": "Die jährliche Flut bringt bis zu zehn Kubikkilometer Wasser in die Kalahari. Ohne Flut und Regen wäre das Delta innerhalb eines Jahres trocken.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/travel/article/140624-okavango-delta-unesco-heritage-site-botswana",
+        "en": {
+          "fact": "About 98 percent of the water in the Okavango Delta in the Kalahari evaporates.",
+          "detail": "The annual flood brings up to 10 cubic kilometres of water into the Kalahari. Without floods and rain, the delta would dry up within a year."
+        }
+      },
+      {
+        "fact": "In den Tsodilo-Hügeln gibt es auf zehn Quadratkilometern über 4.500 Felsmalereien.",
+        "detail": "Wegen dieser Dichte nennt man den Ort „Louvre der Wüste“. Einheimische Gemeinschaften glauben, dass Geister der Vorfahren die Hügel besuchen.",
+        "source": "Bradshaw Foundation (nach UNESCO)",
+        "url": "https://www.bradshawfoundation.com/rockartnetwork/unesco_world_heritage_sites_rock_art/10text_large.php",
+        "en": {
+          "fact": "The Tsodilo Hills hold over 4,500 rock paintings in just ten square kilometres.",
+          "detail": "Because of this density, the place is called the \"Louvre of the Desert\". Local communities believe that ancestral spirits visit the hills."
+        }
+      },
+      {
+        "fact": "Botswanas Währung heißt „Pula“, und das bedeutet auf Setswana „Regen“.",
+        "detail": "Weil Regen im Land knapp ist, soll das Geld so wertvoll sein wie Regen. Die Untereinheit Thebe bedeutet „Schild“, hundert Thebe sind ein Pula.",
+        "source": "WorldAtlas",
+        "url": "https://www.worldatlas.com/articles/what-is-the-currency-of-botswana.html",
+        "en": {
+          "fact": "Botswana's currency is called \"pula\", which means \"rain\" in Setswana.",
+          "detail": "Because rain is scarce in the country, the money is meant to be as valuable as rain. The subunit thebe means \"shield\", and one hundred thebe make one pula."
+        }
+      }
+    ]
+  },
+  "CU": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Nur auf Kuba lebt die Bienenelfe, der kleinste Vogel der Welt, kaum zwei Gramm leicht.",
+        "detail": "Sie ist etwa 5,7 Zentimeter lang, ihre Flügel schlagen normalerweise etwa 80-mal pro Sekunde. Beim Balzflug sind es bis zu 200 Schläge.",
+        "source": "Audubon",
+        "url": "https://www.audubon.org/magazine/get-know-bee-hummingbird-worlds-smallest-bird",
+        "en": {
+          "fact": "Only Cuba is home to the bee hummingbird, the world's smallest bird, weighing barely two grams.",
+          "detail": "It is about 5.7 centimetres long, and its wings normally beat about 80 times per second. In courtship flights it reaches up to 200 beats."
+        }
+      },
+      {
+        "fact": "Die Rumba entstand in den Randvierteln kubanischer Städte und ist seit 2016 UNESCO-Kulturerbe.",
+        "detail": "Sie entwickelte sich unter anderem in Havanna und Matanzas. Als Instrumente dienen neben Percussion auch einfache Gegenstände aus Haushalt und Arbeit.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/rumba-in-cuba-a-festive-combination-of-music-and-dances-and-all-associated-practices-01185",
+        "en": {
+          "fact": "Rumba emerged in the outskirts of Cuban cities and has been UNESCO heritage since 2016.",
+          "detail": "It developed in places such as Havana and Matanzas. Besides percussion, simple objects from home and work serve as instruments."
+        }
+      },
+      {
+        "fact": "Kubas Ciénaga de Zapata gilt als größtes und besterhaltenes Feuchtgebiet der Karibik.",
+        "detail": "Mehr als 75 Prozent des Schutzgebiets sind Sumpf und Brackwasserlagunen. Dort leben das Kubakrokodil und über 175 Vogelarten.",
+        "source": "EBSCO Research Starters",
+        "url": "https://ebsco.com/research-starters/science/zapata-swamp",
+        "en": {
+          "fact": "Cuba's Ciénaga de Zapata is considered the largest and best-preserved wetland in the Caribbean.",
+          "detail": "More than 75 percent of the reserve is marsh and brackish lagoon. The Cuban crocodile and over 175 bird species live there."
+        }
+      }
+    ]
+  },
+  "GM": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Gambia zieht der Kankurang, ein Maskenwesen aus Rinde und Blättern, durch die Dörfer.",
+        "detail": "Ein Eingeweihter trägt eine Maske aus Rinde und roten Fasern des Faara-Baums. Laut UNESCO gilt der Kankurang als Hüter von Ordnung und Gerechtigkeit.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/kankurang-manding-initiatory-rite-00143",
+        "en": {
+          "fact": "In Gambia, the Kankurang, a being in a mask of bark and leaves, moves through the villages.",
+          "detail": "An initiate wears a mask made of bark and red fibre of the faara tree. According to UNESCO, the Kankurang is seen as the guarantor of order and justice."
+        }
+      },
+      {
+        "fact": "In Gambia und Senegal stehen über tausend Steinkreise aus tonnenschweren Steinsäulen.",
+        "detail": "Die Säulen aus Laterit sind etwa zwei Meter hoch und wiegen mehr als sieben Tonnen. Sie entstanden vom dritten Jahrhundert vor Christus bis ins 16. Jahrhundert und gehören wohl zu Gräbern.",
+        "source": "WorldAtlas",
+        "url": "https://www.worldatlas.com/articles/stone-circles-of-senegambia.html",
+        "en": {
+          "fact": "In Gambia and Senegal, over a thousand stone circles stand made of multi-ton stone pillars.",
+          "detail": "The laterite pillars are about two metres tall and weigh more than seven tons. They were erected from the third century BC to the 16th century and likely belong to burials."
+        }
+      },
+      {
+        "fact": "Gambia ist kaum 50 Kilometer breit, aber mehrere hundert Kilometer lang.",
+        "detail": "Das kleinste Land auf dem afrikanischen Festland besteht im Grunde aus dem Gambia-Fluss und seinen Ufern. Es erstreckt sich vom Atlantik weit ins Landesinnere.",
+        "source": "Holland America Line",
+        "url": "https://www.hollandamerica.com/en_US/ports/banjul-gambia.html",
+        "en": {
+          "fact": "The Gambia is barely 50 kilometres wide but several hundred kilometres long.",
+          "detail": "The smallest country on the African mainland essentially consists of the Gambia River and its banks. It stretches far inland from the Atlantic."
+        }
+      }
+    ]
+  },
+  "JM": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Reggae stammt aus Westkingston und ist seit 2018 UNESCO-Kulturerbe der Menschheit.",
+        "detail": "Er entstand in einer Gemeinschaft am Rand der Gesellschaft und entwickelte sich aus Ska und Rocksteady. Heute wird Reggae in Jamaika von der frühen Kindheit bis zur Universität unterrichtet.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/reggae-music-of-jamaica-01398",
+        "en": {
+          "fact": "Reggae comes from West Kingston and has been UNESCO heritage of humanity since 2018.",
+          "detail": "It arose in a marginalized community and developed from ska and rocksteady. Today reggae is taught in Jamaica from early childhood through university level."
+        }
+      },
+      {
+        "fact": "Echter Blue-Mountain-Kaffee darf nur aus 910 bis 1.700 Metern Höhe stammen.",
+        "detail": "Kaffee aus tieferen Lagen wird als High Mountain oder Supreme verkauft. Der Nebel in den Höhen lässt die Bohnen langsamer reifen und dichter werden.",
+        "source": "Coffee Review",
+        "url": "https://coffeereview.com/?p=5493",
+        "en": {
+          "fact": "Genuine Blue Mountain coffee may only come from elevations of 910 to 1,700 metres.",
+          "detail": "Coffee from lower elevations is sold as High Mountain or Supreme. The fog at altitude slows the beans' development and makes them denser."
+        }
+      },
+      {
+        "fact": "Jamaikas Cockpit Country gilt als Musterbeispiel für Kegelkarst mit Kegeln bis etwa 100 Meter Höhe.",
+        "detail": "Die Kalksteinlandschaft bedeckt rund 1.300 Quadratkilometer, etwa zwölf Prozent der Insel. Ihr unwegsames Gelände bot geflohenen Versklavten Zuflucht, deren Nachfahren dort noch leben.",
+        "source": "IUGS Geoheritage",
+        "url": "https://iugs-geoheritage.org/?p=10807",
+        "en": {
+          "fact": "Jamaica's Cockpit Country is a type area of cone karst, with cones up to about 100 metres high.",
+          "detail": "The limestone landscape covers around 1,300 square kilometres, about 12 percent of the island. Its rugged terrain sheltered runaway enslaved people, whose descendants still live there."
+        }
+      }
+    ]
+  },
+  "ML": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Mali besitzt eine der ältesten Verfassungen der Welt – und sie ist vor allem mündlich.",
+        "detail": "Die Manden-Charta wurde im frühen 13. Jahrhundert in Kurukan Fuga verkündet und verbietet unter anderem die Versklavung durch Raubzüge. Sie wird bis heute mündlich vom Vater an den Sohn weitergegeben.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/manden-charter-proclaimed-in-kurukan-fuga-00290",
+        "en": {
+          "fact": "Mali has one of the world's oldest constitutions, and it is mostly oral.",
+          "detail": "The Manden Charter was proclaimed at Kurukan Fuga in the early 13th century and bans, among other things, enslavement through raids. It is still passed down orally from father to son."
+        }
+      },
+      {
+        "fact": "Alle sieben Jahre bekommt in Kangaba ein heiliges Haus ein neues Strohdach.",
+        "detail": "Das runde „Haus der Rede“ (Kamablon) wurde 1653 gebaut. Junge Männer von 20 oder 21 Jahren decken es in fünf Tagen unter Anleitung der Ältesten neu.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/septennial-re-roofing-ceremony-of-the-kamablon-sacred-house-of-kangaba-00190",
+        "en": {
+          "fact": "Every seven years, a sacred house in Kangaba gets a new thatch roof.",
+          "detail": "The round \"House of Speech\" (Kamablon) was built in 1653. Young men aged 20 or 21 re-roof it in five days under the guidance of the elders."
+        }
+      },
+      {
+        "fact": "In San fischt eine ganze Stadt rund 15 Stunden lang gemeinsam in einem Teich.",
+        "detail": "Beim Ritus „Sanké mon“ opfern die Bewohner den Wassergeistern Hähne und Ziegen, danach beginnt das gemeinsame Fischen mit Netzen. Danach folgt ein Maskentanz der Buwa-Tänzer.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/USL/sanke-mon-collective-fishing-rite-of-the-sanke-00289",
+        "en": {
+          "fact": "In San, a whole town fishes together in one pond for about 15 hours.",
+          "detail": "In the \"Sanké mon\" rite, residents sacrifice roosters and goats to the water spirits, then the collective net fishing begins. A masked dance by the Buwa dancers follows."
+        }
+      }
+    ]
+  },
+  "NE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Niger ist Frotzeln Pflicht – und es verhindert Streit zwischen Volksgruppen.",
+        "detail": "Bei den „Scherzbeziehungen“ ärgern sich Menschen aus zwei Gemeinschaften spielerisch, oft aufgrund alter Bündnisse, die Konflikte verbieten. Wer so verbunden ist, muss einander helfen und Streit friedlich beilegen.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/practices-and-expressions-of-joking-relationships-in-niger-01009",
+        "en": {
+          "fact": "In Niger, teasing is a duty, and it prevents conflict between communities.",
+          "detail": "In these \"joking relationships\", people from two communities tease each other playfully, often based on ancient pacts that forbid conflict. Those so linked must help each other and settle disputes peacefully."
+        }
+      },
+      {
+        "fact": "Die Imzad der Tuareg ist eine Geige mit nur einer Saite – und Frauen spielen sie.",
+        "detail": "Der Resonanzkörper besteht aus einer halben getrockneten, ausgehöhlten Kalebasse, bespannt mit Haut. Gespielt wird sie mit einem gebogenen Holzbogen auf den Knien.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/practices-and-knowledge-linked-to-the-imzad-of-the-tuareg-communities-of-algeria-mali-and-niger-00891",
+        "en": {
+          "fact": "The Tuareg imzad is a fiddle with just one string, and women play it.",
+          "detail": "Its body is made from half a dried, hollowed-out gourd covered with skin. It is played on the knees with an arched wooden bow."
+        }
+      },
+      {
+        "fact": "Im Norden Nigers liegt ein riesiges Schutzgebiet mit blauen Marmorbergen und lebenden Dünen.",
+        "detail": "Die Aïr- und Ténéré-Reservate umfassen laut IUCN rund 7,7 Millionen Hektar und stehen seit 1991 auf der Welterbeliste. Dort wurden 40 Säugetier- und 165 Vogelarten erfasst.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/air-and-tenere-natural-reserves",
+        "en": {
+          "fact": "Northern Niger holds a huge reserve with blue marble mountains and living dunes.",
+          "detail": "According to IUCN, the Aïr and Ténéré reserves cover about 7.7 million hectares and have been a World Heritage site since 1991. 40 mammal and 165 bird species have been recorded there."
+        }
+      }
+    ]
+  },
+  "LC": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Zwei Vulkantürme ragen auf St. Lucia direkt aus dem Meer, rund 770 und 743 Meter hoch.",
+        "detail": "Die Pitons liegen bei Soufrière und sind durch den Grat Piton Mitan verbunden. Seit 2004 sind sie Weltnaturerbe.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/pitons-management-area",
+        "en": {
+          "fact": "Two volcanic spires rise straight from the sea on St. Lucia, about 770 and 743 meters tall.",
+          "detail": "The Pitons stand near Soufrière and are linked by the Piton Mitan ridge. They have been a World Heritage site since 2004."
+        }
+      },
+      {
+        "fact": "Unter den Pitons liegen Korallenriffe mit 168 erfassten Fischarten.",
+        "detail": "Riffe bedecken fast 60 Prozent des Meeresgebiets im Schutzgebiet. An Land gibt es zusätzlich ein Gebiet mit heißen Quellen und dampfenden Spalten.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/pitons-management-area",
+        "en": {
+          "fact": "Coral reefs below the Pitons hold 168 recorded fish species.",
+          "detail": "Reefs cover almost 60 percent of the marine area in the protected zone. On land there is also a geothermal field with hot springs and steaming vents."
+        }
+      }
+    ]
+  },
+  "SR": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Ein Urwald-Schutzgebiet in Suriname ist mit 1,6 Millionen Hektar riesig.",
+        "detail": "Das Zentralsuriname-Reservat schützt tropischen Primärwald und die Quellgebiete mehrerer Flüsse. Es ist seit 2000 Welterbe.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1108",
+        "en": {
+          "fact": "A rainforest reserve in Suriname is huge at 1.6 million hectares.",
+          "detail": "The Central Suriname Nature Reserve protects primary tropical forest and the headwaters of several rivers. It has been a World Heritage site since 2000."
+        }
+      },
+      {
+        "fact": "In Suriname liegt der größte bekannte Balzplatz des Guyana-Felsenhahns.",
+        "detail": "Dort sind 50 bis 60 aktive Männchen des leuchtend orangen Vogels gezählt worden. Das Gebiet liegt im Zentralsuriname-Reservat.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1108",
+        "en": {
+          "fact": "Suriname holds the largest known display site of the Guianan cock-of-the-rock.",
+          "detail": "50 to 60 active males of the bright orange bird have been recorded there. The site lies within the Central Suriname Nature Reserve."
+        }
+      },
+      {
+        "fact": "Im Regenwald Surinames leben Jaguar, Riesenotter und Riesengürteltier.",
+        "detail": "Das Zentralsuriname-Reservat beherbergt außerdem acht Primatenarten und rund 400 Vogelarten, darunter den Harpyienadler und den Hellroten Ara.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1108",
+        "en": {
+          "fact": "Suriname's rainforest is home to jaguars, giant otters and giant armadillos.",
+          "detail": "The Central Suriname Nature Reserve also holds eight primate species and about 400 bird species, including the harpy eagle and the scarlet macaw."
+        }
+      }
+    ]
+  },
+  "UY": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Montevideo trommeln Familien jeden Sonntag die Candombe-Rufe – ein UNESCO-Kulturerbe.",
+        "detail": "Die größte und tiefste Trommel, die „piano“, schlägt in jedem der drei Viertel Sur, Palermo und Cordón einen eigenen Rhythmus. Die Tradition geht auf afrikanischstämmige Familien zurück und gilt als Ausdruck von Widerstand.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/candombe-and-its-socio-cultural-space-a-community-practice-00182",
+        "en": {
+          "fact": "In Montevideo, families drum the Candombe calls every Sunday, a UNESCO heritage practice.",
+          "detail": "The largest and deepest drum, the \"piano\", has its own beat in each of the three neighborhoods of Sur, Palermo and Cordón. The tradition comes from families of African descent and is described as an expression of resistance."
+        }
+      },
+      {
+        "fact": "Der Tango gehört Uruguay genauso wie Argentinien – er entstand am Río de la Plata.",
+        "detail": "Die UNESCO nennt als Wiege die städtischen Unterschichten von Buenos Aires und Montevideo. 2009 nahm sie den Tango gemeinsam für beide Länder ins immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/tango-00258",
+        "en": {
+          "fact": "Tango belongs to Uruguay as much as to Argentina; it arose on the Río de la Plata.",
+          "detail": "UNESCO names the urban lower classes of Buenos Aires and Montevideo as its cradle. In 2009 it listed tango as shared heritage of both countries."
+        }
+      },
+      {
+        "fact": "Den ersten Fußball-Weltmeister kürte Montevideo: Uruguay schlug Argentinien 4:2.",
+        "detail": "Das Finale fand am 30. Juli 1930 im Estadio Centenario statt. Laut dem uruguayischen Verband waren 68.346 Zuschauer dabei.",
+        "source": "ESPN",
+        "url": "https://espndeportes.espn.com/futbol/mundial/nota/_/id/7226690/como-fue-la-primera-final-en-la-historia-de-los-mundiales-argentina-uruguay-1930",
+        "en": {
+          "fact": "Montevideo crowned the first football world champion: Uruguay beat Argentina 4-2.",
+          "detail": "The final was played on 30 July 1930 at the Estadio Centenario. According to the Uruguayan football association, 68,346 spectators attended."
+        }
+      }
+    ]
+  },
+  "BN": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Brunei und Singapur zahlst du seit 1967 mit dem Geld des jeweils anderen Landes.",
+        "detail": "Beide Zentralbanken tauschen die Noten und Münzen des anderen Landes zum gleichen Wert und ohne Gebühr um. Der Brunei-Dollar und der Singapur-Dollar sind also praktisch austauschbar.",
+        "source": "Monetary Authority of Singapore",
+        "url": "https://www.mas.gov.sg/currency/brunei-singapore-currency-interchangeability-agreement",
+        "en": {
+          "fact": "Since 1967, Brunei and Singapore have accepted each other's money.",
+          "detail": "Both central banks exchange the other country's notes and coins at par and without charge. The Brunei dollar and the Singapore dollar are therefore practically interchangeable."
+        }
+      }
+    ]
+  },
+  "KZ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Hauptvorfahr unserer Äpfel wächst wild in Kasachstan.",
+        "detail": "Genetische Studien zeigen, dass der Wildapfel Malus sieversii der wichtigste Vorfahr der Kulturäpfel ist. Auch der Name der Stadt Almaty kommt von „alma“, dem türkischen Wort für Apfel.",
+        "source": "Discover Magazine",
+        "url": "https://discovermagazine.com/environment/the-mother-of-all-apples-is-disappearing",
+        "en": {
+          "fact": "The main ancestor of our apples grows wild in Kazakhstan.",
+          "detail": "Genetic studies show that the wild apple Malus sieversii is the main ancestor of cultivated apples. The name of the city of Almaty also comes from \"alma\", the Turkic word for apple."
+        }
+      },
+      {
+        "fact": "Gagarin startete 1961 von Baikonur in Kasachstan ins All.",
+        "detail": "Von derselben Startrampe hob 1957 auch der erste Satellit Sputnik 1 ab. Russland pachtet das Gelände von rund 5.500 Quadratkilometern von Kasachstan.",
+        "source": "ESA",
+        "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Astronauts/Baikonur_Steppe_into_Space",
+        "en": {
+          "fact": "Gagarin launched into space from Baikonur in Kazakhstan in 1961.",
+          "detail": "The first satellite, Sputnik 1, also lifted off from the same launch pad in 1957. Russia leases the site of about 5,500 square kilometres from Kazakhstan."
+        }
+      },
+      {
+        "fact": "Mitten in Kasachstans Steppe brüten Flamingos.",
+        "detail": "In den Schutzgebieten von Saryarka (Welterbe seit 2008) liegt das nördlichste Brutgebiet der Rosaflamingos. Jedes Jahr ziehen dort etwa 15 Millionen Wasservögel durch.",
+        "source": "IUCN",
+        "url": "https://worldheritageoutlook.iucn.org/node/1153",
+        "en": {
+          "fact": "Flamingos breed in the middle of Kazakhstan's steppe.",
+          "detail": "The protected areas of Saryarka (World Heritage since 2008) hold the northernmost breeding area of pink flamingos. About 15 million waterbirds pass through every year."
+        }
+      }
+    ]
+  },
+  "MH": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Marshaller bauten Seekarten aus Stöckchen und Kaurimuscheln.",
+        "detail": "Schmale Holzstäbe zeigen Dünungen und Wellenmuster, Muscheln markieren einzelne Inseln. Die Karten dienten als Gedächtnisstütze und zum Lehren der mündlich überlieferten Navigation.",
+        "source": "Royal Museums Greenwich",
+        "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-670368",
+        "en": {
+          "fact": "Marshall Islanders built sea charts from sticks and cowrie shells.",
+          "detail": "Thin wooden sticks show swells and wave patterns, and shells mark individual islands. The charts served as a memory aid and for teaching the orally passed-down navigation."
+        }
+      },
+      {
+        "fact": "Das Bikini-Atoll ist UNESCO-Welterbe, weil dort Atombomben getestet wurden.",
+        "detail": "Die UNESCO nahm es 2010 in die Welterbeliste auf. Die Bewohner wurden in den 1940ern umgesiedelt und können wegen der Strahlung bis heute nicht zurück.",
+        "source": "Environment & Society Portal",
+        "url": "https://www.environmentandsociety.org/tools/keywords/nuclear-tests-bikini-atoll",
+        "en": {
+          "fact": "Bikini Atoll is a World Heritage site because atomic bombs were tested there.",
+          "detail": "UNESCO added it to the World Heritage List in 2010. The residents were relocated in the 1940s and still cannot return because of the radiation."
+        }
+      }
+    ]
+  },
+  "MK": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Ohridsee besteht seit etwa zwei bis drei Millionen Jahren.",
+        "detail": "Er ist ein tiefer, tektonisch entstandener See und gehört seit 1979 zum UNESCO-Welterbe. Über so lange Zeit konnten sich dort ganz eigene Arten entwickeln.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/968",
+        "en": {
+          "fact": "Lake Ohrid has existed for roughly two to three million years.",
+          "detail": "It is a deep lake of tectonic origin and has been a UNESCO World Heritage site since 1979. Over such a long time, species found nowhere else could evolve there."
+        }
+      },
+      {
+        "fact": "Im Ohridsee leben über 200 Arten, die es sonst nirgends gibt.",
+        "detail": "Zehn der 17 heimischen Fischarten sind endemisch. Bei den Schnecken sind es etwa 86 Prozent von rund 50 bekannten Arten.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/968",
+        "en": {
+          "fact": "Lake Ohrid is home to over 200 species found nowhere else.",
+          "detail": "Ten of its 17 native fish species are endemic. Among snails, about 86 percent of roughly 50 known species are endemic."
+        }
+      },
+      {
+        "fact": "Ohrid-Perlen werden aus Fischschuppen gemacht, nicht aus Muscheln.",
+        "detail": "Eine Emulsion aus den Schuppen des Ohrid-Fisches Plasica wird in dünnen Schichten auf eine Basis aus gemahlener Muschel aufgetragen. Die genaue Rezeptur kennen nur zwei Familien.",
+        "source": "Saudi Aramco World",
+        "url": "https://www.aramcoworld.com/articles/2025/ja25/the-handy-secret-of-ohrid-pearls",
+        "en": {
+          "fact": "Ohrid pearls are made from fish scales, not from shellfish.",
+          "detail": "An emulsion from the scales of the Lake Ohrid fish plasica is applied in thin layers onto a base of ground shell. Only two families know the exact recipe."
+        }
+      }
+    ]
+  },
+  "WS": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Samoa hat den 30. Dezember 2011 einfach übersprungen.",
+        "detail": "Auf Donnerstag, den 29. Dezember, folgte direkt der Samstag, weil das Land die Datumsgrenze überquerte. Der Grund war der Handel: Die wichtigsten Partner Australien und Neuseeland lagen 21 bis 23 Stunden voraus.",
+        "source": "EarthSky",
+        "url": "https://earthsky.org/human-world/friday-december-30-2011-struck-from-samoan-calendar/",
+        "en": {
+          "fact": "Samoa simply skipped December 30, 2011.",
+          "detail": "Thursday, December 29, was followed directly by Saturday, because the country moved across the International Date Line. The reason was trade: its main partners Australia and New Zealand were 21 to 23 hours ahead."
+        }
+      },
+      {
+        "fact": "Eine Feinmatte aus Pandanus-Streifen kann in Samoa Monate oder Jahre Handarbeit kosten.",
+        "detail": "Die „’Ie Samoa“ ist seidig glänzend, ihre Streifen sind teils nur einen Millimeter breit. Sie wird bei Hochzeiten und Beerdigungen getauscht und ist seit 2019 UNESCO-Kulturerbe.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/ie-samoa-fine-mat-and-its-cultural-value-01499",
+        "en": {
+          "fact": "A fine mat of pandanus strips can take months or years of handwork in Samoa.",
+          "detail": "The 'Ie Samoa is silk-like and shiny, with strands sometimes only one millimetre wide. It is exchanged at weddings and funerals and has been UNESCO heritage since 2019."
+        }
+      },
+      {
+        "fact": "Auf Upolu liegt ein rund 30 Meter tiefes Loch im Boden, in das man per Leiter zum Baden steigt.",
+        "detail": "Der To Sua Ocean Trench entstand wohl, als der Boden nach Lavaströmen einbrach. Unterirdische Kanäle verbinden ihn mit dem Meer.",
+        "source": "Samoa Observer",
+        "url": "https://samoaobserver.ws/category/samoa/104023",
+        "en": {
+          "fact": "On Upolu, a hole in the ground about 30 metres deep invites swimmers down a ladder.",
+          "detail": "The To Sua Ocean Trench likely formed when the ground collapsed after lava flows. Underground channels connect it to the sea."
+        }
+      }
+    ]
+  },
+  "CH": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In der Schweiz darf man ein Meerschweinchen nicht allein halten.",
+        "detail": "Das Bundesamt für Lebensmittelsicherheit und Veterinärwesen nennt sie sehr soziale Tiere. Die Tierschutzverordnung von 2008 verlangt Gruppen von mindestens zwei Tieren.",
+        "source": "swissinfo",
+        "url": "https://www.swissinfo.ch/eng/culture/loo-flushing-explosives-gold_fact-check-lonely-guinea-pigs-and-other-quirky-swiss-rumours/45067078",
+        "en": {
+          "fact": "In Switzerland, you may not keep a guinea pig on its own.",
+          "detail": "The Federal Food Safety and Veterinary Office calls them very social animals. The Animal Protection Ordinance of 2008 requires groups of at least two animals."
+        }
+      },
+      {
+        "fact": "Die Basler Fasnacht dauert genau 72 Stunden und beginnt am Montag nach Aschermittwoch.",
+        "detail": "Rund 20.000 Menschen machen aktiv mit, etwa 200.000 Gäste schauen zu. Die UNESCO hat sie 2017 als immaterielles Kulturerbe aufgenommen.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/basel-carnival-01262",
+        "en": {
+          "fact": "Basel Carnival lasts exactly 72 hours and starts on the Monday after Ash Wednesday.",
+          "detail": "Around 20,000 people take an active part and about 200,000 visitors watch. UNESCO listed it as intangible cultural heritage in 2017."
+        }
+      },
+      {
+        "fact": "Die Schweizer Alpsaison zählt zum UNESCO-Kulturerbe.",
+        "detail": "Von etwa Mai bis Oktober ziehen Rinder, Schafe und Ziegen auf hoch gelegene Weiden. Die Älplerinnen und Älpler pflegen die Weiden und stellen Käse her.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/alpine-pasture-season-01966",
+        "en": {
+          "fact": "The Swiss alpine pasture season is part of UNESCO's cultural heritage.",
+          "detail": "From roughly May to October, cattle, sheep and goats move to high-altitude pastures. Alpine farmers look after the pastures and make cheese."
+        }
+      }
+    ]
+  },
+  "VU": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Auf Vanuatu zeichnen Menschen mit einem Finger eine einzige durchgehende Linie in den Sand.",
+        "detail": "Die Linie schlängelt sich über ein gedachtes Raster und bildet symmetrische Muster. Die Bilder helfen, Rituale, Mythen und Verwandtschaft zu merken; die UNESCO führt sie seit 2008.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/vanuatu-sand-drawing-00073",
+        "en": {
+          "fact": "On Vanuatu, people draw one single continuous line in the sand with a finger.",
+          "detail": "The line meanders over an imagined grid and forms symmetrical patterns. The drawings help remember rituals, myths and kinship; UNESCO has listed them since 2008."
+        }
+      },
+      {
+        "fact": "Auf Pentecost springen Männer an Lianen von bis zu 30 Meter hohen Holztürmen.",
+        "detail": "Das Ritual soll eine gute Yamsernte sichern. Es gilt als Vorläufer des modernen Bungeespringens und findet samstags von April bis Juni statt.",
+        "source": "Vanuatu Tourism Office",
+        "url": "https://www.vanuatu.travel/things-to-do/events/event/1-naghol-land-diving",
+        "en": {
+          "fact": "On Pentecost, men leap from wooden towers up to 30 metres high, tied to vines.",
+          "detail": "The ritual is meant to secure a good yam harvest. It is believed to be the precursor of modern bungee jumping and takes place on Saturdays from April to June."
+        }
+      },
+      {
+        "fact": "In Vanuatus mittleren und nördlichen Inseln gibt es rund 80 Sprachgruppen.",
+        "detail": "Die Sandzeichnungen sind Teil dieser vielfältigen Kulturen. Die UNESCO spricht dort von etwa 80 verschiedenen Sprachgruppen, nicht von einer genauen Zahl an Sprachen.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/vanuatu-sand-drawing-00073",
+        "en": {
+          "fact": "Vanuatu's central and northern islands are home to about 80 language groups.",
+          "detail": "The sand drawings are part of these diverse cultures. UNESCO speaks of some 80 different language groups there, not of an exact number of languages."
+        }
+      }
+    ]
+  },
+  "AD": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Andorra hat zwei Staatsoberhäupter, die beide im Ausland leben.",
+        "detail": "Der französische Präsident und der spanische Bischof von Urgell sind gemeinsam die Co-Fürsten. Das gilt auch unter der Verfassung von 1993.",
+        "source": "Universität Bern (ICL)",
+        "url": "https://www.servat.unibe.ch/icl/an__indx.html",
+        "en": {
+          "fact": "Andorra has two heads of state, and both live abroad.",
+          "detail": "The French president and the Spanish Bishop of Urgell are the joint co-princes. This still holds under the constitution of 1993."
+        }
+      },
+      {
+        "fact": "In den Pyrenäen tragen Menschen zur Sonnenwende brennende Fackeln von den Bergen ins Dorf, auch in Andorra.",
+        "detail": "Mit den Fackeln entzünden sie Feuer im Ort. Das Fest wird in Andorra, Spanien und Frankreich gefeiert und gilt als UNESCO-Kulturerbe.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/summer-solstice-fire-festivals-in-the-pyrenees-01073",
+        "en": {
+          "fact": "At the solstice, Pyrenean villagers carry flaming torches from the mountains down to town, Andorra included.",
+          "detail": "With the torches they light fires in the village. The festival is held in Andorra, Spain and France and counts as UNESCO cultural heritage."
+        }
+      }
+    ]
+  },
+  "BG": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die kyrillische Schrift entstand im Ersten Bulgarischen Reich.",
+        "detail": "Das war Ende des neunten oder Anfang des zehnten Jahrhunderts. Wer genau sie schuf, ist nicht sicher belegt; Gelehrte vermuten Schriftkundige aus Preslaw unter Zar Simeon.",
+        "source": "Institut für Bulgarische Sprache (BAS)",
+        "url": "https://ibl.bas.bg/?p=11302",
+        "en": {
+          "fact": "The Cyrillic alphabet emerged in the First Bulgarian Empire.",
+          "detail": "This was in the late ninth or early tenth century. Who exactly created it is not firmly documented; scholars think scribes in Preslav under Tsar Simeon are the most likely."
+        }
+      },
+      {
+        "fact": "Ein Baggerfahrer stieß 1972 in Warna auf rund 6.500 Jahre altes Gold.",
+        "detail": "In 294 Gräbern fanden Archäologen etwa 3.000 Goldobjekte, zusammen rund sechs Kilogramm. Ob es das älteste verarbeitete Gold der Welt ist, ist umstritten.",
+        "source": "Archaeology in Bulgaria",
+        "url": "https://archaeologyinbulgaria.com/2018/08/27/chalcolithic-necropolis-of-worlds-oldest-gold-treasure-left-dilapidated-in-bulgarias-black-sea-city-varna",
+        "en": {
+          "fact": "An excavator driver hit about 6,500-year-old gold in Varna in 1972.",
+          "detail": "In 294 graves, archaeologists found about 3,000 gold objects, around six kilograms in total. Whether it is the oldest worked gold in the world is disputed."
+        }
+      }
+    ]
+  },
+  "KP": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Vulkan Paektu brach um das Jahr 946 aus – seine Asche erreichte Japan.",
+        "detail": "Der Ausbruch gehört zu den gewaltigsten der überlieferten Geschichte. Im Krater liegt heute der Himmelssee, und der Berg steht mehr als 500 Kilometer von der nächsten Plattengrenze entfernt.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/mount-paektu-north-koreas-slumbering-giant-88020/",
+        "en": {
+          "fact": "The Paektu volcano erupted around the year 946, and its ash reached Japan.",
+          "detail": "The eruption ranks among the most violent in recorded history. Heaven Lake now fills the crater, and the mountain lies more than 500 kilometers from the nearest plate boundary."
+        }
+      },
+      {
+        "fact": "Das Lied „Arirang“ gibt es in Nordkorea in 36 bekannten Fassungen.",
+        "detail": "Das gesungene Lied handelt von Abschied, Wiedersehen, Kummer und Freude und wird mündlich weitergegeben. Die UNESCO nahm es 2014 in die Liste des immateriellen Kulturerbes auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/arirang-folk-song-in-the-democratic-people-s-republic-of-korea-00914",
+        "en": {
+          "fact": "\"Arirang\" exists in 36 known versions in North Korea.",
+          "detail": "The song deals with parting, reunion, sorrow and joy, and is passed on orally. UNESCO added it to its intangible cultural heritage list in 2014."
+        }
+      },
+      {
+        "fact": "Kimchi hat in Nordkorea hunderte Varianten und steht auf der UNESCO-Kulturerbeliste.",
+        "detail": "Zum Winter machen Nachbarn und Verwandte gemeinsam große Mengen ein, das Wissen geht meist von Müttern an Töchter. Die UNESCO nahm die Tradition 2015 auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/tradition-of-kimchi-making-in-the-democratic-people-s-republic-of-korea-01063",
+        "en": {
+          "fact": "Kimchi has hundreds of variants in North Korea and is on UNESCO's heritage list.",
+          "detail": "For winter, neighbors and relatives make large batches together, and the knowledge mostly passes from mothers to daughters. UNESCO inscribed the tradition in 2015."
+        }
+      }
+    ]
+  },
+  "GH": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Ghana hat nur einen natürlichen See, und der ist ein Einschlagkrater.",
+        "detail": "Der Bosumtwi-See entstand vor etwas mehr als einer Million Jahren, als ein etwa einen Kilometer großer Asteroid einschlug. Für die Asante gilt sein Wasser als heilig.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/an-explosive-beginning-for-lake-bosumtwi-154739/",
+        "en": {
+          "fact": "Ghana has just one natural lake, and it sits in an impact crater.",
+          "detail": "Lake Bosumtwi formed just over a million years ago when an asteroid about one kilometer wide struck. The Asante consider its water sacred."
+        }
+      },
+      {
+        "fact": "Der Voltasee in Ghana ist laut Guinness der größte Stausee der Welt nach Fläche.",
+        "detail": "Der Akosombo-Damm wurde 1965 fertig, bis 1969 füllte sich der See auf rund 8.482 Quadratkilometer. Der Damm staut den Fluss Volta.",
+        "source": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/68999-largest-reservoir-surface-area",
+        "en": {
+          "fact": "Ghana's Lake Volta is the world's largest reservoir by surface area, per Guinness.",
+          "detail": "The Akosombo Dam was completed in 1965, and by 1969 the lake had filled to about 8,482 square kilometers. The dam holds back the Volta River."
+        }
+      },
+      {
+        "fact": "Kente-Stoffe aus Ghana werden von Männern auf schmalen Webstühlen gewebt.",
+        "detail": "Die Weber bedienen den Webstuhl mit Händen und Füßen. Die Asante-Könige trugen Kente traditionell bei Zeremonien wie der Amtseinsetzung.",
+        "source": "Google Arts & Culture",
+        "url": "https://artsandculture.google.com/asset/kente-cloth-ashanti-men-ghana/OAEGRZdiWmUY1g?hl=en",
+        "en": {
+          "fact": "Ghana's kente cloth is woven by men on narrow looms.",
+          "detail": "Weavers work the loom with both hands and feet. Asante kings traditionally wore kente at ceremonies such as stoolings."
+        }
+      }
+    ]
+  },
+  "KE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Am Turkana-See fand man fünf Arten früher Menschenverwandter.",
+        "detail": "In den Koobi-Fora-Ablagerungen entdeckten Forscher unter anderem Australopithecus anamensis, der vor etwa 3,8 bis 4,2 Millionen Jahren lebte. Der See liegt in Kenias Wüstenregion.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/lake-turkana-national-parks",
+        "en": {
+          "fact": "Five early human relative species have been found at Lake Turkana.",
+          "detail": "In the Koobi Fora deposits, researchers found Australopithecus anamensis, among others, which lived about 3.8 to 4.2 million years ago. The lake lies in Kenya's desert region."
+        }
+      },
+      {
+        "fact": "An Kenias Rift-Valley-Seen wurden schon über 1,5 Millionen Zwergflamingos gezählt.",
+        "detail": "An den Seen Nakuru und Bogoria sammeln sich die Vögel. Zum Gebiet gehört auch der Elementaita-See, dort wurden etwa 450 Vogelarten erfasst.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/kenya-lake-system-great-rift-valley",
+        "en": {
+          "fact": "More than 1.5 million lesser flamingos have been counted at lakes in Kenya's Rift Valley.",
+          "detail": "The birds gather at Lakes Nakuru and Bogoria. The site also includes Lake Elementaita, where about 450 bird species have been recorded."
+        }
+      },
+      {
+        "fact": "Der Isukuti-Tanz in Kenia hat seinen Namen von drei Trommeln.",
+        "detail": "Eine große, eine mittlere und eine kleine Trommel spielen zusammen, dazu kommen ein Antilopenhorn und Metallrasseln. Die UNESCO listete den Tanz 2014 als schützenswert.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/USL/isukuti-dance-of-isukha-and-idakho-communities-of-western-kenya-00981",
+        "en": {
+          "fact": "Kenya's Isukuti dance takes its name from a set of three drums.",
+          "detail": "A large, a medium and a small drum play together, joined by an antelope horn and metal rattles. UNESCO listed the dance for urgent safeguarding in 2014."
+        }
+      }
+    ]
+  },
+  "MR": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Richat-Struktur in Mauretanien ist etwa 50 Kilometer breit, aber kein Einschlagkrater.",
+        "detail": "Forscher hielten sie zuerst für einen Krater. Heute gilt sie als abgetragene, kreisrunde Aufwölbung aus Sedimentgestein in der Sahara.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/richat-structure-mauritania-4602/",
+        "en": {
+          "fact": "Mauritania's Richat Structure is about 50 kilometers wide but not an impact crater.",
+          "detail": "Scientists first thought it might be a crater. It is now understood to be an eroded, circular dome of layered sedimentary rock in the Sahara."
+        }
+      },
+      {
+        "fact": "Im Banc d'Arguin in Mauretanien überwintern über zwei Millionen Watvögel.",
+        "detail": "Das sind etwa 30 Prozent der Vögel, die den Ostatlantik-Zugweg nutzen. Der Nationalpark ist eines der größten Überwinterungsgebiete der Welt.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1036",
+        "en": {
+          "fact": "More than two million shorebirds winter at Mauritania's Banc d'Arguin.",
+          "detail": "That is about 30 percent of the birds using the eastern Atlantic flyway. The national park is one of the world's largest wintering grounds for waterbirds."
+        }
+      },
+      {
+        "fact": "Das Maurenepos „T'heydinn“ wird von Griots mit Laute, Harfe und Kesseltrommel vorgetragen.",
+        "detail": "Die Gedichte preisen Taten maurischer Emire und Sultane und sind in der Sprache Hassania verfasst. Die UNESCO setzte das Epos 2011 auf die Liste des dringend schützenswerten Erbes.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/USL/moorish-epic-theydinn-00524",
+        "en": {
+          "fact": "Mauritania's Moorish epic \"T'heydinn\" is performed by griots with lute, harp and kettledrum.",
+          "detail": "The poems praise the deeds of Moorish emirs and sultans and are composed in the Hassaniya language. UNESCO placed the epic on its urgent safeguarding list in 2011."
+        }
+      }
+    ]
+  },
+  "NO": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Käsehobel ist eine norwegische Erfindung: Thor Bjørklund bekam 1925 das Patent.",
+        "detail": "Die Idee kam vom Hobel des Möbeltischlers. 1927 gründete Bjørklund in Lillehammer die erste Käsehobelfabrik der Welt.",
+        "source": "Norsk biografisk leksikon",
+        "url": "https://nbl.snl.no/Thor_Bj%C3%B8rklund",
+        "en": {
+          "fact": "The cheese slicer is a Norwegian invention: Thor Bjørklund received the patent in 1925.",
+          "detail": "The idea came from the carpenter's plane. In 1927, Bjørklund founded the world's first cheese slicer factory in Lillehammer."
+        }
+      },
+      {
+        "fact": "Auf Spitzbergen lagert in einem Berg ein Saatgut-Tresor für 4,5 Millionen Samenproben.",
+        "detail": "Der Svalbard Global Seed Vault wurde 2008 eröffnet und liegt mehr als 100 Meter tief im Fels. Er soll Saatgut aus aller Welt als Sicherungskopie schützen.",
+        "source": "Crop Trust",
+        "url": "https://www.croptrust.org/work/svalbard-global-seed-vault/",
+        "en": {
+          "fact": "On Svalbard, a seed vault inside a mountain has room for 4.5 million seed samples.",
+          "detail": "The Svalbard Global Seed Vault opened in 2008 and lies more than 100 meters deep in the rock. It is meant to protect seeds from around the world as a backup."
+        }
+      },
+      {
+        "fact": "Der Oselvar ist ein Holzboot aus Westnorwegen, das früher das wichtigste Transportmittel war.",
+        "detail": "Der Bau eines Bootes von fünf bis zehn Metern dauert 500 bis 600 Stunden. Seit 1997 halten Bootsbauer die Tradition mit Lehrlingen am Leben, die UNESCO würdigte das 2016.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/BSP/oselvar-boat-reframing-a-traditional-learning-process-of-building-and-use-to-a-modern-context-01156",
+        "en": {
+          "fact": "The Oselvar is a wooden boat from western Norway that was once the main means of transport.",
+          "detail": "Building a boat of five to ten meters takes 500 to 600 hours. Since 1997, boatbuilders have kept the tradition alive with apprentices, and UNESCO recognized this in 2016."
+        }
+      }
+    ]
+  },
+  "SY": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Aleppos Lorbeerseife reift sechs bis neun Monate und trägt den Stempel der Familie.",
+        "detail": "Sie wird aus Olivenöl, Lorbeeröl und natürlicher Lauge gekocht und nach dem Abkühlen in Würfel geschnitten. Jeder Würfel wird von Hand mit dem Familiennamen gestempelt, die UNESCO nahm das Handwerk 2024 ins immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/craftsmanship-of-aleppo-ghar-soap-02132",
+        "en": {
+          "fact": "Aleppo laurel soap dries for six to nine months and carries the family's stamp.",
+          "detail": "It is cooked from olive oil, laurel oil and natural lye and cut into cubes after cooling. Each cube is stamped by hand with the family name, and UNESCO added the craft to its intangible cultural heritage list in 2024."
+        }
+      },
+      {
+        "fact": "In Damaskus entstehen Gläser aus recyceltem Glas, geblasen am handgemachten Ziegelofen.",
+        "detail": "Das Glas wird in einem selbstgebauten Ofen geschmolzen und mit Pulverfarben gefärbt. Die UNESCO nahm das Handwerk 2023 in die Liste des dringend erhaltungsbedürftigen Kulturerbes auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/USL/traditional-syrian-glassblowing-01956",
+        "en": {
+          "fact": "In Damascus, glassware is made from recycled glass, blown at a handmade brick oven.",
+          "detail": "The glass is melted in a self-built oven and coloured with powdered dyes. In 2023, UNESCO added the craft to its list of heritage in need of urgent safeguarding."
+        }
+      },
+      {
+        "fact": "In Aleppo gilt ein Lied als gelungen, wenn das Publikum „berauscht ohne zu trinken“ ist.",
+        "detail": "Bei Al-Qudoud al-Halabiya singen Sänger über eine feste Melodie und steigern sich zu einem Höhepunkt. Das Publikum erreicht dabei den Zustand „Tarab“, die UNESCO nahm die Musik 2021 ins Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/al-qudoud-al-halabiya-01578",
+        "en": {
+          "fact": "In Aleppo, a song succeeds when the audience feels \"drunk without drinking\".",
+          "detail": "In Al-Qudoud al-Halabiya, singers perform over a fixed melody and build to a peak. The audience reaches a state called \"tarab\", and UNESCO added the music to its heritage list in 2021."
+        }
+      }
+    ]
+  },
+  "VE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Salto Ángel in Venezuela ist mit 979 Metern der höchste Wasserfall der Welt.",
+        "detail": "Laut Guinness World Records fällt das Wasser allein über 807 Meter in einem einzigen Stück. Ob die ganzen 979 Meter als ein Wasserfall zählen, ist allerdings umstritten.",
+        "source": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/highest-waterfall",
+        "en": {
+          "fact": "Venezuela's Angel Falls is the tallest waterfall in the world at 979 metres.",
+          "detail": "According to Guinness World Records, the water drops 807 metres in a single piece alone. Whether the full 979 metres counts as one waterfall is debated, though."
+        }
+      },
+      {
+        "fact": "Am Maracaibo-See gewittert es laut Guinness an bis zu 300 Nächten im Jahr.",
+        "detail": "Über der Mündung des Río Catatumbo blitzt es fast 250-mal pro Quadratkilometer und Jahr. Die Gewitter können bis zu neun Stunden dauern.",
+        "source": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/highest-concentration-of-lightning-",
+        "en": {
+          "fact": "According to Guinness, thunderstorms strike Lake Maracaibo on up to 300 nights a year.",
+          "detail": "Over the mouth of the Catatumbo River, lightning flashes almost 250 times per square kilometre each year. The storms can last up to nine hours."
+        }
+      },
+      {
+        "fact": "Im Canaima-Nationalpark liegen 39 der 65 Tafelberge Venezuelas.",
+        "detail": "Die Tafelberge heißen Tepuis, manche bestehen aus etwa 1.700 Millionen Jahre altem Gestein. Die Pemón, die dort leben, halten Tepuis und Wasserfälle für heilig.",
+        "source": "IUCN",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/canaima-national-park",
+        "en": {
+          "fact": "Canaima National Park holds 39 of Venezuela's 65 table mountains.",
+          "detail": "The table mountains are called tepuis, and some consist of rock about 1,700 million years old. The Pemón people who live there regard the tepuis and waterfalls as sacred."
         }
       }
     ]
