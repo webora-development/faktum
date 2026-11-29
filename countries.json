@@ -2628,5 +2628,1025 @@
         }
       }
     ]
+  },
+  "GR": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Auf der Insel Chios wird Harz von Sträuchern geerntet – und die UNESCO schützt dieses Wissen.",
+        "detail": "Ab Juli ritzt man die Rinde des Mastixstrauchs mit einem Eisenwerkzeug ein, die erhärteten „Tränen“ sammeln später vor allem Frauen. Das Wissen steht seit 2014 auf der UNESCO-Liste des immateriellen Kulturerbes.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/know-how-of-cultivating-mastic-on-the-island-of-chios-00993",
+        "en": {
+          "fact": "On the island of Chios, resin is harvested from shrubs, and UNESCO protects this know-how.",
+          "detail": "From July, the bark of the mastic shrub is cut with an iron tool, and the hardened \"tears\" are later collected mostly by women. The know-how has been on UNESCO's intangible heritage list since 2014."
+        }
+      },
+      {
+        "fact": "Auf Tinos tragen Marmorreliefs Schutzzeichen: Zypressen, Vögel und Schiffe.",
+        "detail": "Die Motive an Kirchen, Gebäuden und Friedhöfen sollen schützen, die auf Alltagsgefäßen stehen für Fruchtbarkeit und Wohlstand. Das Marmorhandwerk von Tinos ist seit 2015 UNESCO-Kulturerbe.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/tinian-marble-craftsmanship-01103",
+        "en": {
+          "fact": "On Tinos, marble carvings bear protective symbols: cypresses, birds and ships.",
+          "detail": "The motifs on churches, buildings and cemeteries are meant to protect, while those on everyday vessels stand for fertility and prosperity. Tinian marble craftsmanship has been UNESCO heritage since 2015."
+        }
+      },
+      {
+        "fact": "Rebetiko, die Musik der griechischen Arbeiterviertel, ist UNESCO-Kulturerbe.",
+        "detail": "Sie entstand im frühen 20. Jahrhundert in städtischen Gemeinschaften mit geringem Einkommen und wurde zuerst mündlich weitergegeben. Heute wird sie auch an Musikschulen, Konservatorien und Universitäten gelehrt.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/rebetiko-01291",
+        "en": {
+          "fact": "Rebetiko, the music of Greece's working-class districts, is UNESCO heritage.",
+          "detail": "It emerged in the early 20th century in low-income urban communities and was first passed on orally. Today it is also taught in music schools, conservatories and universities."
+        }
+      }
+    ]
+  },
+  "KI": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Das Schutzgebiet der Phoenixinseln in Kiribati ist größer als ganz Deutschland.",
+        "detail": "Es umfasst etwa 408.250 Quadratkilometer, mit rund 200 Korallenarten, etwa 500 Fischarten und 14 Unterwasserbergen. Es wurde 2010 Welterbe.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1160",
+        "en": {
+          "fact": "Kiribati's Phoenix Islands protected area is larger than all of Germany.",
+          "detail": "It covers about 408,250 square kilometres, with around 200 coral species, about 500 fish species and 14 seamounts. It became a World Heritage site in 2010."
+        }
+      },
+      {
+        "fact": "Kiribati hat die Datumsgrenze verschoben, damit das ganze Land am selben Tag lebt.",
+        "detail": "Vor 1995 verlief die internationale Datumsgrenze mitten durchs Land, sodass es an einem Ende einen anderen Tag gab als am anderen. Dann wurde sie so verlegt, dass alle Inseln dasselbe Datum haben.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/culture/article/new-year-map-first-last-countries-international-date-line",
+        "en": {
+          "fact": "Kiribati moved the date line so the whole country lives on the same day.",
+          "detail": "Before 1995, the International Date Line ran through the middle of the country, so one end had a different day than the other. It was then shifted so that all islands share the same date."
+        }
+      },
+      {
+        "fact": "Kiritimati hat mehr Landfläche als jedes andere Atoll der Erde.",
+        "detail": "Laut NASA sind es etwa 321 Quadratkilometer, weil die große Lagune weitgehend verlandet ist. Auch sechs Millionen Seevögel nutzen die Insel zum Brüten oder Rasten.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/kiritimati-kiribati-christmas-island-2301/",
+        "en": {
+          "fact": "Kiritimati has more land area than any other atoll on Earth.",
+          "detail": "According to NASA it is about 321 square kilometres, because the large lagoon has largely filled in. An estimated six million seabirds also use the island for breeding or resting."
+        }
+      }
+    ]
+  },
+  "MU": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Sega von Mauritius ist UNESCO-Kulturerbe.",
+        "detail": "Die Lieder stehen in Moll und werden nach und nach schneller, die Texte improvisieren Solisten oft auf Kreolisch. Begleitet wird er von Rahmentrommel, Rasselkasten und Triangel.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/traditional-mauritian-sega-01003",
+        "en": {
+          "fact": "Mauritian sega is UNESCO heritage.",
+          "detail": "The songs are in a minor key and gradually speed up, with soloists often improvising the lyrics in Creole. It is accompanied by a frame drum, a box rattle and a triangle."
+        }
+      },
+      {
+        "fact": "1974 gab es nur noch vier wilde Mauritiusfalken, und nur ein Weibchen brütete.",
+        "detail": "Durch Zucht in Gefangenschaft und Auswilderung stieg der Bestand laut Einschätzung von 2013 auf 350 bis 500 Tiere. Der Guinness-Rekord nennt es die größte Erholung einer Greifvogelart.",
+        "source": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/648261-greatest-recovery-by-a-bird-of-prey-species",
+        "en": {
+          "fact": "In 1974 only four wild Mauritius kestrels were left, and only one female was breeding.",
+          "detail": "Through captive breeding and release, the population rose to 350 to 500 birds according to a 2013 assessment. Guinness World Records lists it as the greatest recovery by a bird of prey species."
+        }
+      }
+    ]
+  },
+  "OM": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Oman rufen Kamelhirten ihre Herden mit eigenen Rufen – ein UNESCO-Kulturerbe.",
+        "detail": "Die „Alheda'a“-Rufe lenken die Tiere zu Wasser und Futter, und bei Sandstürmen versammeln sie die Herde schnell. Kinder lernen sie, indem sie Erwachsene begleiten.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/alheda-a-oral-traditions-of-calling-camel-flocks-01717",
+        "en": {
+          "fact": "In Oman, camel herders call their herds with special calls, a UNESCO heritage.",
+          "detail": "The \"Alheda'a\" calls guide the animals to water and feed, and gather the herd quickly during sandstorms. Children learn them by accompanying adults."
+        }
+      },
+      {
+        "fact": "Der Khanjar-Dolch ist sogar im Staatswappen Omans abgebildet.",
+        "detail": "Omanische Männer tragen ihn zu Festen und Hochzeiten, er wird aus Holz, Leder, Stoff und Silber gefertigt. Auch als Geschenk an offizielle Gäste ist er beliebt.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/al-khanjar-craft-skills-and-social-practices-01844",
+        "en": {
+          "fact": "The khanjar dagger even appears in Oman's state emblem.",
+          "detail": "Omani men wear it at festivals and weddings, and it is made from wood, leather, cloth and silver. It is also a valued gift for official guests."
+        }
+      },
+      {
+        "fact": "Harees, ein Brei aus Weizen, Fleisch und Ghee, ist ein Zeichen von Gastfreundschaft.",
+        "detail": "Das Getreide muss mühsam gereinigt und gemahlen werden, deshalb kocht man das Gericht meist in großen Mengen. Es gehört mit Oman, den Emiraten und Saudi-Arabien seit 2023 zum UNESCO-Kulturerbe.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/harees-dish-know-how-skills-and-practices-01744",
+        "en": {
+          "fact": "Harees, a dish of wheat, meat and ghee, is a sign of hospitality.",
+          "detail": "The grain has to be laboriously cleaned and ground, so the dish is usually made in large quantities. Together with the Emirates and Saudi Arabia, Oman has had it on the UNESCO heritage list since 2023."
+        }
+      }
+    ]
+  },
+  "ST": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die ganze Insel Príncipe ist UNESCO-Biosphärenreservat.",
+        "detail": "Seit 2012 steht die gesamte Insel unter UNESCO-Schutz, mehr als die Hälfte davon ist Nationalpark. Dort leben Tiere und Pflanzen, die es sonst nirgends auf der Erde gibt.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/travel/article/how-conservation-is-reshaping-principe-africas-lush-lost-eden",
+        "en": {
+          "fact": "The entire island of Príncipe is a UNESCO biosphere reserve.",
+          "detail": "Since 2012 the whole island has been under UNESCO protection, and more than half of it is a national park. It is home to animals and plants found nowhere else on Earth."
+        }
+      },
+      {
+        "fact": "Auf Príncipe wurde 1919 Einsteins Relativitätstheorie erstmals bestätigt.",
+        "detail": "Bei einer totalen Sonnenfinsternis am 29. Mai 1919 fotografierte der Astronom Arthur Eddington dort Sterne hinter der verdunkelten Sonne. Die Aufnahmen stützten die Vorhersage, dass die Schwerkraft der Sonne Sternenlicht ablenkt.",
+        "source": "arXiv (Fachartikel)",
+        "url": "https://arxiv.org/abs/1912.08354",
+        "en": {
+          "fact": "Einstein's theory of relativity was first confirmed on Príncipe in 1919.",
+          "detail": "During a total solar eclipse on 29 May 1919, the astronomer Arthur Eddington photographed stars behind the darkened Sun there. The photographs supported the prediction that the Sun's gravity bends starlight."
+        }
+      },
+      {
+        "fact": "Auf São Tomé und Príncipe sprechen die Menschen eigene Kreolsprachen.",
+        "detail": "Santome und Angolar gibt es auf São Tomé, Lung'ie auf Príncipe. Sie sind so verschieden geworden, dass man sich kaum gegenseitig versteht.",
+        "source": "SaoTomeExpert (Tourismusportal)",
+        "url": "https://www.saotomeexpert.pt/en/sao-tome-languages/",
+        "en": {
+          "fact": "People in São Tomé and Príncipe speak their own creole languages.",
+          "detail": "Santome and Angolar are found on São Tomé, Lung'ie on Príncipe. They have diverged so much that they are barely mutually intelligible."
+        }
+      }
+    ]
+  },
+  "VN": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Das Saola, ein scheues Waldtier, wurde erst 1992 in Vietnam entdeckt.",
+        "detail": "Ein Team aus Forstministerium und WWF fand es in den Vu-Quang-Wäldern nahe der Grenze zu Laos. Es war das erste neue Großsäugetier für die Wissenschaft seit mehr als 50 Jahren.",
+        "source": "IUCN",
+        "url": "https://iucn.org/content/saola-still-a-mystery-20-years-after-its-spectacular-debut",
+        "en": {
+          "fact": "The saola, a shy forest animal, was only discovered in Vietnam in 1992.",
+          "detail": "A team from the Ministry of Forestry and WWF found it in the Vu Quang forests near the border with Laos. It was the first large mammal new to science in more than 50 years."
+        }
+      },
+      {
+        "fact": "Die vietnamesische Schrift mit lateinischen Buchstaben erfanden europäische Missionare.",
+        "detail": "Das System heißt Quốc ngữ und entstand im 17. Jahrhundert. Das erste vietnamesische Wörterbuch darin schrieb 1651 der Jesuit Alexandre de Rhodes in Rom.",
+        "source": "Cornell University Library",
+        "url": "https://exhibits.library.cornell.edu/asiaTreasures/catalog/161-10769",
+        "en": {
+          "fact": "Vietnamese writing in Latin letters was invented by European missionaries.",
+          "detail": "The system is called Quốc ngữ and emerged in the 17th century. The first Vietnamese dictionary in it was compiled by the Jesuit Alexandre de Rhodes and published in Rome in 1651."
+        }
+      },
+      {
+        "fact": "Zum Tempelfest der Hùng-Könige in Phú Thọ kommen jedes Jahr Millionen Menschen.",
+        "detail": "Gefeiert wird etwa eine Woche lang zu Beginn des dritten Mondmonats, mit Trommeln, Gongs und Xoan-Gesang. Die UNESCO nahm den Brauch 2012 ins immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/worship-of-hung-kings-in-phu-th-00735",
+        "en": {
+          "fact": "Millions of people attend the Hùng Kings festival in Phú Thọ every year.",
+          "detail": "It is celebrated for about a week at the start of the third lunar month, with drums, gongs and Xoan singing. UNESCO added the tradition to its intangible cultural heritage list in 2012."
+        }
+      }
+    ]
+  },
+  "SM": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "San Marino hat zwei Staatsoberhäupter, die alle sechs Monate wechseln.",
+        "detail": "Die beiden Capitani Reggenti werden vom Großen und Allgemeinen Rat für sechs Monate gewählt. Ihr Amtsantritt ist immer am 1. April und am 1. Oktober.",
+        "source": "Consolato di San Marino",
+        "url": "https://www.consolatosanmarino.uk/en/?p=356",
+        "en": {
+          "fact": "San Marino has two heads of state who change every six months.",
+          "detail": "The two Captains Regent are elected by the Great and General Council for six months. They always take office on 1 April and 1 October."
+        }
+      },
+      {
+        "fact": "Schon 1243 ist in San Marino ein Paar von „Konsuln“ als Staatsspitze belegt.",
+        "detail": "Ein Dokument vom 12. Dezember 1243 nennt zum ersten Mal zwei Regenten, damals noch „consules“ genannt. Dieses Zweier-Prinzip gibt es dort bis heute.",
+        "source": "Consolato di San Marino",
+        "url": "https://www.consolatosanmarino.uk/en/?p=356",
+        "en": {
+          "fact": "A pair of \"consuls\" at the head of San Marino is on record as early as 1243.",
+          "detail": "A document dated 12 December 1243 is the first to mention two regents, then still called \"consules\". The principle of two heads of state still exists there today."
+        }
+      },
+      {
+        "fact": "In San Marino dürfen Bürger dem Parlament bis heute Bitten vorlegen, die es beraten muss.",
+        "detail": "Diese „Istanze d'Arengo“ greifen Anliegen der Gemeinschaft auf. Der Rat muss sie debattieren, so die Beschreibung des Landes.",
+        "source": "Consolato di San Marino",
+        "url": "https://www.consolatosanmarino.uk/en/?p=356",
+        "en": {
+          "fact": "In San Marino, citizens can still submit petitions that parliament must debate.",
+          "detail": "These \"Istanze d'Arengo\" raise issues of concern to the community. The Council must debate them, according to the country's own description."
+        }
+      }
+    ]
+  },
+  "GD": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Vor Grenada liegt ein Skulpturenpark unter Wasser.",
+        "detail": "Der Künstler Jason de Caires Taylor versenkte 2006 die ersten Figuren in der Bucht von Molinère. Sie dienen als künstliche Riffe und entlasten damit die natürlichen Riffe der Umgebung.",
+        "source": "Grenada Tourism Authority",
+        "url": "https://www.puregrenada.com/underwatersculpturepark/",
+        "en": {
+          "fact": "Off Grenada lies a sculpture park under water.",
+          "detail": "In 2006 the artist Jason de Caires Taylor sank the first figures in Molinère Bay. They serve as artificial reefs and so ease the pressure on the natural reefs nearby."
+        }
+      },
+      {
+        "fact": "Ein Muskatnussbaum trägt erst nach sieben bis zehn Jahren seine erste Frucht.",
+        "detail": "Das traf Grenada hart, als Hurrikan Ivan 2004 die Muskatbäume der Insel fast vollständig zerstörte. Bis zur vollen Ernte dauert es mehr als 20 Jahre.",
+        "source": "UNDP",
+        "url": "https://files.acquia.undp.org/public/migration/latinamerica/UNDP_RBLAC_The-CaseofHurricaneIvan.pdf",
+        "en": {
+          "fact": "A nutmeg tree only bears its first fruit after seven to ten years.",
+          "detail": "That hit Grenada hard when Hurricane Ivan almost completely destroyed the island's nutmeg trees in 2004. It takes more than 20 years to reach full production."
+        }
+      },
+      {
+        "fact": "Auf Grenadas Flagge prangt eine aufgeplatzte Muskatnuss.",
+        "detail": "Die Frucht mit dem roten Samenmantel steht für die Bedeutung des Gewürzes, Grenada heißt auch „Gewürzinsel“. Die Flagge gilt seit der Unabhängigkeit am 7. Februar 1974.",
+        "source": "FlagDB",
+        "url": "https://www.flagdb.com/articles/grenada-flag-six-stars-meaning",
+        "en": {
+          "fact": "Grenada's flag shows a split-open nutmeg.",
+          "detail": "The fruit with its red mace stands for the importance of the spice, and Grenada is also called the \"Spice Isle\". The flag has been in use since independence on 7 February 1974."
+        }
+      }
+    ]
+  },
+  "MX": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Mexiko sind 68 indigene Sprachgruppen als Nationalsprachen anerkannt, wie Spanisch.",
+        "detail": "Nach dem Gesetz sind alle indigenen Sprachen des Landes Nationalsprachen, gleichberechtigt mit dem Spanischen. Die Sprachbehörde zählt 11 Sprachfamilien und 364 Sprachvarianten.",
+        "source": "INALI (Mexikos Behörde für indigene Sprachen)",
+        "url": "https://site.inali.gob.mx/Micrositios/DILM2019/diversidad_linguistica_mexico.html",
+        "en": {
+          "fact": "In Mexico, 68 indigenous language groups are recognized as national languages, like Spanish.",
+          "detail": "By law, all of the country's indigenous languages are national languages with the same validity as Spanish. The language institute counts 11 language families and 364 language variants."
+        }
+      },
+      {
+        "fact": "Die traditionelle mexikanische Küche gehört zum immateriellen UNESCO-Kulturerbe.",
+        "detail": "Ihre Basis sind Mais, Bohnen und Chili. Der Mais wird mit Kalk behandelt, was seinen Nährwert erhöht, und angelegt werden auch künstliche Ackerinseln in Seen, die Chinampas.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/RL/00400",
+        "en": {
+          "fact": "Traditional Mexican cuisine is part of UNESCO's intangible cultural heritage.",
+          "detail": "Its base is corn, beans and chili. The corn is treated with lime, which increases its nutritional value, and farming is also done on artificial islets in lakes, the chinampas."
+        }
+      },
+      {
+        "fact": "Am Tag der Toten weisen Familien den Seelen mit Blütenblättern und Kerzen den Weg.",
+        "detail": "In Mexiko wird von Ende Oktober bis Anfang November an die Rückkehr der Verstorbenen erinnert. Familien stellen deren Lieblingsspeisen auf Altäre und Gräber; die UNESCO erkannte den Brauch 2008 an.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054",
+        "en": {
+          "fact": "On the Day of the Dead, families guide souls home with flower petals and candles.",
+          "detail": "In Mexico, the return of the deceased is commemorated from late October to early November. Families place their favorite foods on altars and graves; UNESCO recognized the tradition in 2008."
+        }
+      }
+    ]
+  },
+  "PK": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der WM-Ball von 1982 war der erste offizielle, der in Pakistan gefertigt wurde.",
+        "detail": "Die Firma Sublime Sports aus Sialkot stellte den Adidas-Ball „Tango España“ her. Bis heute kommen etwa 70 Prozent der handgenähten Fußbälle der Welt als Bausätze aus Sialkot.",
+        "source": "Al Jazeera",
+        "url": "https://www.aljazeera.com/features/longform/2026/6/26/the-hands-behind-the-beautiful-game",
+        "en": {
+          "fact": "The 1982 World Cup ball was the first official one made in Pakistan.",
+          "detail": "The Sialkot company Sublime Sports produced the Adidas ball \"Tango España\". To this day, about 70 percent of the world's hand-stitched footballs begin as kits in Sialkot."
+        }
+      },
+      {
+        "fact": "Im Salzbergwerk Khewra steht eine Moschee aus Salzziegeln.",
+        "detail": "Das Bergwerk liegt in Pakistan und ist für rosa Salz bekannt, das in der Mogulzeit über die Seidenstraße gehandelt wurde. Der Legende nach fanden es die Pferde Alexanders des Großen, die an den Steinen leckten.",
+        "source": "UNWTO Silk Road",
+        "url": "https://visitsilkroad.org/destination/khewra-salt-mines/",
+        "en": {
+          "fact": "The Khewra salt mine has a mosque built of salt bricks.",
+          "detail": "The mine is in Pakistan and is known for its pink salt, which was traded along the Silk Road in the Mughal era. According to legend, it was found by the horses of Alexander the Great, which licked the stones."
+        }
+      },
+      {
+        "fact": "Am Shandur-Pass wird Polo in rund 3.650 Metern Höhe gespielt.",
+        "detail": "Beim Festival treten Teams aus Chitral und Gilgit-Baltistan gegeneinander an. Die Zeitung Express Tribune nennt es das höchste Polofeld der Welt auf 12.000 Fuß.",
+        "source": "The Express Tribune",
+        "url": "https://tribune.com.pk/story/2551896/shandur-polo-festival-kicks-off-in-highlands",
+        "en": {
+          "fact": "At the Shandur Pass, polo is played at around 3,650 metres altitude.",
+          "detail": "At the festival, teams from Chitral and Gilgit-Baltistan face each other. The newspaper Express Tribune calls it the world's highest polo ground, at 12,000 feet."
+        }
+      }
+    ]
+  },
+  "SA": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Saudi-Arabien gilt Kaffee als Gastfreundschaft: Wer genug hat, schüttelt die Tasse.",
+        "detail": "Arabischer Kaffee wird Älteren und Gästen zuerst und mit der rechten Hand serviert. Wer nichts mehr möchte, schüttelt die Tasse leicht, um das zu zeigen. Die UNESCO hat die Tradition 2024 gemeinsam mit weiteren Ländern der Region anerkannt.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/arabic-coffee-a-symbol-of-generosity-01074",
+        "en": {
+          "fact": "In Saudi Arabia, coffee means hospitality: when you've had enough, you shake the cup.",
+          "detail": "Arabic coffee is served first to elders and guests, and with the right hand. Anyone who wants no more gently shakes the cup to signal it. UNESCO recognised the tradition in 2024 together with other countries of the region."
+        }
+      },
+      {
+        "fact": "In Asir bemalen traditionell Frauen die Wände ihrer Gästezimmer mit geometrischen Mustern.",
+        "detail": "Die Kunst heißt Al-Qatt Al-Asiri und entsteht meist auf weißem Gips. Familien geben das Wissen über Generationen weiter, 2017 nahm die UNESCO sie ins immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/al-qatt-al-asiri-female-traditional-interior-wall-decoration-01261",
+        "en": {
+          "fact": "In Asir, women traditionally paint the walls of guest rooms with geometric patterns.",
+          "detail": "The art is called Al-Qatt Al-Asiri and is usually made on a white gypsum base. Families pass the knowledge down through generations, and UNESCO added it to its intangible cultural heritage list in 2017."
+        }
+      },
+      {
+        "fact": "Die Rub al-Chali in Saudi-Arabien ist ein Sandmeer, etwa so groß wie Frankreich.",
+        "detail": "Die Wüste erstreckt sich bis in den Jemen, nach Oman und in die Emirate. Laut NASA enthält sie etwa halb so viel Sand wie die ganze Sahara.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/empty-quarter-arabian-peninsula-77714",
+        "en": {
+          "fact": "Saudi Arabia's Rub' al Khali is a sand sea roughly the size of France.",
+          "detail": "The desert reaches into Yemen, Oman and the Emirates. According to NASA, it holds about half as much sand as the entire Sahara."
+        }
+      }
+    ]
+  },
+  "TZ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Laetoli in Tansania laufen seit 3,6 Millionen Jahren Fußspuren früher Menschen durch Vulkanasche.",
+        "detail": "Der Pfad ist fast 27 Meter lang und hat etwa 70 Abdrücke. Er stammt höchstwahrscheinlich von Australopithecus afarensis und wurde 1978 entdeckt.",
+        "source": "Smithsonian Human Origins",
+        "url": "https://humanorigins.si.edu/evidence/behavior/footprints/laetoli-footprint-trails",
+        "en": {
+          "fact": "In Laetoli, Tanzania, early human footprints have lain in volcanic ash for 3.6 million years.",
+          "detail": "The trail is almost 27 meters long and has about 70 prints. It was most likely made by Australopithecus afarensis and was discovered in 1978."
+        }
+      },
+      {
+        "fact": "Der Vulkan Ol Doinyo Lengai in Tansania spuckt ungewöhnlich kühle Lava.",
+        "detail": "Seine Natrokarbonatit-Lava hat nur 500 bis 600 Grad Celsius, normale Basaltlava etwa 1.160. Laut NASA ist er der einzige Vulkan der Welt mit dieser Lava.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/changes-on-ol-doinyo-lengai-40217",
+        "en": {
+          "fact": "Tanzania's Ol Doinyo Lengai volcano erupts unusually cool lava.",
+          "detail": "Its natrocarbonatite lava is only 500 to 600 degrees Celsius, while typical basalt lava is about 1,160. According to NASA, it is the only volcano in the world that erupts this kind of lava."
+        }
+      }
+    ]
+  },
+  "YE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Auf der jemenitischen Insel Sokotra wächst mehr als ein Drittel aller Pflanzenarten nur dort.",
+        "detail": "Von 825 Pflanzenarten kommen 37 Prozent nirgendwo sonst vor, dazu der Drachenblutbaum. Auch 28 der 30 Reptilienarten sind endemisch.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1154",
+        "en": {
+          "fact": "On Yemen's island of Socotra, more than a third of all plant species grow nowhere else.",
+          "detail": "Of 825 plant species, 37 percent occur nowhere else in the world, including the dragon's blood tree. 28 of the 30 reptile species are endemic as well."
+        }
+      },
+      {
+        "fact": "Der „Gesang von Sanaa“ wird mit einer Laute und einem Kupfertablett auf den Daumen begleitet.",
+        "detail": "Die Lieder nutzen Dichtung aus dem 14. Jahrhundert und gehören zu Hochzeitsabenden und Treffen am Nachmittag. Die UNESCO nahm die Tradition 2008 in ihre Liste auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/song-of-sana-a-00077",
+        "en": {
+          "fact": "The \"Song of Sana'a\" is accompanied by a lute and a copper tray balanced on the thumbs.",
+          "detail": "The songs draw on poetry from the 14th century and are part of wedding evenings and afternoon gatherings. UNESCO added the tradition to its list in 2008."
+        }
+      },
+      {
+        "fact": "Shibam im Jemen wird „Manhattan der Wüste“ genannt, weil seine Lehmhäuser bis zu sieben Stockwerke hoch sind.",
+        "detail": "Die Ziegel bestehen aus Erde, Stroh und Wasser und trocknen tagelang in der Sonne. Den Spitznamen prägte in den 1930er Jahren die Forscherin Freya Stark.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/travel/article/shibam-mud-skyscraper-yemen",
+        "en": {
+          "fact": "Yemen's Shibam is called the \"Manhattan of the desert\" for its mud-brick houses up to seven stories high.",
+          "detail": "The bricks are made of soil, hay and water, and are baked in the sun for days. The nickname was coined in the 1930s by the explorer Freya Stark."
+        }
+      }
+    ]
+  },
+  "AR": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Argentinien löste 1892 ein blutiger Fingerabdruck erstmals erfolgreich einen Mordfall.",
+        "detail": "Der Polizist Juan Vucetich verglich den Abdruck vom Tatort mit denen der Mutter der getöteten Jungen, Francisca Rojas. Er passte zu ihr, und sie gestand.",
+        "source": "U.S. National Library of Medicine",
+        "url": "https://www.nlm.nih.gov/exhibition/visibleproofs/galleries/cases/vucetich.html",
+        "en": {
+          "fact": "In Argentina in 1892, a bloody fingerprint solved a murder case for the first time.",
+          "detail": "Police official Juan Vucetich compared the print from the scene with those of Francisca Rojas, the mother of the murdered boys. It matched hers, and she confessed."
+        }
+      },
+      {
+        "fact": "Der Aconcagua in Argentinien ragt etwa 6.962 Meter hoch und ist der höchste Berg Südamerikas.",
+        "detail": "Laut NASA ist der Gipfel der Nordspitze 6.962 Meter hoch. Damit ist er der zweithöchste der sogenannten Seven Summits.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/cerro-aconcagua-3542/",
+        "en": {
+          "fact": "Argentina's Aconcagua rises about 6,962 meters and is the tallest mountain in South America.",
+          "detail": "According to NASA, the top of the North Peak is 6,962 meters high. That makes it the second highest of the so-called Seven Summits."
+        }
+      }
+    ]
+  },
+  "CV": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Morna aus Cabo Verde ist seit 2019 UNESCO-Kulturerbe.",
+        "detail": "Die Musik handelt von Liebe, Abschied, Sehnsucht und dem Meer. Früher sang man auf Portugiesisch, heute meist auf Kreolisch, meist begleitet von Gitarre und Cavaquinho.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/morna-musical-practice-of-cabo-verde-01469",
+        "en": {
+          "fact": "Cabo Verde's morna has been UNESCO cultural heritage since 2019.",
+          "detail": "The music is about love, parting, longing and the sea. Lyrics were once in Portuguese but are now mostly in Cape Verdean Creole, usually accompanied by guitar and cavaquinho."
+        }
+      },
+      {
+        "fact": "Der Vulkan Pico do Fogo auf Cabo Verde brach am 23. November 2014 nach 19 Jahren Pause aus.",
+        "detail": "Die Lava überrollte die Straße zu den Dörfern Bangaeira und Portela im Krater, die Bewohner wurden evakuiert. Todesopfer gab es laut NASA nicht.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/eruption-at-fogo-84819",
+        "en": {
+          "fact": "Cabo Verde's Fogo volcano erupted on November 23, 2014, after a 19-year pause.",
+          "detail": "Lava overran the road to the villages of Bangaeira and Portela inside the crater, and residents were evacuated. According to NASA, no deaths were reported."
+        }
+      },
+      {
+        "fact": "Cabo Verde zählt zu den wichtigsten Nistgebieten der Unechten Karettschildkröte weltweit.",
+        "detail": "Allein auf Boa Vista liegen 60 bis 70 Prozent aller Nistplätze von Meeresschildkröten des Landes. Die Unechte Karettschildkröte ist dort die einzige Art, die regelmäßig Eier legt.",
+        "source": "SWOT Sea Turtle Status",
+        "url": "https://www.seaturtlestatus.org/articles/cabo-verde-sea-turtles-in-abundance",
+        "en": {
+          "fact": "Cabo Verde is one of the world's most important nesting areas for loggerhead turtles.",
+          "detail": "Boa Vista alone holds 60 to 70 percent of the country's sea turtle nesting. The loggerhead is the only species that regularly nests there."
+        }
+      }
+    ]
+  },
+  "DM": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Sisserou-Papagei lebt nur auf Dominica und ziert die Nationalflagge.",
+        "detail": "Die Art Amazona imperialis kommt laut Regierung nur auf Dominica vor. In Gefangenschaft kann sie über 70 Jahre alt werden.",
+        "source": "Regierung von Dominica",
+        "url": "https://dominica.gov.dm/about-dominica/national-symbols/national-bird",
+        "en": {
+          "fact": "The Sisserou parrot lives only on Dominica and appears on its national flag.",
+          "detail": "According to the government, the species Amazona imperialis is found only on Dominica. In captivity it can live for more than 70 years."
+        }
+      },
+      {
+        "fact": "Der Boiling Lake auf Dominica ist etwa 60 Meter breit und kocht wirklich.",
+        "detail": "Der See liegt in der Nähe des Valley of Desolation und ist etwa 15 Meter tief. Nach Angaben des Seismologischen Instituts ist er nach dem Frying Pan Lake in Neuseeland der zweitgrößte seiner Art.",
+        "source": "UWI Seismic Research Centre",
+        "url": "https://uwiseismic.com/sp_faq/what-is-the-boiling-lake/",
+        "en": {
+          "fact": "Dominica's Boiling Lake is about 60 meters across and really does boil.",
+          "detail": "It lies near the Valley of Desolation and is about 15 meters deep. According to the seismic research centre, it is the second largest of its kind after Frying Pan Lake in New Zealand."
+        }
+      },
+      {
+        "fact": "Dominica kündigte 2023 ein Schutzgebiet für Pottwale an, laut CBS das weltweit erste seiner Art.",
+        "detail": "Das Gebiet umfasst etwa 300 Quadratmeilen, weniger als drei Prozent der Gewässer Dominicas. Der Premierminister sprach von etwa 200 Pottwalen, die dort leben.",
+        "source": "CBS News",
+        "url": "https://www.cbsnews.com/news/dominica-worlds-first-sperm-whale-reserve-60-minutes/",
+        "en": {
+          "fact": "In 2023 Dominica announced a sperm whale reserve, which CBS calls the world's first of its kind.",
+          "detail": "The area covers about 300 square miles, less than 3 percent of Dominica's waters. The prime minister spoke of around 200 sperm whales living there."
+        }
+      }
+    ]
+  },
+  "GT": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Im Tikal-Nationalpark leben über 330 Vogelarten und fünf verschiedene Wildkatzen.",
+        "detail": "Neben Jaguar und Puma leben dort Ozelot, Jaguarundi und Margay. Zwischen den Maya-Tempeln wachsen außerdem mehr als 200 Baumarten.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/958",
+        "en": {
+          "fact": "Tikal National Park is home to over 330 bird species and five different wild cats.",
+          "detail": "Besides the jaguar and puma, there are ocelot, jaguarundi and margay. More than 200 tree species also grow among the Maya temples."
+        }
+      },
+      {
+        "fact": "Das Maya-Drama Rabinal Achí wird seit dem 16. Jahrhundert jedes Jahr am 25. Januar getanzt.",
+        "detail": "Das Stück entstand im 15. Jahrhundert, die Tänzer tragen Masken, die die Toten darstellen. Die UNESCO nahm es 2008 in die Liste des immateriellen Kulturerbes auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/rabinal-achi-dance-drama-tradition-00144",
+        "en": {
+          "fact": "The Maya drama Rabinal Achí has been danced every year on 25 January since the 16th century.",
+          "detail": "The piece developed in the 15th century, and the dancers wear masks that represent the dead. UNESCO added it to its intangible heritage list in 2008."
+        }
+      },
+      {
+        "fact": "In Sumpango fliegen riesige Drachen, mit denen man Kontakt zu den Vorfahren sucht.",
+        "detail": "Die Drachen aus Leinwand und Seidenpapier entstehen über mehrere Monate und fliegen zum Tag der Heiligen und der Toten. Die UNESCO erkannte die Technik 2024 als Kulturerbe an.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/technique-of-making-the-giant-kites-of-santiago-sacatepequez-and-sumpango-guatemala-01991",
+        "en": {
+          "fact": "In Sumpango, giant kites are flown to connect with the ancestors.",
+          "detail": "The kites of canvas and tissue paper take several months to make and fly on the Day of the Saints and the Dead. UNESCO recognized the technique as heritage in 2024."
+        }
+      }
+    ]
+  },
+  "KG": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Das Manas-Epos kann bei einem Vortrag bis zu 13 Stunden dauern.",
+        "detail": "Die Erzähler berichten, dass sie ihre Berufung durch einen Traum erhalten, der ein Zeichen der Epenhelden sei. Die UNESCO nahm die Tradition 2013 ins immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/kyrgyz-epic-trilogy-manas-semetey-seytek-00876",
+        "en": {
+          "fact": "The Manas epic can take up to 13 hours to recite.",
+          "detail": "The tellers say they receive their calling through a dream that is a sign from the epic's heroes. UNESCO added the tradition to its intangible heritage list in 2013."
+        }
+      },
+      {
+        "fact": "Kok Boru ist ein Reiterspiel, bei dem zwei Teams einen Ziegenkadaver ins Tor bringen.",
+        "detail": "Der Kadaver heißt „Ulak“, moderne Spiele nutzen oft eine Nachbildung. Die UNESCO nahm das Spiel 2017 ins immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/kok-boru-traditional-horse-game-01294",
+        "en": {
+          "fact": "Kok boru is a horse game in which two teams carry a goat carcass into the opponents' goal.",
+          "detail": "The carcass is called an \"ulak\", and modern games use a mould instead. UNESCO added the game to its intangible heritage list in 2017."
+        }
+      },
+      {
+        "fact": "Kirgisische Filzteppiche stehen seit 2012 auf der UNESCO-Liste für dringenden Schutz.",
+        "detail": "Ala-kiyiz und Shyrdak fertigen vor allem ältere Frauen in ländlichen Gebieten und geben das Wissen an jüngere weiter. Die Teppiche gehörten zum Nomadenleben.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/USL/ala-kiyiz-and-shyrdak-art-of-kyrgyz-traditional-felt-carpets-00693",
+        "en": {
+          "fact": "Kyrgyz felt carpets have been on UNESCO's urgent safeguarding list since 2012.",
+          "detail": "Ala-kiyiz and shyrdak are made mainly by older women in rural areas, who pass the knowledge on to younger women. The carpets were part of nomadic life."
+        }
+      }
+    ]
+  },
+  "FM": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Auf Yap galten riesige Steinscheiben als Geld, und sie mussten ihren Platz nie verlassen.",
+        "detail": "Die Scheiben, Rai genannt, sind bis zu etwa 12 Fuß breit. Wechselte ein Stein den Besitzer, blieb er liegen, denn alle wussten, wem er gehörte.",
+        "source": "Houston Museum of Natural Science",
+        "url": "https://blog.hmns.org/2015/05/hard-currency-stone-money-of-the-yap-islands",
+        "en": {
+          "fact": "On Yap, huge stone discs served as money, and they never had to be moved.",
+          "detail": "The discs, called rai, are up to about 12 feet across. When a stone changed hands it stayed where it was, because everyone knew who owned it."
+        }
+      },
+      {
+        "fact": "Nan Madol auf Pohnpei besteht aus künstlichen Inseln, gebaut aus Basaltsäulen und Korallen.",
+        "detail": "Die Anlage liegt in einer Lagune und ist von Gezeitenkanälen durchzogen. Einzelne Basaltsäulen sollen bis zu 50 Tonnen wiegen, die UNESCO erklärte sie 2016 zum Welterbe.",
+        "source": "Pohnpei Visitors Bureau",
+        "url": "https://visitpohnpei.travel/nan-madol-pohnpei/",
+        "en": {
+          "fact": "Nan Madol on Pohnpei consists of artificial islets built from basalt columns and coral.",
+          "detail": "The site lies in a lagoon and is crossed by tidal canals. Some basalt columns are said to weigh up to 50 tons, and UNESCO made it a World Heritage Site in 2016."
+        }
+      },
+      {
+        "fact": "In der Chuuk-Lagune liegen mehr als 40 Schiffe aus dem Februar 1944 am Meeresgrund.",
+        "detail": "Manche Wracks reichen bis auf etwa 5 bis 9 Meter an die Oberfläche heran. Die meisten liegen in 18 bis 40 Meter Tiefe.",
+        "source": "Divers Alert Network",
+        "url": "https://world.dan.org/alert-diver/article/chuuk/",
+        "en": {
+          "fact": "More than 40 ships from February 1944 lie on the seabed of Chuuk Lagoon.",
+          "detail": "Some wrecks come within about 5 to 9 meters of the surface. Most lie at depths of 18 to 40 meters."
+        }
+      }
+    ]
+  },
+  "PW": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Im Quallensee von Palau wandern die Quallen jeden Tag mit der Sonne quer über den See.",
+        "detail": "Vormittags schwimmen sie nach Osten, danach nach Westen, in guten Jahren sind es Millionen. Sie leben nur in den oberen 14 Metern, darunter liegt giftiges Schwefelwasserstoffgas.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/travel/article/dont-kiss-the-jellyfish",
+        "en": {
+          "fact": "In Palau's Jellyfish Lake, the jellyfish follow the sun across the lake every day.",
+          "detail": "In the morning they swim east, then west, and in good years there are millions of them. They only live in the top 14 metres; below that lies toxic hydrogen sulphide gas."
+        }
+      },
+      {
+        "fact": "Besucher von Palau bekommen einen Umwelt-Schwur als Einreisestempel in den Pass.",
+        "detail": "Der „Palau Pledge“ wurde im Dezember 2017 per Präsidentenanweisung eingeführt. Die Einwanderungsbehörde soll ihn bei der Einreise stempeln.",
+        "source": "Regierung von Palau",
+        "url": "https://www.palaugov.pw/documents/presidential-directive-no-17-29-directing-immigration-officials-to-utilize-palau-pledge-entry-visa-stamp/",
+        "en": {
+          "fact": "Visitors to Palau get an environmental pledge stamped into their passport on arrival.",
+          "detail": "The \"Palau Pledge\" was introduced by a presidential directive in December 2017. Immigration officials are to stamp it on entry."
+        }
+      },
+      {
+        "fact": "Das Steingeld von Yap stammt aus Palau, rund 450 Kilometer entfernt.",
+        "detail": "Die Scheiben wurden aus Kalkstein in Palau gebrochen und über das Meer nach Yap gebracht. Manche versanken beim Transport, Taucher finden sie bis heute.",
+        "source": "Houston Museum of Natural Science",
+        "url": "https://blog.hmns.org/2015/05/hard-currency-stone-money-of-the-yap-islands",
+        "en": {
+          "fact": "The stone money of Yap came from Palau, around 450 kilometers away.",
+          "detail": "The discs were quarried from limestone in Palau and shipped across the sea to Yap. Some sank in transit, and divers have found them."
+        }
+      }
+    ]
+  },
+  "SN": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Senegals Reisgericht Ceebu jën ist UNESCO-Kulturerbe.",
+        "detail": "Das Gericht mit Fisch und Reis stammt aus den Fischergemeinden der Insel Saint-Louis. Seit 2021 steht es auf der UNESCO-Liste des immateriellen Kulturerbes; die meisten Familien essen es mit den Händen.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/ceebu-jn-the-culinary-art-of-senegal-01748",
+        "en": {
+          "fact": "Senegal's rice dish Ceebu jën is UNESCO heritage.",
+          "detail": "The dish of fish and rice comes from the fishing communities of the island of Saint-Louis. Since 2021 it has been on UNESCO's list of intangible cultural heritage; most families eat it with their hands."
+        }
+      },
+      {
+        "fact": "Der Lac Retba in Senegal ist rosa und salziger als das Tote Meer.",
+        "detail": "Die Farbe kommt von der Alge Dunaliella salina, die bei viel Salz und Sonne den Farbstoff Beta-Carotin bildet. In der Regenzeit von Juli bis Oktober verblasst das Rosa.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/pink-lake-loses-its-rosy-hue-150419",
+        "en": {
+          "fact": "Lake Retba in Senegal is pink and saltier than the Dead Sea.",
+          "detail": "The color comes from the alga Dunaliella salina, which makes the pigment beta carotene under high salt and strong sunlight. In the wet season from July to October the pink fades."
+        }
+      },
+      {
+        "fact": "Auf einem Felsen im Djoudj-Vogelschutzgebiet nisten meist über 10.000 Pelikane.",
+        "detail": "Im Satellitenbild wirkt der flache Felsen weiß, weil dort so viele helle Vögel sitzen und ihr Kot ihn färbt. Das Schutzgebiet in Senegal wurde 1971 eingerichtet.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/an-oasis-of-green-in-senegal-152506/",
+        "en": {
+          "fact": "More than 10,000 pelicans typically nest on one rock in Djoudj bird sanctuary.",
+          "detail": "In satellite images the flat rock looks white because so many pale birds sit there and their droppings stain it. The sanctuary in Senegal was established in 1971."
+        }
+      }
+    ]
+  },
+  "TH": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Thai-Massage ist aus der Selbsthilfe von Bauern entstanden.",
+        "detail": "Laut UNESCO wuchs Nuad Thai aus der Selbstpflege in Dörfern, wo Heiler Muskelschmerzen von Bauern behandelten. Seit 2019 gehört sie zum immateriellen Kulturerbe der Menschheit.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/traditional-thai-massage-nuad-thai-01384",
+        "en": {
+          "fact": "Thai massage grew out of self-care among farmers.",
+          "detail": "According to UNESCO, Nuad Thai grew out of self-care in villages, where healers treated farmers' muscle pain. Since 2019 it has been part of the intangible cultural heritage of humanity."
+        }
+      },
+      {
+        "fact": "Thailand hieß bis 1939 Siam und danach zwischenzeitlich wieder so.",
+        "detail": "1939 wurde Siam in Thailand umbenannt, 1945 ging der Name zurück zu Siam. Seit dem 11. Mai 1949 heißt das Land endgültig Thailand.",
+        "source": "EBSCO Research Starters",
+        "url": "https://www.ebsco.com/research-starters/history/siam-changes-its-name-thailand",
+        "en": {
+          "fact": "Thailand was called Siam until 1939 and then briefly again.",
+          "detail": "In 1939 Siam was renamed Thailand, and in 1945 the name went back to Siam. Since May 11, 1949 the country has been called Thailand for good."
+        }
+      },
+      {
+        "fact": "Beim Songkran-Fest gießt man Wasser, um Pech abzuwaschen.",
+        "detail": "Zu Thailands Neujahrsfest Mitte April steht Wasser für Reinigung, Respekt und Glück. Man wäscht Buddha-Bilder und bespritzt Familie und Freunde; seit 2023 ist Songkran UNESCO-Kulturerbe.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/songkran-in-thailand-traditional-thai-new-year-festival-01719",
+        "en": {
+          "fact": "At Songkran, people pour water to wash away bad luck.",
+          "detail": "At Thailand's New Year festival in mid-April, water stands for purification, respect and good luck. People bathe Buddha images and splash family and friends; since 2023 Songkran is UNESCO heritage."
+        }
+      }
+    ]
+  },
+  "ZM": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Im Kasanka-Park in Sambia treffen sich geschätzt acht bis zehn Millionen Flughunde.",
+        "detail": "Sie kommen ab Oktober zusammen, die meisten sind Mitte November da. Am Abend steigen laut National Geographic etwa 7.500 Tiere pro Sekunde aus dem Wald auf.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/travel/article/witness-africas-other-epic-migration",
+        "en": {
+          "fact": "In Zambia's Kasanka park, an estimated eight to ten million fruit bats gather.",
+          "detail": "They start arriving in October, and numbers peak in mid-November. At dusk, National Geographic says, about 7,500 bats per second lift out of the forest."
+        }
+      },
+      {
+        "fact": "Am Kalambo-Fall in Sambia fand man Holzbalken, die mindestens 476.000 Jahre alt sind.",
+        "detail": "Zwei bearbeitete Baumstämme waren passend zusammengefügt, wohl Teil einer Plattform oder Behausung. Sie sind älter als unsere Art, und hohes Grundwasser hat das Holz vor dem Verrotten bewahrt.",
+        "source": "Aberystwyth University",
+        "url": "https://aber.ac.uk/en/news/archive/2023/09/title-266728-en.html",
+        "en": {
+          "fact": "At Kalambo Falls in Zambia, wooden logs were found that are at least 476,000 years old.",
+          "detail": "Two shaped logs had been fitted together, probably part of a platform or dwelling. They are older than our species, and permanently high water kept the wood from rotting."
+        }
+      },
+      {
+        "fact": "Die Victoriafälle heißen auf Sambias Seite „Der Rauch, der donnert“.",
+        "detail": "Den Namen Mosi-oa-Tunya gab ihnen das Volk der Kalolo-Lozi. Der Brite David Livingstone nannte die Fälle 1855 nach Königin Victoria.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/travel/article/victoria-falls-the-smoke-that-thunders",
+        "en": {
+          "fact": "Victoria Falls is called \"the smoke that thunders\" on Zambia's side.",
+          "detail": "The Kalolo-Lozi people gave them the name Mosi-oa-Tunya. The Briton David Livingstone named the falls after Queen Victoria in 1855."
+        }
+      }
+    ]
+  },
+  "KH": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Angkor Wat war zuerst ein Hindu-Tempel und wurde erst später buddhistisch.",
+        "detail": "Der Tempel wurde im 12. Jahrhundert für den Gott Vishnu gebaut. Später wurde er buddhistisch genutzt, die hinduistischen Reliefs blieben aber erhalten.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/history-magazine/article/angkor-wat-the-worlds-biggest-religious-complex-served-two-faiths",
+        "en": {
+          "fact": "Angkor Wat was first a Hindu temple and only later became Buddhist.",
+          "detail": "The temple was built in the 12th century for the god Vishnu. Later it came into Buddhist use, but the Hindu reliefs were kept."
+        }
+      },
+      {
+        "fact": "Der Tonlé Sap in Kambodscha fließt in der Regenzeit rückwärts.",
+        "detail": "Das Hochwasser des Mekong kehrt die Fließrichtung des Flusses um. Dadurch wächst der See etwa auf das Dreifache, von rund 3.000 auf rund 10.000 Quadratkilometer.",
+        "source": "NASA Earth Observatory",
+        "url": "https://science.nasa.gov/earth/earth-observatory/mekong-floods-fill-tonle-sap-1778",
+        "en": {
+          "fact": "Cambodia's Tonlé Sap river flows backward in the wet season.",
+          "detail": "Flooding of the Mekong reverses the direction of the river. As a result the lake grows to roughly three times its size, from about 3,000 to about 10,000 square kilometers."
+        }
+      },
+      {
+        "fact": "Japanische Besucher hinterließen im 17. Jahrhundert Graffiti in Angkor Wat.",
+        "detail": "Zwischen 1612 und 1632 schrieben Gäste aus Japan an die Mauern. Laut National Geographic zeichnete ein Japaner auch die erste bekannte Karte von Angkor.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/history/history-magazine/article/angkor-wat-the-worlds-biggest-religious-complex-served-two-faiths",
+        "en": {
+          "fact": "Japanese visitors left graffiti in Angkor Wat in the 17th century.",
+          "detail": "Between 1612 and 1632, visitors from Japan wrote on its walls. According to National Geographic, a Japanese visitor also drew the first known map of Angkor."
+        }
+      }
+    ]
+  },
+  "GN": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Schimpansen von Bossou knacken Nüsse mit Hammer und Amboss aus Stein.",
+        "detail": "Im Ort Bossou in Guinea nutzen erwachsene Schimpansen Steine als Werkzeug, während Jüngere zusehen. Junge Tiere tragen sogar schon Hammer und Amboss herum.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/science/article/uncovering-the-chimpanzee-stone-age",
+        "en": {
+          "fact": "The chimpanzees of Bossou crack nuts with a stone hammer and anvil.",
+          "detail": "In Bossou in Guinea, adult chimpanzees use stones as tools while younger ones watch. Young animals even carry a hammer and an anvil around."
+        }
+      },
+      {
+        "fact": "Eine Kröte im Nimba-Gebirge bringt lebende Junge zur Welt statt Eier zu legen.",
+        "detail": "Die Weibchen tragen die Embryonen etwa neun Monate aus und gebären bis zu zwölf Junge. Die Art lebt nur im Hochland der Nimba-Berge in Guinea, Elfenbeinküste und Liberia.",
+        "source": "Phys.org",
+        "url": "https://phys.org/news/2017-02-exceptional-reproductive-biology-extremely-restricted.html",
+        "en": {
+          "fact": "A toad in the Nimba mountains gives birth to live young instead of laying eggs.",
+          "detail": "Females carry the embryos for about nine months and give birth to up to twelve young. The species lives only in the highlands of the Nimba mountains in Guinea, Ivory Coast and Liberia."
+        }
+      },
+      {
+        "fact": "Aus Guineas Bergland entspringen Niger, Gambia und Senegal.",
+        "detail": "Laut USGS entspringt der Niger, Westafrikas längster Fluss, im Hochland von Guinea. Gambia und Senegal kommen aus dem Fouta Djallon, ebenfalls in Guinea.",
+        "source": "USGS",
+        "url": "https://www.usgs.gov/centers/eros/science/physical-geography",
+        "en": {
+          "fact": "The Niger, Gambia and Senegal rivers all rise in Guinea's highlands.",
+          "detail": "According to the USGS, the Niger, West Africa's longest river, rises in the Guinea Highlands. The Gambia and Senegal come from the Fouta Djallon, also in Guinea."
+        }
+      }
+    ]
+  },
+  "LA": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Laos spielt man die Khaen, eine Mundorgel aus Bambusrohren, die wie eine Panflöte klingt.",
+        "detail": "Jedes Rohr hat eine Metallzunge, die Tonhöhe hängt von der Länge des Rohrs ab. Die UNESCO nahm die Khaen-Musik 2017 ins immaterielle Kulturerbe der Menschheit auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/khaen-music-of-the-lao-people-01296",
+        "en": {
+          "fact": "In Laos, people play the khaen, a mouth organ made of bamboo pipes that sounds like panpipes.",
+          "detail": "Each pipe has a metal reed, and the pitch depends on the length of the pipe. In 2017 UNESCO added khaen music to the Intangible Cultural Heritage of Humanity."
+        }
+      },
+      {
+        "fact": "Die Khone-Phapheng-Fälle am Mekong sind der wasserreichste Wasserfall Südostasiens.",
+        "detail": "Sie sind nur bis zu 21 Meter hoch, führen aber im Durchschnitt fast 11.000 Kubikmeter Wasser pro Sekunde. Der höchste gemessene Wert lag bei mehr als 49.000 Kubikmetern.",
+        "source": "Tourism Laos",
+        "url": "https://www.tourismlaos.org/waterfalls/",
+        "en": {
+          "fact": "The Khone Phapheng Falls on the Mekong are the largest waterfall by volume in Southeast Asia.",
+          "detail": "They are only up to 21 metres high, but on average carry nearly 11,000 cubic metres of water per second. The highest flow on record was more than 49,000 cubic metres."
+        }
+      },
+      {
+        "fact": "Auf der Ebene der Tonkrüge in Laos stehen hunderte riesige Steinkrüge, die zum Bestatten dienten.",
+        "detail": "Man hielt sie lange für eisenzeitlich, doch Radiokarbondaten von Funden an den Krügen reichen von 8200 vor Christus bis 1200 nach Christus. Die UNESCO nahm die Stätte 2019 ins Welterbe auf.",
+        "source": "Current World Archaeology",
+        "url": "https://world-archaeology.com/features/plain-of-jars",
+        "en": {
+          "fact": "On Laos's Plain of Jars, hundreds of giant stone jars stand that were linked to burials.",
+          "detail": "They were long thought to be Iron Age, but radiocarbon dates from finds at the jars range from 8200 BC to AD 1200. UNESCO added the site to the World Heritage List in 2019."
+        }
+      }
+    ]
+  },
+  "MD": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Am 1. März tragen die Menschen in Moldau ein rot-weißes Bändchen, das Mărțișor.",
+        "detail": "Es soll vom Winter in den Frühling schützen und wird abgenommen, wenn man den ersten blühenden Baum, eine Schwalbe oder einen Storch sieht. Moldau, Rumänien, Bulgarien und Nordmazedonien haben den Brauch 2017 gemeinsam ins UNESCO-Kulturerbe gebracht.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/cultural-practices-associated-to-the-1st-of-march-01287",
+        "en": {
+          "fact": "On 1 March, people in Moldova wear a red and white thread called the Mărțișor.",
+          "detail": "It is meant to protect the move from winter to spring and is taken off when you see the first blossoming tree, a swallow or a stork. Moldova, Romania, Bulgaria and North Macedonia jointly had the custom listed as UNESCO heritage in 2017."
+        }
+      },
+      {
+        "fact": "Mileștii Mici in Moldau hat den Weltrekord für den größten Weinkeller nach Flaschenzahl.",
+        "detail": "Guinness World Records führt dort 1.500.000 Flaschen auf, Eintrag aus dem Jahr 2005. Die Flaschen lagern in unterirdischen Kellern.",
+        "source": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-wine-cellar-by-number-of-bottles",
+        "en": {
+          "fact": "Mileștii Mici in Moldova holds the world record for the largest wine cellar by number of bottles.",
+          "detail": "Guinness World Records lists 1,500,000 bottles there, in an entry from 2005. The bottles are stored in underground cellars."
+        }
+      },
+      {
+        "fact": "Ein Messpunkt in Moldau gehört zu einer Vermessungskette von Norwegen bis zum Schwarzen Meer.",
+        "detail": "Der Struve-Bogen wurde zwischen 1816 und 1855 gemessen und ist über 2.820 Kilometer lang. Er führt durch zehn Länder und lieferte die erste genaue Messung eines langen Meridianstücks.",
+        "source": "UNESCO",
+        "url": "https://www.unesco.org/archives/multimedia/document-702",
+        "en": {
+          "fact": "A survey point in Moldova belongs to a chain of measurements from Norway to the Black Sea.",
+          "detail": "The Struve Arc was measured between 1816 and 1855 and is over 2,820 kilometres long. It runs through ten countries and gave the first accurate measurement of a long segment of a meridian."
+        }
+      }
+    ]
+  },
+  "PA": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Panamakanal wurde am 15. August 1914 eröffnet, das erste Schiff war die SS Ancon.",
+        "detail": "Die Bauarbeiten hatten 1904 begonnen und dauerten etwa zehn Jahre. Der künstliche Gatúnsee verringerte die Menge an Aushub, die nötig war.",
+        "source": "PBS NewsHour",
+        "url": "https://www.pbs.org/newshour/world/100-years-panama-canal-10-photos",
+        "en": {
+          "fact": "The Panama Canal opened on 15 August 1914, and the first ship through was the SS Ancon.",
+          "detail": "Construction had begun in 1904 and took about ten years. The artificial Gatún Lake reduced the amount of excavation that was needed."
+        }
+      },
+      {
+        "fact": "In Panama feiern die Nachfahren geflohener Versklavter die Congo-Kultur mit Teufeln und Königin.",
+        "detail": "Die Saison läuft vom 20. Januar bis Aschermittwoch und endet mit einem symbolischen Kampf zwischen Congos und Teufeln. Die UNESCO nahm die Tradition 2018 ins immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/ritual-and-festive-expressions-of-the-congo-culture-01383",
+        "en": {
+          "fact": "In Panama, descendants of enslaved people who rebelled celebrate Congo culture with devils and a queen.",
+          "detail": "The season runs from 20 January to Ash Wednesday and ends with a symbolic confrontation between the congos and the devils. UNESCO added the tradition to its intangible cultural heritage in 2018."
+        }
+      },
+      {
+        "fact": "Vor Panamas Küste liegt der Coiba-Nationalpark mit mehr als 760 Fischarten und 33 Haiarten.",
+        "detail": "Laut IUCN leben dort auch 20 Walarten, und Buckelwale nutzen die flachen Gewässer zum Kalben. Das Gebiet ist seit 2005 Welterbe.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/coiba-national-park-and-its-special-zone-marine-protection",
+        "en": {
+          "fact": "Off Panama's coast lies Coiba National Park, with more than 760 fish species and 33 shark species.",
+          "detail": "According to the IUCN, 20 cetacean species also live there, and humpback whales use its shallower waters for calving. The area has been a World Heritage site since 2005."
+        }
+      }
+    ]
+  },
+  "RS": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Serbien feiert jede Familie ihren eigenen Schutzheiligen mit der Slava.",
+        "detail": "Dabei wird eine Kerze angezündet, Wein über einen Festkuchen gegossen und der Kuchen kreuzweise geteilt. Die UNESCO nahm die Slava 2014 ins immaterielle Kulturerbe der Menschheit auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/slava-celebration-of-family-saint-patron-s-day-01010",
+        "en": {
+          "fact": "In Serbia, every family celebrates its own patron saint with the Slava.",
+          "detail": "A candle is lit, wine is poured over a festive cake, and the cake is cut crosswise. In 2014 UNESCO added the Slava to the Intangible Cultural Heritage of Humanity."
+        }
+      },
+      {
+        "fact": "Bei Lepenski Vir an der Donau fand man steinzeitliche Skulpturen mit Fischgesichtern.",
+        "detail": "Die Fundstelle hat Reste von bis zu 136 Bauten, darunter Wohnhäuser, Gräber und Schreine. Das Museum zeigt Funde aus der Zeit von 7000 bis 6500 vor Christus, die Originalskulpturen sind in Belgrad.",
+        "source": "Serbia.travel",
+        "url": "https://www.serbia.travel/en/lepenski-vir-museum",
+        "en": {
+          "fact": "Near the Danube at Lepenski Vir, Stone Age sculptures with fish-like faces were found.",
+          "detail": "The site has the remains of as many as 136 structures, including homes, graves and shrines. The museum shows finds from 7000 to 6500 BC, while the original sculptures are in Belgrade."
+        }
+      },
+      {
+        "fact": "Der Kolo ist ein Reigentanz, bei dem die Menschen ihre Arme ineinander haken und im Kreis tanzen.",
+        "detail": "Alle Mitglieder einer Dorfgemeinschaft können mitmachen, getanzt wird bei Festen und Familienfeiern. Die UNESCO nahm ihn 2017 ins immaterielle Kulturerbe der Menschheit auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/kolo-traditional-folk-dance-01270",
+        "en": {
+          "fact": "The Kolo is a circle dance in which people link arms and move in a circular line.",
+          "detail": "All members of the local community can join, and it is danced at celebrations and family events. In 2017 UNESCO added it to the Intangible Cultural Heritage of Humanity."
+        }
+      }
+    ]
+  },
+  "TL": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In einer Höhle in Timor-Leste lagen einige der ältesten bekannten Angelhaken der Welt.",
+        "detail": "In der Höhle Jerimalai fanden Forschende Hakenreste aus Schneckenschale, die 16.000 bis 23.000 Jahre alt sind. Fast die Hälfte der Fischreste aus der Zeit vor 7000 vor Christus stammt von Hochseefischen wie Thunfisch.",
+        "source": "Archaeology Magazine",
+        "url": "https://www.archaeology.org/issues/march-april-2012/digs-discoveries/reeling-in-evidence-of-early-fishing/",
+        "en": {
+          "fact": "A cave in Timor-Leste held some of the oldest known fishhooks in the world.",
+          "detail": "In Jerimalai Cave, researchers found hook fragments made of sea snail shell that are 16,000 to 23,000 years old. Nearly half of the fish remains from before 7000 BC come from offshore fish such as tuna."
+        }
+      },
+      {
+        "fact": "Vor Timor-Leste ziehen jedes Jahr Zwergblauwale durch die Ombai-Wetar-Straße.",
+        "detail": "Seit 2014 wurden dort mehr als 2.700 Blauwale gesichtet, auch Mütter mit säugenden Kälbern. Die Wale wandern mehr als 5.000 Kilometer zwischen Südaustralien und der Bandasee.",
+        "source": "Australian National University",
+        "url": "https://fennerschool.anu.edu.au/news-events/news/intimate-private-lives-blue-whales-revealed-first-time",
+        "en": {
+          "fact": "Every year, pygmy blue whales travel through the Ombai-Wetar Strait off Timor-Leste.",
+          "detail": "Since 2014, more than 2,700 blue whales have been sighted there, including mothers nursing calves. The whales migrate more than 5,000 kilometres between southern Australia and the Banda Sea."
+        }
+      },
+      {
+        "fact": "In Timor-Leste weben nur Frauen die Tais, Stoffe aus Baumwolle, gefärbt mit Pflanzen.",
+        "detail": "Die Tais dienen zum Beispiel zur Begrüßung Neugeborener und bei Festen und zeigen Herkunft und sozialen Stand. Die UNESCO nahm sie 2021 in die Liste des dringend schützenswerten Kulturerbes auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/USL/tais-traditional-textile-01688",
+        "en": {
+          "fact": "In Timor-Leste only women weave the tais, cloths made of cotton dyed with plants.",
+          "detail": "Tais are used, for example, to welcome newborns and at festivals, and they show origin and social class. In 2021 UNESCO placed them on its list of intangible heritage in need of urgent safeguarding."
+        }
+      }
+    ]
   }
 }
