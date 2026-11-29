@@ -83,5 +83,40 @@
         }
       }
     ]
+  },
+  "NZ": {
+    "added": "2026-11-29",
+    "facts": [
+      {
+        "fact": "Neuseeland war 1893 das erste selbstverwaltete Land, in dem alle erwachsenen Frauen wählen durften.",
+        "detail": "Am 19. September 1893 unterschrieb der Gouverneur das neue Wahlgesetz. Bei der Wahl im November gingen Frauen erstmals zur Urne.",
+        "source": "NZHistory",
+        "url": "https://nzhistory.govt.nz/politics/womens-suffrage",
+        "en": {
+          "fact": "In 1893 New Zealand became the first self-governing country to give all adult women the vote.",
+          "detail": "On 19 September 1893 the governor signed the new Electoral Act. At the election in November, women went to the polls for the first time."
+        }
+      },
+      {
+        "fact": "Ein Hügel in Neuseeland trägt laut Guinness-Buch den längsten Ortsnamen der Welt: 85 Buchstaben.",
+        "detail": "Er liegt bei Porangahau in der Region Hawke’s Bay und ist 305 Meter hoch. Im Alltag sagt man meist nur „Taumata“.",
+        "source": "Atlas Obscura",
+        "url": "https://atlasobscura.com/places/longest-place-name",
+        "en": {
+          "fact": "A hill in New Zealand has the longest place name in the world, according to Guinness: 85 letters.",
+          "detail": "It is near Porangahau in the Hawke’s Bay region and is 305 metres high. In everyday speech people usually just say “Taumata”."
+        }
+      },
+      {
+        "fact": "Die einzigen heimischen Landsäugetiere Neuseelands sind Fledermäuse.",
+        "detail": "Heute leben noch zwei Arten, die Langschwanz- und die Kurzschwanz-Fledermaus (Pekapeka). Alle anderen Säugetiere an Land kamen erst mit den Menschen.",
+        "source": "Department of Conservation",
+        "url": "https://www.doc.govt.nz/nature/native-animals/bats-pekapeka/",
+        "en": {
+          "fact": "New Zealand’s only native land mammals are bats.",
+          "detail": "Two species still live there today, the long-tailed and the short-tailed bat (pekapeka). All other land mammals only arrived with people."
+        }
+      }
+    ]
   }
 }
