@@ -38,7 +38,67 @@ const hash = (id) => [...String(id)].reduce((h, c) => (h * 31 + c.charCodeAt(0))
 const fmt = (n) => n.toLocaleString(LOCALE);
 const dayWord = (n) => t(n === 1 ? "day" : "days");
 const gradient = (c) => `linear-gradient(150deg, ${c.grad[0]}, ${c.grad[1]})`;
-const findFact = (id) => FACTS.find((x) => String(x.id) === String(id)) || store.get("faktum-saved-data", {})[id];
+const findFact = (id) => FACTS.find((x) => String(x.id) === String(id)) || store.get("faktum-saved-data", {})[id] || reacts[id]?.f;
+
+// ---------- Reaktionen: „Wow“ / „Wusste ich schon“ ----------
+// faktum-react: { factId: { r: "wow" | "known", at: Zeitstempel, f?: Kopie (nur Wikipedia-Beiträge, die sonst nach 7 Tagen weg sind) } }
+let reacts = store.get("faktum-react", {});
+const wowIds = () => Object.entries(reacts).filter(([, x]) => x.r === "wow").sort((a, b) => a[1].at - b[1].at).map(([id]) => id);
+
+// Gewicht je Kategorie für den Feed: viele Wows = öfter, viel Bekanntes = seltener. Erst ab 3 Reaktionen, nie ganz weg.
+function catWeights() {
+  const n = {};
+  for (const [id, x] of Object.entries(reacts)) {
+    const f = findFact(id);
+    if (!f) continue;
+    const c = (n[f.cat] ||= { wow: 0, known: 0 });
+    c[x.r]++;
+  }
+  const w = {};
+  for (const [cat, c] of Object.entries(n)) {
+    const total = c.wow + c.known;
+    if (total >= 3) w[cat] = Math.min(1.7, Math.max(0.4, 1 + ((c.wow - c.known) / total) * 0.7));
+  }
+  return w;
+}
+
+// Gewichtetes Mischen (Efraimidis–Spirakis): schwerere Einträge landen eher vorn, die Reihenfolge bleibt zufällig
+function weightedShuffle(arr, weightOf) {
+  return arr.map((x) => [Math.random() ** (1 / weightOf(x)), x]).sort((a, b) => b[0] - a[0]).map(([, x]) => x);
+}
+
+function setReaction(post, kind) {
+  const id = post.dataset.id;
+  const was = reacts[id]?.r;
+  const f = findFact(id);
+  if (was === kind) delete reacts[id];
+  else {
+    reacts[id] = { r: kind, at: Date.now() };
+    if (f && typeof f.id !== "number") reacts[id].f = f;
+  }
+  store.set("faktum-react", reacts);
+  const now = reacts[id]?.r;
+  // Gleicher Fakt kann zweimal im Bild sein (Fakt des Tages + Feed)
+  document.querySelectorAll(".post").forEach((p) => {
+    if (p.dataset.id !== id) return;
+    p.querySelectorAll(".react").forEach((b) => b.classList.toggle("on", b.dataset.r === now));
+    p.classList.toggle("known", now === "known");
+  });
+  if (!now) return;
+  navigator.vibrate?.(now === "wow" ? [12, 40, 12] : 10);
+  const btn = post.querySelector(`.react[data-r="${now}"]`);
+  btn?.classList.remove("pop"); void btn?.offsetWidth; btn?.classList.add("pop");
+  // Lernkarten: Bekanntes gleich als „sicher“ einsortieren, Wow-Fakten kommen ganz normal ins Quiz
+  if (QUIZ[id]) {
+    const l = learn();
+    if (now === "known" && (l[id]?.box || 0) < SURE_BOX) l[id] = { box: SURE_BOX, due: addDays(INTERVALS[SURE_BOX]) };
+    if (now === "wow" && !l[id]) l[id] = { box: 0, due: TODAY };
+    store.set("faktum-learn", l);
+  }
+  if (post.classList.contains("daily")) markLearned(); // Reaktion auf den Fakt des Tages zählt für die Serie
+  else toast(now === "wow" ? t("wowToast") : t("knownToast"));
+  setTimeout(checkBadges, 1900);
+}
 
 // ---------- Daten laden ----------
 async function loadFacts() {
@@ -146,10 +206,12 @@ function renderStories() {
     .join("");
 }
 
-// Jeder Fakt kommt genau einmal: Neues von heute zuerst, danach der Rest gemischt.
+// Jeder Fakt kommt genau einmal: Neues von heute zuerst, danach der Rest – gewichtet nach deinen Reaktionen.
+// „Wusste ich schon“ kommt nicht wieder.
 function refill() {
-  const pool = FACTS.filter((f) => (activeCat === "alle" || f.cat === activeCat) && !(activeCat === "alle" && f === DAILY));
-  queue = [...shuffle(pool.filter((f) => f.added === TODAY)), ...shuffle(pool.filter((f) => f.added !== TODAY))];
+  const pool = FACTS.filter((f) => (activeCat === "alle" || f.cat === activeCat) && !(activeCat === "alle" && f === DAILY) && reacts[f.id]?.r !== "known");
+  const w = activeCat === "alle" ? catWeights() : {};
+  queue = [...shuffle(pool.filter((f) => f.added === TODAY)), ...weightedShuffle(pool.filter((f) => f.added !== TODAY), (f) => w[f.cat] || 1)];
   shownCount = 0;
   firstPass = false;
 }
@@ -179,6 +241,7 @@ function postHTML(f, daily = false) {
   const id = String(f.id);
   const saved = saves.has(id);
   const isNew = f.added === TODAY;
+  const r = reacts[id]?.r;
   const [head, rest] = splitDetail(f.detail || "");
   const bg = f.image
     ? `linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55) 40%, rgba(0,0,0,.88)), url('${esc(f.image)}') center/cover, ${gradient(c)}`
@@ -190,7 +253,7 @@ function postHTML(f, daily = false) {
   const kicker = daily ? t("daily", { d: new Date().toLocaleDateString(LOCALE, { day: "numeric", month: "long" }) }) : f.kicker ? esc(f.kicker) : "";
   // Karteikarte: Kategorie + Nummer oben, Fakt groß, darunter Erklärung, Quelle und Speichern
   return `
-  <article class="post ${daily ? "daily" : ""}" data-id="${esc(id)}">
+  <article class="post ${daily ? "daily" : ""} ${r === "known" ? "known" : ""}" data-id="${esc(id)}">
     <div class="card ${f.image ? "photo" : ""}" style="background:${bg}">
       <div class="card-top">
         <span class="card-cat">${c.emoji} ${c.name}${isNew ? `<span class="new">${t("newBadge")}</span>` : ""}</span>
@@ -200,6 +263,10 @@ function postHTML(f, daily = false) {
       <p class="fact">${esc(f.fact)}</p>
       <div class="card-body">
         <p class="detail">${esc(head)}<span class="more-text"> ${esc(rest)}</span>${rest ? ` <button class="more-btn">${t("more")}</button>` : ""}</p>
+        <div class="reacts">
+          <button class="react ${r === "wow" ? "on" : ""}" data-r="wow" aria-pressed="${r === "wow"}"><i>🤯</i> ${t("wowBtn")}</button>
+          <button class="react ${r === "known" ? "on" : ""}" data-r="known" aria-pressed="${r === "known"}"><i>🙂</i> ${t("knownBtn")}</button>
+        </div>
         <div class="card-foot">
           <span class="source">${t("source")}: ${sourceHTML}</span>
           <button class="save ${saved ? "on" : ""}" aria-label="${t("save")}">${ICON.save}</button>
@@ -298,26 +365,29 @@ const norm = (s = "") => String(s).toLowerCase().normalize("NFD").replace(/[̀-�
 
 function renderSaved() {
   const items = [...saves].reverse().map(findFact).filter((f) => f && CATS[f.cat]);
-  $("#saved-empty").hidden = items.length > 0;
-  $("#saved-tools").hidden = items.length === 0;
+  const wows = wowIds().reverse().map(findFact).filter((f) => f && CATS[f.cat]);
+  $("#saved-tools").hidden = items.length === 0 && wows.length === 0;
 
-  // Kategorie-Chips nur für Kategorien, in denen etwas gespeichert ist
+  // Kategorie-Chips nur für Kategorien, in denen etwas gespeichert ist; „Meine Wows“ als eigene Sammlung
   const counts = {};
   for (const f of items) counts[f.cat] = (counts[f.cat] || 0) + 1;
-  if (savedCat !== "alle" && !counts[savedCat]) savedCat = "alle";
+  if (savedCat === "wow" ? !wows.length : savedCat !== "alle" && !counts[savedCat]) savedCat = "alle";
   const chip = (key, label, n) =>
     `<button class="chip ${savedCat === key ? "on" : ""}" data-cat="${key}">${label} <span>${n}</span></button>`;
   $("#saved-chips").innerHTML =
     chip("alle", t("allCats"), items.length) +
+    (wows.length ? chip("wow", t("myWows"), wows.length) : "") +
     Object.keys(CATS).filter((k) => counts[k]).map((k) => chip(k, `${CATS[k].emoji} ${esc(CATS[k].name)}`, counts[k])).join("");
 
   const q = norm($("#saved-q").value.trim());
-  const shown = items.filter((f) =>
-    (savedCat === "alle" || f.cat === savedCat) &&
+  const shown = (savedCat === "wow" ? wows : items).filter((f) =>
+    (savedCat === "alle" || savedCat === "wow" || f.cat === savedCat) &&
     (!q || norm([f.fact, f.detail, f.source, f.kicker, CATS[f.cat].name].join(" ")).includes(q))
   );
   const none = $("#saved-none");
-  none.hidden = !items.length || shown.length > 0;
+  const noSaves = savedCat === "alle" && !items.length; // nur Wows, nichts gespeichert: normalen Leer-Hinweis zeigen
+  $("#saved-empty").hidden = !noSaves;
+  none.hidden = noSaves || shown.length > 0;
   none.textContent = q ? t("savedNone", { q: $("#saved-q").value.trim() }) : t("savedNoneCat");
   $("#saved-grid").innerHTML = shown.map((f) => postHTML(f)).join("");
   updateSavedCount();
@@ -675,7 +745,17 @@ function profileData() {
   for (const f of FACTS) if (typeof f.id === "number") totalCat[f.cat] = (totalCat[f.cat] || 0) + 1;
   for (const id of readIds) { const f = findFact(id); if (f) perCat[f.cat] = (perCat[f.cat] || 0) + 1; }
   const st = getStats(), streak = getStreak(), myth = store.get("faktum-myth-stats", { answered: 0, right: 0 });
+  const wowCat = {};
+  let wow = 0, known = 0;
+  for (const [id, x] of Object.entries(reacts)) {
+    if (x.r === "known") { known++; continue; }
+    wow++;
+    const f = findFact(id);
+    if (f) wowCat[f.cat] = (wowCat[f.cat] || 0) + 1;
+  }
+  const topWow = Object.entries(wowCat).sort((a, b) => b[1] - a[1])[0];
   return {
+    wow, known, topWowCat: topWow && topWow[1] >= 3 && CATS[topWow[0]] ? topWow[0] : null,
     ...st,
     read: readIds.length,
     sure: Object.values(l).filter((c) => c.box >= SURE_BOX).length,
@@ -702,6 +782,8 @@ const BADGES = [
   { id: "saved10",  icon: "🔖", goal: 10,  val: (d) => d.saved },
   { id: "allround", icon: "🌍", goal: 9,   val: (d) => d.catsTouched },
   { id: "early",    icon: "🌅", goal: 1,   val: (d) => d.early },
+  { id: "wow50",    icon: "🤯", goal: 50,  val: (d) => d.wow },
+  { id: "known50",  icon: "🤓", goal: 50,  val: (d) => d.known },
 ];
 
 // Rang nach gelesenen Fakten
@@ -876,6 +958,16 @@ function renderProfile() {
       ${stat(fmt(d.days), t(d.days === 1 ? "pDays1" : "pDays"))}
     </div>
 
+    <h3>${t("pReacts")}</h3>
+    ${d.wow + d.known ? `
+    <div class="react-stats">
+      <div class="react-split">
+        <span class="wow-part" style="flex:${d.wow}"></span><span class="known-part" style="flex:${d.known}"></span>
+      </div>
+      <p><b>🤯 ${fmt(d.wow)}</b> ${t("pWow")} · <b>🙂 ${fmt(d.known)}</b> ${t("pKnown")} · <b>${pct(d.wow, d.wow + d.known)} %</b> ${t("pNewToYou")}</p>
+      ${d.topWowCat ? `<p class="react-top">${t("pTopWow", { c: `${CATS[d.topWowCat].emoji} ${esc(CATS[d.topWowCat].name)}` })}</p>` : ""}
+    </div>` : `<p class="empty react-empty">${t("pReactsEmpty")}</p>`}
+
     <h3>${t("pCats")}</h3>
     <div class="cat-bars">
       ${Object.keys(CATS).filter((k) => d.totalCat[k]).map((k) => `
@@ -918,6 +1010,8 @@ $("#feed").addEventListener("click", (e) => {
   const post = e.target.closest(".post");
   if (!post) return;
   if (e.target.closest(".save")) return toggleSave(post);
+  const rb = e.target.closest(".react");
+  if (rb) return setReaction(post, rb.dataset.r);
   if (e.target.closest(".learn")) return markLearned();
   // Erklärung aufklappen: per „… mehr“ oder Tipp auf den Text
   if (e.target.closest(".more-btn, .detail") && !e.target.closest("a")) return post.querySelector(".detail")?.classList.add("open");
@@ -927,6 +1021,12 @@ $("#saved-grid").addEventListener("click", (e) => {
   const post = e.target.closest(".post");
   if (!post) return;
   if (e.target.closest(".save")) return toggleSave(post);
+  const rb = e.target.closest(".react");
+  if (rb) {
+    setReaction(post, rb.dataset.r);
+    if (savedCat === "wow" && reacts[post.dataset.id]?.r !== "wow") renderSaved(); // aus „Meine Wows“ entfernt
+    return;
+  }
   if (e.target.closest(".more-btn, .detail") && !e.target.closest("a")) return post.querySelector(".detail")?.classList.add("open");
 });
 
