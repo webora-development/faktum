@@ -16,6 +16,7 @@ let queue = [];
 let firstPass = true;
 let shownCount = 0;
 let DAILY = null; // Fakt des Tages – für alle gleich
+let feedSeen = store.get("faktum-seen", {}); // { factId: "JJJJ-MM-TT" } – wann zuletzt im Feed gesehen
 
 const ICON = {
   save: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
@@ -207,12 +208,29 @@ function renderStories() {
     .join("");
 }
 
-// Jeder Fakt kommt genau einmal: Neues von heute zuerst, danach der Rest – gewichtet nach deinen Reaktionen.
-// „Wusste ich schon“ kommt nicht wieder.
+// Jeder Fakt kommt genau einmal pro Durchgang. Reihenfolge:
+// 1. noch nie gesehene neue Fakten von heute, 2. noch nie gesehene übrige (gewichtet nach deinen Reaktionen),
+// 3. schon gesehene – am längsten nicht gesehene zuerst. „Wusste ich schon“ kommt nicht wieder.
+// Wikipedia-Beiträge („Heute vor …“) stehen nicht als Block oben, sondern kommen einzeln zwischen die Fakten.
+const WIKI_EVERY = 4; // jeder 4. Beitrag ist einer von Wikipedia
 function refill() {
   const pool = FACTS.filter((f) => (activeCat === "alle" || f.cat === activeCat) && !(activeCat === "alle" && f === DAILY) && reacts[f.id]?.r !== "known");
   const w = activeCat === "alle" ? catWeights() : {};
-  queue = [...shuffle(pool.filter((f) => f.added === TODAY)), ...weightedShuffle(pool.filter((f) => f.added !== TODAY), (f) => w[f.cat] || 1)];
+  const isSeen = (f) => !!feedSeen[f.id];
+  const seenLast = (list) => shuffle(list.filter(isSeen)).sort((a, b) => feedSeen[a.id].localeCompare(feedSeen[b.id]));
+  const own = pool.filter((f) => typeof f.id === "number");
+  const wiki = pool.filter((f) => typeof f.id !== "number");
+  const ownQ = [
+    ...shuffle(own.filter((f) => !isSeen(f) && f.added === TODAY)),
+    ...weightedShuffle(own.filter((f) => !isSeen(f) && f.added !== TODAY), (f) => w[f.cat] || 1),
+    ...seenLast(own),
+  ];
+  const wikiQ = [...shuffle(wiki.filter((f) => !isSeen(f))), ...seenLast(wiki)];
+  queue = [];
+  while (ownQ.length || wikiQ.length) {
+    for (let i = 0; i < WIKI_EVERY - 1 && ownQ.length; i++) queue.push(ownQ.shift());
+    if (wikiQ.length) queue.push(wikiQ.shift());
+  }
   shownCount = 0;
   firstPass = false;
 }
@@ -449,6 +467,7 @@ const seenObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.6 });
 
 function markSeen(id) {
+  if (feedSeen[id] !== TODAY) { feedSeen[id] = TODAY; store.set("faktum-seen", feedSeen); }
   if (!QUIZ[id]) return;
   if (!sessionSeen.includes(id)) sessionSeen.push(id);
   const l = learn();
@@ -1123,6 +1142,10 @@ $("#btn-bell").addEventListener("click", toggleBell);
 (async function init() {
   const [own, wiki] = await Promise.all([loadFacts(), loadWiki(), loadQuiz()]);
   FACTS = [...own, ...wiki];
+  // Gesehen-Liste aufräumen: alte Wikipedia-Beiträge (nach 7 Tagen weg) fliegen raus
+  const ids = new Set(FACTS.map((f) => String(f.id)));
+  for (const id of Object.keys(feedSeen)) if (!ids.has(id)) delete feedSeen[id];
+  store.set("faktum-seen", feedSeen);
   DAILY = pickDaily();
   renderStreak();
   renderStories();
