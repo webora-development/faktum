@@ -118,5 +118,1615 @@
         }
       }
     ]
+  },
+  "AL": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Albanisch steht ganz allein in seinem Zweig der indogermanischen Sprachen.",
+        "detail": "Britannica nennt es den einzigen heute noch gesprochenen Vertreter eines eigenen Zweigs. Gesprochen wird es von fünf bis sechs Millionen Menschen, vor allem in Albanien und den Nachbarländern.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/topic/Albanian-language",
+        "en": {
+          "fact": "Albanian stands completely alone in its branch of the Indo-European languages.",
+          "detail": "Britannica calls it the only surviving representative of its own branch. It is spoken by five to six million people, mainly in Albania and neighbouring countries."
+        }
+      },
+      {
+        "fact": "Der Ohridsee ist seit Millionen Jahren da und hat über 200 Arten, die es nirgends sonst gibt.",
+        "detail": "Die UNESCO schätzt, dass der See seit etwa zwei bis drei Millionen Jahren durchgehend besteht. Er liegt zwischen Albanien und Nordmazedonien und hat 17 endemische Fischarten, darunter zwei Forellenarten.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/99/",
+        "en": {
+          "fact": "Lake Ohrid has existed for millions of years and has over 200 species found nowhere else.",
+          "detail": "UNESCO estimates the lake has existed continuously for about two to three million years. It lies between Albania and North Macedonia and has 17 endemic fish species, including two kinds of trout."
+        }
+      },
+      {
+        "fact": "In Albanien liegt der erste Wildfluss-Nationalpark Europas.",
+        "detail": "Die Vjosa wurde am 15. März 2023 zum Nationalpark erklärt, Staudämme an dem frei fließenden Fluss sind damit tabu. Laut IUCN steht erstmals ein ganzes Flusssystem im Mittelpunkt eines Nationalparks.",
+        "source": "IUCN",
+        "url": "https://www.iucn.org/press-release/202303/vjosa-one-our-last-wild-rivers-becomes-europes-first-wild-river-national-park",
+        "en": {
+          "fact": "Albania is home to Europe's first wild river national park.",
+          "detail": "The Vjosa was declared a national park on 15 March 2023, which rules out dams on the free-flowing river. According to the IUCN, it is the first time a whole river system is the focus of a national park."
+        }
+      }
+    ]
+  },
+  "BR": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Brasilien ist nach einem Baum benannt.",
+        "detail": "Der Name geht auf das Brasilholz (Pau-Brasil) zurück, das einen leuchtend roten Farbstoff lieferte. Händler sprachen bald vom „Land des Brasilholzes“, daraus wurde Brasilien.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/topic/brazilwood",
+        "en": {
+          "fact": "Brazil is named after a tree.",
+          "detail": "The name goes back to brazilwood (pau-brasil), which yielded a bright red dye. Traders soon spoke of the \"land of brazilwood\", and that became Brazil."
+        }
+      },
+      {
+        "fact": "Brasília wurde auf dem Reißbrett entworfen und 1960 als neue Hauptstadt eingeweiht.",
+        "detail": "Lúcio Costa entwarf den Stadtplan, Oscar Niemeyer die Gebäude; den Wettbewerb gewannen sie 1956. Die UNESCO schreibt, der Grundriss werde oft mit einem Vogel im Flug verglichen.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/445/",
+        "en": {
+          "fact": "Brasília was designed on the drawing board and opened as the new capital in 1960.",
+          "detail": "Lúcio Costa drew up the city plan and Oscar Niemeyer designed the buildings; they won the competition in 1956. UNESCO writes that the layout is often compared to a bird in flight."
+        }
+      },
+      {
+        "fact": "Im Pantanal liegt eines der größten Süßwasser-Feuchtgebiete der Welt – mit Jaguaren.",
+        "detail": "Das UNESCO-Welterbe umfasst nur etwa 1,3 Prozent des Pantanal, der Rest ist überwiegend in Privatbesitz, meist Rinderfarmen. Im Schutzgebiet lebt laut UNESCO eine gesunde Jaguarpopulation.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/999/",
+        "en": {
+          "fact": "The Pantanal is one of the world's largest freshwater wetlands, and jaguars live there.",
+          "detail": "The UNESCO World Heritage site covers only about 1.3 percent of the Pantanal, and the rest is mostly privately owned, largely cattle ranches. According to UNESCO, a healthy jaguar population lives in the protected area."
+        }
+      }
+    ]
+  },
+  "CY": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Halloumi ist seit 2021 EU-geschützt und darf nur von der Insel Zypern kommen.",
+        "detail": "Die EU-Kommission hat den Namen im April 2021 als geschützte Ursprungsbezeichnung eingetragen. Das Herkunftsgebiet ist die ganze Insel, hergestellt wird er mit Schaf- und Ziegenmilch lokaler Rassen.",
+        "source": "EUR-Lex",
+        "url": "https://eur-lex.europa.eu/eli/reg_impl/2021/591/oj",
+        "en": {
+          "fact": "Halloumi has had EU protection since 2021 and may only come from the island of Cyprus.",
+          "detail": "The European Commission registered the name as a protected designation of origin in April 2021. The area of origin is the whole island, and it is made with sheep and goat milk from local breeds."
+        }
+      },
+      {
+        "fact": "In Choirokoitia lebten Menschen vor mehr als 8.000 Jahren in runden Häusern.",
+        "detail": "Die UNESCO nennt die Siedlung die wichtigste jungsteinzeitliche Fundstätte Zyperns, besiedelt ab dem siebten Jahrtausend vor Christus. Die Toten wurden unter den Böden der Häuser begraben.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/848/",
+        "en": {
+          "fact": "People lived in round houses at Choirokoitia more than 8,000 years ago.",
+          "detail": "UNESCO calls the settlement the most important Neolithic site in Cyprus, occupied from the seventh millennium BC. The dead were buried under the floors of the houses."
+        }
+      },
+      {
+        "fact": "Zypern hatte eine eigene Silbenschrift, mit der man Griechisch schrieb.",
+        "detail": "Die zyprische Silbenschrift mit 56 Zeichen wurde laut Britannica vor allem vom sechsten bis zum dritten Jahrhundert vor Christus benutzt. Jedes Zeichen steht für eine ganze Silbe.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/topic/Cypriot-syllabary",
+        "en": {
+          "fact": "Cyprus had its own syllabary, used to write Greek.",
+          "detail": "According to Britannica, the Cypriot syllabary with 56 signs was used mainly from the sixth to the third century BC. Each sign stands for a whole syllable."
+        }
+      }
+    ]
+  },
+  "GE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Georgien reift Wein in Tongefäßen, die im Boden vergraben sind.",
+        "detail": "Beim Qvevri-Verfahren gärt der Wein in eiförmigen Tonkrügen unter der Erde. Die UNESCO hat die Methode 2013 zum immateriellen Kulturerbe erklärt.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
+        "en": {
+          "fact": "In Georgia, wine matures in clay vessels buried in the ground.",
+          "detail": "In the qvevri method, the wine ferments in egg-shaped clay jars underground. UNESCO added the method to its intangible cultural heritage list in 2013."
+        }
+      },
+      {
+        "fact": "Georgien hat drei Schriftsysteme, die nacheinander auseinander hervorgingen.",
+        "detail": "Mrgvlovani, Nuskhuri und Mkhedruli gelten zusammen als lebendiges Kulturerbe, die UNESCO nahm sie 2016 auf. Mkhedruli ist heute die Standardschrift, die beiden älteren pflegt vor allem die Kirche.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/living-culture-of-three-georgian-alphabets-knowledge-skills-and-practice-01205",
+        "en": {
+          "fact": "Georgia has three writing systems that developed out of one another.",
+          "detail": "Mrgvlovani, Nuskhuri and Mkhedruli are together recognised as living cultural heritage, and UNESCO listed them in 2016. Mkhedruli is the standard script today, and the two older ones are kept up mainly by the church."
+        }
+      },
+      {
+        "fact": "Georgischer Mehrstimmengesang gehörte zu den ersten Meisterwerken des UNESCO-Kulturerbes.",
+        "detail": "Die UNESCO zeichnete ihn 2001 als „Meisterwerk des mündlichen und immateriellen Erbes der Menschheit“ aus. Es gibt drei Stilrichtungen, die komplexe Mehrstimmigkeit ist besonders in Swanetien verbreitet.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/georgian-polyphonic-song-00008",
+        "en": {
+          "fact": "Georgian polyphonic singing was among the first masterpieces of UNESCO's cultural heritage.",
+          "detail": "In 2001 UNESCO named it a \"Masterpiece of the Oral and Intangible Heritage of Humanity\". There are three styles, and the complex polyphony is especially common in Svaneti."
+        }
+      }
+    ]
+  },
+  "JO": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Petra lag mitten in der Wüste und hatte trotzdem ein ausgeklügeltes Wassersystem.",
+        "detail": "Die Nabatäer bauten Kanäle, Zisternen, Staudämme und Rohrleitungen, um Regen zu sammeln und Sturzfluten umzuleiten. Eine Leitung brachte Wasser von der Quelle Ain Mousa heran.",
+        "source": "ASCE",
+        "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/petra",
+        "en": {
+          "fact": "Petra lay in the middle of the desert and still had a sophisticated water system.",
+          "detail": "The Nabataeans built channels, cisterns, dams and pipelines to collect rain and divert flash floods. One pipeline carried water in from the Ain Mousa spring."
+        }
+      },
+      {
+        "fact": "Im Wadi Rum gibt es rund 25.000 Felsbilder und 20.000 Inschriften.",
+        "detail": "Sie stammen von Hirtenvölkern, die Inschriften sind in mehreren Schriften verfasst, etwa thamudisch und nabatäisch. Die UNESCO sieht darin Belege für eine Besiedlung über mindestens 12.000 Jahre.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/1377",
+        "en": {
+          "fact": "Wadi Rum holds around 25,000 rock carvings and 20,000 inscriptions.",
+          "detail": "They come from pastoral peoples, and the inscriptions are written in several scripts, such as Thamudic and Nabataean. UNESCO sees them as evidence of habitation over at least 12,000 years."
+        }
+      },
+      {
+        "fact": "Das Tote Meer liegt am tiefsten Landpunkt der Erde.",
+        "detail": "Sein Ufer liegt mehr als 400 Meter unter dem Meeresspiegel, und der Wasserspiegel sinkt weiter. Wegen des hohen Salzgehalts trägt das Wasser Badende fast mühelos.",
+        "source": "NOAA",
+        "url": "https://www.noaa.gov/jetstream/dead-max",
+        "en": {
+          "fact": "The Dead Sea lies at the lowest point on land on Earth.",
+          "detail": "Its shore is more than 400 metres below sea level, and the water level keeps dropping. Because of the high salt content, the water carries swimmers almost effortlessly."
+        }
+      }
+    ]
+  },
+  "MT": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Maltesisch ist die einzige semitische Sprache der EU und wird mit lateinischen Buchstaben geschrieben.",
+        "detail": "Es entstand aus einer Mischung von nordafrikanischem Arabisch und einem sizilianischen Dialekt des Italienischen. Malta hat zwei Amtssprachen: Maltesisch und Englisch.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/question/What-languages-are-spoken-in-Malta",
+        "en": {
+          "fact": "Maltese is the only Semitic language in the EU and is written in Latin letters.",
+          "detail": "It arose from a blend of North African Arabic and a Sicilian dialect of Italian. Malta has two official languages: Maltese and English."
+        }
+      },
+      {
+        "fact": "Maltas Tempel gehören zu den frühesten freistehenden Steinbauten der Welt.",
+        "detail": "Ġgantija, Ħaġar Qim, Mnajdra, Skorba, Ta' Ħaġrat und Tarxien entstanden im vierten und dritten Jahrtausend vor Christus. Die UNESCO zählt sie zu den frühesten freistehenden Steingebäuden überhaupt.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/132",
+        "en": {
+          "fact": "Malta's temples are among the earliest free-standing stone buildings in the world.",
+          "detail": "Ġgantija, Ħaġar Qim, Mnajdra, Skorba, Ta' Ħaġrat and Tarxien were built in the fourth and third millennia BC. UNESCO ranks them among the earliest free-standing stone buildings anywhere."
+        }
+      },
+      {
+        "fact": "Auf Malta liegt ein steinzeitlicher Friedhof, der in drei Ebenen in den Fels gehauen wurde.",
+        "detail": "Im Hypogäum von Ħal Saflieni wurden einst die Überreste von rund 7.000 Menschen bestattet. Wegen des empfindlichen Klimas dürfen nur wenige Besucher gleichzeitig hinein.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/130",
+        "en": {
+          "fact": "Malta has a Stone Age cemetery carved into the rock on three levels.",
+          "detail": "The remains of about 7,000 people were once buried in the Ħal Saflieni Hypogeum. Because of its sensitive climate, only a few visitors may enter at a time."
+        }
+      }
+    ]
+  },
+  "NG": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Nok-Kultur schuf in Nigeria schon vor über 2.000 Jahren Figuren aus Terrakotta.",
+        "detail": "Britannica datiert die Nok-Kultur auf etwa 500 vor Christus bis 200 nach Christus. Das Metropolitan Museum nennt einen Terrakottakopf als Beleg für die älteste bekannte figürliche Skulptur südlich der Sahara.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/topic/Nok-culture",
+        "en": {
+          "fact": "The Nok culture made terracotta figures in Nigeria more than 2,000 years ago.",
+          "detail": "Britannica dates the Nok culture to about 500 BC to AD 200. The Metropolitan Museum cites a terracotta head as evidence of the oldest known figurative sculpture south of the Sahara."
+        }
+      },
+      {
+        "fact": "Bei Osogbo steht ein heiliger Wald der Yoruba, der Weltkulturerbe ist.",
+        "detail": "Der Hain gilt als Wohnsitz der Fruchtbarkeitsgöttin Osun und als einer der letzten Reste ursprünglichen Hochwalds im Süden Nigerias. Die UNESCO nahm ihn 2005 auf.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/1118",
+        "en": {
+          "fact": "Near Osogbo stands a sacred Yoruba forest that is a World Heritage site.",
+          "detail": "The grove is regarded as the home of the fertility goddess Osun and as one of the last remnants of primary high forest in southern Nigeria. UNESCO listed it in 2005."
+        }
+      },
+      {
+        "fact": "In Nigeria leben mehr als 250 Volksgruppen, darunter Hausa, Yoruba und Igbo.",
+        "detail": "Trotz dieser Vielfalt ist Englisch die Amtssprache. Am weitesten verbreitet ist Hausa.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/place/Nigeria/Languages",
+        "en": {
+          "fact": "More than 250 ethnic groups live in Nigeria, including the Hausa, Yoruba and Igbo.",
+          "detail": "Despite this diversity, English is the official language. The most widely spoken language is Hausa."
+        }
+      }
+    ]
+  },
+  "VC": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Nationalvogel von Saint Vincent ist ein Papagei, den es nur auf dieser Insel gibt.",
+        "detail": "Der Saint-Vincent-Amazone lebt im Bergregenwald im Inselinneren. Seine Farben, darunter Gelb, Blau und Grün, passen zur Nationalflagge.",
+        "source": "BirdsCaribbean",
+        "url": "https://www.birdscaribbean.org/wp-content/uploads/2020/05/St.-Vincent-Parrot.pdf",
+        "en": {
+          "fact": "The national bird of Saint Vincent is a parrot found only on that island.",
+          "detail": "The Saint Vincent amazon lives in the mountain rainforest in the island's interior. Its colours, including yellow, blue and green, match the national flag."
+        }
+      },
+      {
+        "fact": "Der Vulkan La Soufrière auf Saint Vincent brach im April 2021 aus, nach vielen Jahren Ruhe.",
+        "detail": "Am 9. April 2021 stieg eine Aschewolke etwa zehn Kilometer hoch. Der Ausbruch davor lag im Jahr 1979.",
+        "source": "Searchlight",
+        "url": "https://www.searchlight.vc/news/2022/01/21/volcanic-eruptions-cause-over-200-million-in-losses-to-agricultural-sector",
+        "en": {
+          "fact": "The La Soufrière volcano on Saint Vincent erupted in April 2021 after many quiet years.",
+          "detail": "On 9 April 2021, an ash plume rose about ten kilometres high. The eruption before that was in 1979."
+        }
+      },
+      {
+        "fact": "Saint Vincent ist eines der wenigen Länder, die Arrowroot-Stärke herstellen.",
+        "detail": "Die Stärke wird aus der Knolle der Pfeilwurz gewonnen. Beim Vulkanausbruch 2021 stürzte das Dach der einzigen Stärkefabrik unter der Asche ein.",
+        "source": "Regierung von Saint Vincent",
+        "url": "https://www.gov.vc/index.php/media-center/2664-arrowroot-farmers-reap-support",
+        "en": {
+          "fact": "Saint Vincent is one of the few countries that produce arrowroot starch.",
+          "detail": "The starch is extracted from the root of the arrowroot plant. In the 2021 volcanic eruption, the roof of the only starch factory collapsed under the ash."
+        }
+      }
+    ]
+  },
+  "SE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Das Kriegsschiff Vasa sank 1628 auf der Jungfernfahrt und wurde 333 Jahre später gehoben.",
+        "detail": "Das Wrack wurde 1961 geborgen und steht heute im Vasamuseum in Stockholm. Das Museum nennt es das einzige fast vollständig erhaltene Schiff aus dieser Zeit.",
+        "source": "Vasamuseet",
+        "url": "https://www.vasamuseet.se/en",
+        "en": {
+          "fact": "The warship Vasa sank on its maiden voyage in 1628 and was raised 333 years later.",
+          "detail": "The wreck was salvaged in 1961 and now stands in the Vasa Museum in Stockholm. The museum calls it the only almost completely preserved ship from that era."
+        }
+      },
+      {
+        "fact": "In Schweden darfst du fast überall in der Natur wandern und sogar dein Zelt aufstellen.",
+        "detail": "Das Jedermannsrecht, auf Schwedisch „allemansrätten“, erlaubt zum Beispiel Zelten im Wald und das Pflücken von Beeren. Es beruht auf gemeinsamer Verantwortung: Natur, Tiere und Grundeigentümer sollen respektiert werden.",
+        "source": "Naturvårdsverket",
+        "url": "https://www.naturvardsverket.se/en/topics/the-right-of-public-access/",
+        "en": {
+          "fact": "In Sweden you can hike almost anywhere in nature and even pitch your tent.",
+          "detail": "The right of public access, called \"allemansrätten\" in Swedish, allows things like camping in the forest and picking berries. It is built on shared responsibility: nature, wildlife and landowners should be respected."
+        }
+      },
+      {
+        "fact": "Die Nobelpreise gehen auf das Testament des Schweden Alfred Nobel von 1895 zurück.",
+        "detail": "Sein Vermögen stammte aus der Erfindung des Dynamits. Verliehen werden die Preise seit 1901.",
+        "source": "Nobelprize.org",
+        "url": "https://www.nobelprize.org/alfred-nobel/alfred-nobels-will/",
+        "en": {
+          "fact": "The Nobel Prizes trace back to the 1895 will of the Swede Alfred Nobel.",
+          "detail": "His fortune came from the invention of dynamite. The prizes have been awarded since 1901."
+        }
+      }
+    ]
+  },
+  "UZ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Aralsee war einst der viertgrößte See der Welt und ist heute großteils verschwunden.",
+        "detail": "Seit den 1960er Jahren wurde Wasser von Amudarja und Syrdarja für Baumwollfelder umgeleitet. Der östliche Teil des südlichen Aralsees verschwand 2014 vollständig.",
+        "source": "NASA",
+        "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea",
+        "en": {
+          "fact": "The Aral Sea was once the fourth-largest lake in the world and has largely disappeared.",
+          "detail": "Since the 1960s, water from the Amu Darya and Syr Darya was diverted to irrigate cotton fields. The eastern part of the South Aral Sea disappeared completely in 2014."
+        }
+      },
+      {
+        "fact": "Usbekistan ist doppelt eingeschlossen: Auch alle Nachbarländer haben keinen Meerzugang.",
+        "detail": "Es ist eines von nur zwei Ländern der Welt, bei denen das so ist, das andere ist Liechtenstein. Wer von dort das Meer erreichen will, muss mindestens zwei Grenzen überqueren.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/place/Uzbekistan",
+        "en": {
+          "fact": "Uzbekistan is doubly landlocked: all of its neighbours are landlocked too.",
+          "detail": "It is one of only two countries in the world where this is the case, the other being Liechtenstein. To reach the sea from there, you have to cross at least two borders."
+        }
+      },
+      {
+        "fact": "Ulugh Beg ließ im 15. Jahrhundert in Samarkand ein Observatorium bauen.",
+        "detail": "Er war Herrscher und Astronom zugleich. Sein Sternkatalog gehört zu den wichtigsten aus der Zeit vor dem Fernrohr.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/biography/Ulugh-Beg",
+        "en": {
+          "fact": "In the 15th century, Ulugh Beg had an observatory built in Samarkand.",
+          "detail": "He was a ruler and an astronomer at once. His star catalogue is among the most important from the time before the telescope."
+        }
+      }
+    ]
+  },
+  "DZ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Algeriens Sahara-Felsen zeigen Nilpferde – dort, wo heute Wüste ist.",
+        "detail": "Im Tassili n'Ajjer halten mehr als 15.000 Zeichnungen und Gravuren fest, wie sich Klima und Tierwelt am Rand der Sahara veränderten. Dargestellt sind auch Wassertiere wie das Nilpferd.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/988",
+        "en": {
+          "fact": "Rock walls in Algeria's Sahara show hippos, in a place that is desert today.",
+          "detail": "In Tassili n'Ajjer, more than 15,000 drawings and engravings record how climate and wildlife changed on the edge of the Sahara. They also depict water-dependent animals such as the hippopotamus."
+        }
+      },
+      {
+        "fact": "Vier Länder haben Couscous gemeinsam zum UNESCO-Kulturerbe gemacht.",
+        "detail": "Algerien, Mauretanien, Marokko und Tunesien reichten 2020 gemeinsam den Antrag ein. Couscous wird aus Grieß von Hand geformt und gedämpft.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/knowledge-skills-and-practices-pertaining-to-the-production-and-consumption-of-couscous-01602",
+        "en": {
+          "fact": "Four countries jointly made couscous a UNESCO cultural heritage.",
+          "detail": "Algeria, Mauritania, Morocco and Tunisia submitted the joint nomination in 2020. Couscous is shaped by hand from semolina and then steamed."
+        }
+      }
+    ]
+  },
+  "CZ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Das Wort „Roboter“ stammt aus Tschechien – und ein Maler hat es erfunden.",
+        "detail": "Josef Čapek prägte das Wort aus dem tschechischen „robota“, was Zwangsarbeit bedeutet. Sein Bruder Karel machte es mit dem Theaterstück „R.U.R.“ bekannt.",
+        "source": "Linda Hall Library",
+        "url": "https://www.lindahall.org/karel-capek-2/",
+        "en": {
+          "fact": "The word \"robot\" comes from Czechia, and a painter invented it.",
+          "detail": "Josef Čapek coined the word from the Czech \"robota\", meaning forced labour. His brother Karel made it famous through the play \"R.U.R.\"."
+        }
+      },
+      {
+        "fact": "Die weiche Kontaktlinse entstand mit einer Bastelmaschine aus einem Kinder-Baukasten.",
+        "detail": "Der Tscheche Otto Wichterle baute die Maschine aus Spielzeug-Baukasten und Fahrrad-Dynamo. Damit fertigte er zu Weihnachten 1961 die ersten Linsen aus Hydrogel.",
+        "source": "Radio Prag",
+        "url": "https://english.radio.cz/node/8711020",
+        "en": {
+          "fact": "The soft contact lens was made with a homemade machine built from a children's construction set.",
+          "detail": "The Czech chemist Otto Wichterle built the machine from a toy construction set and a bicycle dynamo. With it he produced the first hydrogel lenses at Christmas 1961."
+        }
+      },
+      {
+        "fact": "Das erste Bier nach Pilsner Art wurde 1842 in Pilsen gebraut.",
+        "detail": "Am 5. Oktober 1842 braute dort der bayerische Braumeister Josef Groll das goldene Bier. Pilsen liegt in Böhmen, im Westen des heutigen Tschechiens.",
+        "source": "Czech Tourism",
+        "url": "https://www.visitczechia.com/en-us/news/2017/09/n-czech-beer-journey",
+        "en": {
+          "fact": "The first Pilsner-style beer was brewed in Plzeň in 1842.",
+          "detail": "On 5 October 1842, the Bavarian brewer Josef Groll brewed the golden beer there. Plzeň lies in Bohemia, in the west of present-day Czechia."
+        }
+      }
+    ]
+  },
+  "DE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Im Bayerischen Reinheitsgebot von 1516 kam Hefe gar nicht vor.",
+        "detail": "Erlaubt waren nur Gerste, Hopfen und Wasser. Hefe wurde erst 1906 als Zutat aufgenommen.",
+        "source": "Library of Congress",
+        "url": "https://blogs.loc.gov/law/2016/04/500-year-anniversary-of-the-bavarian-beer-purity-law-of-1516-reinheitsgebot/",
+        "en": {
+          "fact": "Yeast does not appear anywhere in Bavaria's 1516 beer purity law.",
+          "detail": "Only barley, hops and water were allowed. Yeast was added as an ingredient only in 1906."
+        }
+      },
+      {
+        "fact": "Von Gutenbergs Bibel entstanden um 1455 in Mainz etwa 180 Exemplare.",
+        "detail": "Davon wurden 145 auf Papier und 35 auf Pergament gedruckt. Die Library of Congress nennt sie das erste Buch Westeuropas aus beweglichen Metalllettern; in Korea gab es sie schon fast ein Jahrhundert früher.",
+        "source": "Library of Congress",
+        "url": "https://www.loc.gov/exhibits/bibles/interactives/gutenberg/index.html",
+        "en": {
+          "fact": "Around 1455, about 180 copies of Gutenberg's Bible were printed in Mainz.",
+          "detail": "Of these, 145 were printed on paper and 35 on vellum. The Library of Congress calls it the first book in Western Europe printed with movable metal type; Korea used such type almost a century earlier."
+        }
+      },
+      {
+        "fact": "In der Grube Messel blieben Fossilien samt Mageninhalt und teils sogar Farbresten erhalten.",
+        "detail": "Die UNESCO-Fundstelle in Hessen bewahrt ganze Skelette mit Weichteilen und Darminhalt aus dem Mitteleozän. Bei manchen Fossilien blieben sogar Pigmente und Strukturfarben erhalten.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1064",
+        "en": {
+          "fact": "In the Messel Pit, fossils survived with stomach contents and sometimes even traces of colour.",
+          "detail": "The UNESCO site in Hesse preserves whole skeletons with soft parts and gut contents from the Middle Eocene. Some fossils even retain pigments and structural colours."
+        }
+      }
+    ]
+  },
+  "AO": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Angolas Nationaltier galt jahrzehntelang als ausgestorben.",
+        "detail": "Die Riesen-Rappenantilope lebt nur in Angola und gilt als Nationaltier des Landes. Man hielt sie nach dem langen Bürgerkrieg für ausgerottet, bis sie 2004 wiederentdeckt wurde.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/news/2015/05/150521-angola-giant-sable-antelope-operation-noahs-ark-south-africa/",
+        "en": {
+          "fact": "Angola's national animal was thought extinct for decades.",
+          "detail": "The giant sable antelope lives only in Angola and is regarded as the country's national animal. It was believed wiped out during the long civil war until it was rediscovered in 2004."
+        }
+      }
+    ]
+  },
+  "BF": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Burkina Faso hat eine über 1.000 Jahre alte Goldhandels-Festung.",
+        "detail": "Die Ruinen von Loropéni sind mindestens 1.000 Jahre alt und gehören zu den Steinfestungen des Goldhandels durch die Sahara. 2009 wurden sie das erste Welterbe des Landes.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/fr/actualites/528/",
+        "en": {
+          "fact": "Burkina Faso has a fortress of the gold trade that is over 1,000 years old.",
+          "detail": "The ruins of Loropéni are at least 1,000 years old and belong to the stone fortresses of the trans-Saharan gold trade. In 2009 they became the country's first World Heritage site."
+        }
+      }
+    ]
+  },
+  "DK": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Lego heißt auf Dänisch „spiel gut“.",
+        "detail": "Der Name ist eine Abkürzung der dänischen Wörter „leg godt“. Gegründet wurde das Unternehmen 1932 von Ole Kirk Kristiansen.",
+        "source": "LEGO Group",
+        "url": "https://www.lego.com/en-us/aboutus/lego-history",
+        "en": {
+          "fact": "\"Lego\" means \"play well\" in Danish.",
+          "detail": "The name is an abbreviation of the Danish words \"leg godt\". The company was founded in 1932 by Ole Kirk Kristiansen."
+        }
+      },
+      {
+        "fact": "Ein Runenstein in Jelling heißt „Dänemarks Geburtsurkunde“.",
+        "detail": "Auf dem Stein steht der Name Dänemark, und er zeigt das älteste Christusbild Skandinaviens. König Harald ließ eingravieren, dass er ganz Dänemark gewann und die Dänen christlich machte.",
+        "source": "Nationalmuseum Dänemark",
+        "url": "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/the-monuments-at-jelling/the-jelling-stone/",
+        "en": {
+          "fact": "A rune stone in Jelling is called \"Denmark's birth certificate\".",
+          "detail": "The stone names Denmark and shows the oldest image of Christ in Scandinavia. King Harald had it inscribed that he won all of Denmark and made the Danes Christian."
+        }
+      },
+      {
+        "fact": "Bluetooth ist nach einem dänischen Wikingerkönig benannt.",
+        "detail": "Der Intel-Ingenieur Jim Kardach las in den 1990er Jahren über König Harald Blauzahn und wählte seinen Namen als Codenamen. Das Logo kombiniert zwei Runen, die zu seinen Initialen passen.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/premium/article/bluetooth-technology-viking-king-harald",
+        "en": {
+          "fact": "Bluetooth is named after a Danish Viking king.",
+          "detail": "In the 1990s, Intel engineer Jim Kardach read about King Harald Bluetooth and chose his name as a code name. The logo combines two runes that match the king's initials."
+        }
+      }
+    ]
+  },
+  "TJ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Tadschikistan liegt der längste Gletscher außerhalb der Polargebiete.",
+        "detail": "Der Fedtschenko-Gletscher im Pamir ist etwa 77 Kilometer lang. Damit ist er der längste Gletscher der Erde außerhalb der Polarregionen.",
+        "source": "NASA",
+        "url": "https://science.nasa.gov/earth/earth-observatory/fedchenko-glacier-78967/",
+        "en": {
+          "fact": "Tajikistan is home to the longest glacier outside the polar regions.",
+          "detail": "The Fedchenko Glacier in the Pamirs is about 77 kilometers long. That makes it the longest glacier on Earth outside the polar regions."
+        }
+      }
+    ]
+  },
+  "AG": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Auf Barbuda lebt die größte Fregattvogel-Kolonie der Karibik.",
+        "detail": "Eine Zählung von 2008 ergab 1.743 Nester und mehr als 5.000 Vögel der Prachtfregattvögel. Die Kolonie brütet in der Codrington-Lagune.",
+        "source": "Journal of Caribbean Ornithology",
+        "url": "https://jco.birdscaribbean.org/index.php/jco/article/view/160",
+        "en": {
+          "fact": "Barbuda is home to the largest frigatebird colony in the Caribbean.",
+          "detail": "A 2008 census counted 1,743 nests and more than 5,000 magnificent frigatebirds. The colony breeds in Codrington Lagoon."
+        }
+      }
+    ]
+  },
+  "BI": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Burundis Königstrommeln gehören zum UNESCO-Kulturerbe der Menschheit.",
+        "detail": "Beim Ritualtanz stehen mindestens ein Dutzend Trommeln in einer ungeraden Zahl im Halbkreis um eine zentrale Trommel. Die UNESCO hat die Tradition 2014 aufgenommen.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/ritual-dance-of-the-royal-drum-in-burundi-00989",
+        "en": {
+          "fact": "Burundi's royal drums are part of UNESCO's intangible cultural heritage.",
+          "detail": "In the ritual dance, at least a dozen drums, always in an odd number, stand in a semicircle around a central drum. UNESCO inscribed the tradition in 2014."
+        }
+      },
+      {
+        "fact": "Burundi liegt am Tanganjikasee, dem tiefsten See Afrikas.",
+        "detail": "Er ist bis zu 1.470 Meter tief und der zweittiefste See der Welt. Auf Burundi entfallen etwa neun Prozent der Uferlinie.",
+        "source": "FAO",
+        "url": "https://www.fao.org/fishery/static/LTR/GEN.HTM",
+        "en": {
+          "fact": "Burundi lies on Lake Tanganyika, the deepest lake in Africa.",
+          "detail": "It is up to 1,470 meters deep and the second deepest lake in the world. Burundi has about nine percent of its shoreline."
+        }
+      }
+    ]
+  },
+  "DJ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Im Winter sammeln sich vor Dschibuti junge Walhaie zum Fressen.",
+        "detail": "Im Golf von Tadjoura finden sie von Oktober bis Februar dichte Zooplanktonwolken. Die Tiere dort sind meist Männchen und im Schnitt etwa 3,7 Meter lang.",
+        "source": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8093710",
+        "en": {
+          "fact": "Every winter, young whale sharks gather off Djibouti to feed.",
+          "detail": "In the Gulf of Tadjoura they find dense zooplankton patches from October to February. The sharks there are mostly male and about 3.7 meters long on average."
+        }
+      }
+    ]
+  },
+  "KW": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Beduinenfrauen in Kuwait weben Al Sadu am Bodenwebstuhl, jetzt UNESCO-Kulturerbe.",
+        "detail": "Die Muster sind geometrisch, rhythmisch wiederholt und spiegeln die Wüste wider. Kuwait und Saudi-Arabien haben die Tradition gemeinsam eingereicht.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/traditional-weaving-of-al-sadu-02158",
+        "en": {
+          "fact": "Bedouin women in Kuwait weave Al Sadu on ground looms, now UNESCO heritage.",
+          "detail": "The patterns are geometric, rhythmically repeated and reflect the desert. Kuwait and Saudi Arabia nominated the tradition together."
+        }
+      }
+    ]
+  },
+  "AM": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In einer Höhle in Armenien lag ein 5.500 Jahre alter Lederschuh.",
+        "detail": "Der Schuh aus der Höhle Areni-1 wurde aus einem Stück Kuhleder gefertigt und mit Gras ausgestopft. Schichten aus Schafmist versiegelten ihn, deshalb blieb er so gut erhalten.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/culture/article/100609-worlds-oldest-leather-shoe-armenia-science",
+        "en": {
+          "fact": "A 5,500-year-old leather shoe was found in a cave in Armenia.",
+          "detail": "The shoe from the Areni-1 cave was made from a single piece of cowhide and stuffed with grass. Layers of sheep dung sealed it, which is why it survived so well."
+        }
+      },
+      {
+        "fact": "Armenisches Lavash-Brot wird an die Innenwand eines Tonofens geklatscht.",
+        "detail": "Der hauchdünn ausgerollte Teig haftet an der heißen Ofenwand und ist nach etwa 30 Sekunden bis einer Minute gar. Die UNESCO hat die Brotkultur 2014 ins immaterielle Kulturerbe aufgenommen.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
+        "en": {
+          "fact": "Armenian lavash bread is slapped onto the inner wall of a clay oven.",
+          "detail": "The thinly rolled dough sticks to the hot oven wall and is done after about 30 seconds to a minute. UNESCO added the bread tradition to its intangible cultural heritage list in 2014."
+        }
+      },
+      {
+        "fact": "Das armenische Alphabet geht nach der Überlieferung auf einen einzigen Gelehrten zurück.",
+        "detail": "Nach der Überlieferung entwickelte Mesrop Maschtoz die Schrift im Jahr 405 mit anfangs 36 Zeichen. Später kamen zwei Buchstaben dazu, heute sind es 38.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/topic/Armenian-alphabet",
+        "en": {
+          "fact": "According to tradition, the Armenian alphabet goes back to a single scholar.",
+          "detail": "According to tradition, Mesrop Mashtots developed the script in the year 405 with 36 signs at first. Two letters were added later, so it now has 38."
+        }
+      }
+    ]
+  },
+  "DO": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der Merengue hat in der Dominikanischen Republik einen eigenen Nationalfeiertag.",
+        "detail": "Seit 2005 ist der 26. November per Präsidialdekret der Nationale Merengue-Tag. 2016 nahm die UNESCO Musik und Tanz des Merengue ins immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/rl/music-and-dance-of-the-merengue-in-the-dominican-republic-01162",
+        "en": {
+          "fact": "Merengue has its own national day in the Dominican Republic.",
+          "detail": "Since 2005, a presidential decree has made 26 November National Merengue Day. In 2016, UNESCO added the music and dance of merengue to its intangible cultural heritage list."
+        }
+      },
+      {
+        "fact": "In dominikanischem Bernstein stecken Insekten, die rund 20 Millionen Jahre alt sind.",
+        "detail": "Der Bernstein enthält Ameisen, Fliegen, Wespen, Spinnen und sogar ein Säugetierhaar. Ein Fund war eine Zwerg-Heuschrecke mit verkümmerten Flügeln.",
+        "source": "University of Illinois",
+        "url": "https://news.illinois.edu/decades-old-amber-collection-offers-new-views-of-an-ancient-world/",
+        "en": {
+          "fact": "Dominican amber holds insects that are around 20 million years old.",
+          "detail": "The amber contains ants, flies, wasps, spiders and even a mammal hair. One find was a pygmy locust with vestigial wings."
+        }
+      },
+      {
+        "fact": "In Santo Domingo stehen die ersten Kathedrale und die erste Universität Amerikas.",
+        "detail": "Die Altstadt wurde im Jahr 1498 gegründet und steht seit 1990 auf der UNESCO-Welterbeliste. Auch das erste Krankenhaus der Neuen Welt entstand dort.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/526/",
+        "en": {
+          "fact": "Santo Domingo has the first cathedral and the first university in the Americas.",
+          "detail": "The old town was founded in 1498 and has been on the UNESCO World Heritage List since 1990. The first hospital of the New World was also built there."
+        }
+      }
+    ]
+  },
+  "AU": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Wombats machen würfelförmigen Kot.",
+        "detail": "Im letzten Abschnitt des Darms trocknet der Kot aus, und unterschiedlich elastische Darmwände drücken ihn zu Würfeln. Sie sind knapp 2,5 Zentimeter groß.",
+        "source": "Popular Science",
+        "url": "https://www.popsci.com/wombat-cubic-poop/",
+        "en": {
+          "fact": "Wombats poop in cubes.",
+          "detail": "In the last stretch of the intestine the feces dry out, and walls of varying elasticity press them into cubes. They are just under an inch across."
+        }
+      }
+    ]
+  },
+  "EC": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Ein Strohhut aus Ecuador kann bis zu acht Monate Handarbeit brauchen.",
+        "detail": "Die Fasern stammen von einer Palme der Küste Ecuadors und werden gekocht und mit Schwefel gebleicht. Je nach Feinheit dauert das Flechten von einem Tag bis zu acht Monaten.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/toquilla-straw-hat-00729",
+        "en": {
+          "fact": "A straw hat from Ecuador can take up to eight months of handwork.",
+          "detail": "The fibres come from a palm of Ecuador's coast and are boiled and bleached with sulfur. Depending on the fineness, weaving takes from one day to eight months."
+        }
+      }
+    ]
+  },
+  "LV": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Seit 1873 singen die Letten bei einem riesigen Sängerfest.",
+        "detail": "Das erste Fest in Riga hatte 1873 rund 1.000 Sängerinnen und Sänger. Beim Fest 2023 waren es etwa 40.000 Teilnehmende.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/fr/activites/xxvii-nationwide-song-and-xvii-dance-festival-00309",
+        "en": {
+          "fact": "Since 1873, Latvians have sung together at a huge song festival.",
+          "detail": "The first festival in Riga in 1873 had about 1,000 singers. The 2023 festival drew around 40,000 participants."
+        }
+      }
+    ]
+  },
+  "SC": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Auf den Seychellen wächst der größte Samen im ganzen Pflanzenreich.",
+        "detail": "Es ist die Coco de Mer, eine Palme im Naturschutzgebiet Vallée de Mai auf der Insel Praslin. Man hielt sie früher für ein Gewächs vom Meeresgrund.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1001",
+        "en": {
+          "fact": "The Seychelles grow the largest seed in the entire plant kingdom.",
+          "detail": "It is the coco de mer, a palm in the Vallée de Mai nature reserve on the island of Praslin. It was once believed to grow on the sea floor."
+        }
+      },
+      {
+        "fact": "Auf dem Aldabra-Atoll leben nach UNESCO-Angaben die meisten Riesenschildkröten der Welt.",
+        "detail": "Aldabra gehört zu den Seychellen und ist seit 1982 Welterbe. Riesenschildkröten gibt es nur dort und auf den Galápagosinseln.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/993",
+        "en": {
+          "fact": "According to UNESCO, Aldabra Atoll is home to the world's largest giant tortoise population.",
+          "detail": "Aldabra belongs to the Seychelles and has been a World Heritage site since 1982. Giant tortoises survive only there and in the Galápagos."
+        }
+      }
+    ]
+  },
+  "VA": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Schweizergarde kam 1506 mit 150 Mann nach Rom, bestellt waren 200.",
+        "detail": "Papst Julius II. bewunderte Schweizer Soldaten und wollte sie als Leibwache. Am 21. Januar 1506 trafen die ersten ein, gegründet wird die Garde am 22. Januar gefeiert.",
+        "source": "Vatican News",
+        "url": "https://vaticannews.va/en/vatican-city/news/2021-01/515-years-foundation-vatican-swiss-guards.html",
+        "en": {
+          "fact": "The Swiss Guard reached Rome in 1506 with 150 men, though 200 were requested.",
+          "detail": "Pope Julius II admired Swiss soldiers and wanted them as bodyguards. The first arrived on 21 January 1506, and the Guard's founding is marked on 22 January."
+        }
+      }
+    ]
+  },
+  "AZ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Rund ums Kaspische Meer brodeln fast 400 Schlammvulkane.",
+        "detail": "Aserbaidschan und die Region am Kaspischen Meer haben laut Guinness World Records fast 400 Schlammvulkane. Das ist etwa die Hälfte aller weltweit bekannten.",
+        "source": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/largest-mud-volcano",
+        "en": {
+          "fact": "Almost 400 mud volcanoes bubble around the Caspian Sea.",
+          "detail": "According to Guinness World Records, Azerbaijan and the Caspian Sea region have nearly 400 mud volcanoes. That is around half of the world's total."
+        }
+      },
+      {
+        "fact": "In Gobustan zeigen Felsbilder rund 40.000 Jahre Menschheitsgeschichte.",
+        "detail": "Das UNESCO-Welterbe bei Baku hat mehr als 6.000 Felsgravuren, darunter Stiere, Pferde und Hirsche. Ein „Klingstein“ dort tönt hell, wenn man ihn anschlägt.",
+        "source": "UNESCO (Google Arts & Culture)",
+        "url": "https://artsandculture.google.com/story/FgUx8g_n_SMsiQ",
+        "en": {
+          "fact": "In Gobustan, rock art covers some 40,000 years of human history.",
+          "detail": "The UNESCO World Heritage site near Baku has more than 6,000 rock engravings, including bulls, horses and deer. A \"musical stone\" there rings clearly when struck."
+        }
+      }
+    ]
+  },
+  "TD": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Mitten in der Sahara im Tschad leben Krokodile.",
+        "detail": "In der Guelta d'Archei im Ennedi-Massiv hält sich das ganze Jahr Wasser. Dort überlebt eine winzige Restgruppe von geschätzt etwa 10 Krokodilen.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1188",
+        "en": {
+          "fact": "Crocodiles live in the middle of the Sahara in Chad.",
+          "detail": "The Guelta d'Archei in the Ennedi Massif holds water year-round. A tiny relict group of an estimated 10 or so crocodiles survives there."
+        }
+      },
+      {
+        "fact": "Im Tschad liegen 18 Seen in einer Wüste mit unter 2 Millimetern Regen.",
+        "detail": "Die Seen von Ounianga werden von uraltem Grundwasser gespeist, das nicht mehr nachgefüllt wird. Manche sind extrem salzig, in anderen leben sogar Fische.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1168",
+        "en": {
+          "fact": "Chad has 18 lakes in a desert with under 2 millimetres of rain.",
+          "detail": "The Lakes of Ounianga are fed by ancient groundwater that is no longer replenished. Some are extremely salty, while others even support fish."
+        }
+      },
+      {
+        "fact": "Im Ennedi-Massiv hängen tausende Felsbilder in der Wüste.",
+        "detail": "Das Gebirge gehört zu den größten Felskunst-Sammlungen der Sahara. Bei Erkundungen 2023 wurden 421 neue Fundstellen erfasst, 68 davon von großer Bedeutung.",
+        "source": "IUCN World Heritage Outlook",
+        "url": "https://worldheritageoutlook.iucn.org/node/1188",
+        "en": {
+          "fact": "The Ennedi Massif holds thousands of rock images in the desert.",
+          "detail": "The mountains hold one of the largest rock art collections in the Sahara. Surveys in 2023 recorded 421 new sites, 68 of them of major importance."
+        }
+      }
+    ]
+  },
+  "PE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Kartoffel stammt aus den Anden, dort wachsen über 4.000 Sorten.",
+        "detail": "In den Hochländern von Peru, Bolivien und Ecuador gibt es mehr als 4.000 einheimische Sorten. Die wilden Vorfahren konzentrieren sich vor allem in Peru und Bolivien.",
+        "source": "Internationales Kartoffelzentrum (CIP)",
+        "url": "https://cipotato.org/potato/",
+        "en": {
+          "fact": "The potato comes from the Andes, where over 4,000 varieties grow.",
+          "detail": "The highlands of Peru, Bolivia and Ecuador hold more than 4,000 native varieties. The wild ancestors are concentrated mainly in Peru and Bolivia."
+        }
+      }
+    ]
+  },
+  "ME": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Montenegro zahlt mit dem Euro, ohne zur Eurozone zu gehören.",
+        "detail": "Laut Europäischer Zentralbank gibt es dafür keine förmliche Vereinbarung. Das Land nutzt den Euro also ohne eigenen Vertrag mit der EU.",
+        "source": "Europäische Zentralbank",
+        "url": "https://www.ecb.europa.eu/euro/intro/html/map.en.html",
+        "en": {
+          "fact": "Montenegro pays with the euro without being in the eurozone.",
+          "detail": "According to the European Central Bank, there is no formal arrangement for this. The country therefore uses the euro without its own agreement with the EU."
+        }
+      }
+    ]
+  },
+  "BD": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Im Sundarbans leben Tiger mitten im Mangrovenwald.",
+        "detail": "Laut IUCN ist er der einzige Mangrovenlebensraum der Welt mit Tigern. Das riesige Gebiet im Ganges-Delta liegt in Bangladesch und Indien.",
+        "source": "IUCN",
+        "url": "https://worldheritageoutlook.iucn.org/explore-sites/sundarbans",
+        "en": {
+          "fact": "Tigers live in the middle of the Sundarbans mangrove forest.",
+          "detail": "According to the IUCN, it is the only mangrove habitat in the world with tigers. The huge area in the Ganges delta lies in Bangladesh and India."
+        }
+      },
+      {
+        "fact": "Jamdani-Stoffe aus Bangladesch werden direkt auf dem Webstuhl gemustert.",
+        "detail": "Die Motive entstehen mit der „diskontinuierlichen Schusstechnik“ während des Webens. Die UNESCO nahm die Kunst des Jamdani-Webens 2013 ins Immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/traditional-skills-of-weaving-jamdani-00879",
+        "en": {
+          "fact": "Jamdani fabrics from Bangladesh are patterned right on the loom.",
+          "detail": "The motifs are created with the \"discontinuous weft technique\" while weaving. UNESCO added the art of Jamdani weaving to the Intangible Cultural Heritage list in 2013."
+        }
+      },
+      {
+        "fact": "Der Tag der Muttersprache geht auf Proteste in Dhaka zurück.",
+        "detail": "Am 21. Februar 1952 demonstrierten dort Studierende gegen Urdu als alleinige Nationalsprache. Bangladesch warb 1999 bei der UNESCO für den Tag, die UN-Vollversammlung erkannte ihn 2008 an.",
+        "source": "UN News",
+        "url": "https://news.un.org/en/story/2019/02/1033211",
+        "en": {
+          "fact": "International Mother Language Day goes back to protests in Dhaka.",
+          "detail": "On 21 February 1952, students there protested against Urdu as the sole national language. Bangladesh lobbied UNESCO for the day in 1999, and the UN General Assembly recognized it in 2008."
+        }
+      }
+    ]
+  },
+  "CO": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Palenque de San Basilio spricht man eine eigene Kreolsprache.",
+        "detail": "Palenquero ist laut UNESCO die einzige Kreolsprache Lateinamerikas mit spanischer Wortbasis. Das Dorf gründeten im siebzehnten Jahrhundert geflohene Versklavte.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/cultural-space-of-palenque-de-san-basilio-00102",
+        "en": {
+          "fact": "In Palenque de San Basilio, people speak a creole language of their own.",
+          "detail": "According to UNESCO, Palenquero is the only creole language in Latin America with a Spanish lexical basis. The village was founded in the seventeenth century by escaped slaves."
+        }
+      },
+      {
+        "fact": "Bei Bogotá gibt es eine Kirche in einem Salzbergwerk.",
+        "detail": "Bergleute beteten dort schon in den 1930er Jahren in einem kleinen Heiligtum, 1953 wurde daraus eine Kirche. Nach der Schließung 1990 entstand die heutige Kirche etwa 60 Meter tiefer.",
+        "source": "NPR",
+        "url": "https://www.mprnews.org/story/2019/04/20/npr-colombia-salt-cathedral",
+        "en": {
+          "fact": "Near Bogotá, there is a church inside a salt mine.",
+          "detail": "Miners prayed there in a small sanctuary as early as the 1930s, and in 1953 it became a church. After it closed in 1990, the current church was built about 200 feet deeper."
+        }
+      }
+    ]
+  },
+  "EE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Estlands erstes Liederfest fand 1869 in Tartu statt.",
+        "detail": "Dabei erklangen nur zwei original estnische Lieder, mit Texten von Lydia Koidula. Das große Fest steigt seit 1928 auf dem Sängerfestplatz in Tallinn.",
+        "source": "ERR News",
+        "url": "https://news.err.ee/1609724700/unity-and-strength-the-history-of-estonia-s-song-festival",
+        "en": {
+          "fact": "Estonia's first song festival took place in Tartu in 1869.",
+          "detail": "Only two original Estonian songs were sung, with lyrics by Lydia Koidula. Since 1928, the big festival has been held at the Song Festival Grounds in Tallinn."
+        }
+      },
+      {
+        "fact": "Estland gilt als erstes Land mit landesweiter Online-Wahl.",
+        "detail": "Bei den Kommunalwahlen im Oktober 2005 konnte man drei Tage lang per Internet abstimmen. Nötig waren Personalausweis und Kartenleser.",
+        "source": "NBC News",
+        "url": "https://www.nbcnews.com/id/9697336/ns/technology_and_science-tech_and_gadgets/t/estonia-first-allow-online-voting-nationwide",
+        "en": {
+          "fact": "Estonia is considered the first country with nationwide online voting.",
+          "detail": "In the local elections of October 2005, people could vote over the internet for three days. You needed a national ID card and a card reader."
+        }
+      },
+      {
+        "fact": "Skype wurde in Tallinn entwickelt.",
+        "detail": "Die Esten Jaan Tallinn, Ahti Heinla und Priit Kasesalu entwickelten es. Die erste Version erschien am 29. August 2003 unter dem Namen „Skyper“.",
+        "source": "ERR News",
+        "url": "https://news.err.ee/1609621340/skype-s-legacy-much-more-than-just-free-internet-and-video-calls",
+        "en": {
+          "fact": "Skype was developed in Tallinn.",
+          "detail": "The Estonians Jaan Tallinn, Ahti Heinla and Priit Kasesalu developed it. The first version was released on 29 August 2003 under the name \"Skyper\"."
+        }
+      }
+    ]
+  },
+  "IN": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Kumbh Mela gilt laut UNESCO als größte friedliche Pilgerversammlung der Erde.",
+        "detail": "Sie wandert im Vierjahresrhythmus zwischen vier Orten: Allahabad, Haridwar, Ujjain und Nasik. Die UNESCO nahm sie 2017 ins Immaterielle Kulturerbe auf.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/kumbh-mela-01258",
+        "en": {
+          "fact": "UNESCO calls the Kumbh Mela the largest peaceful gathering of pilgrims on Earth.",
+          "detail": "It rotates every four years among four places: Allahabad, Haridwar, Ujjain and Nasik. UNESCO added it to the Intangible Cultural Heritage list in 2017."
+        }
+      }
+    ]
+  },
+  "BY": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Belarus liegt an einer Vermessungslinie, die bis zum Schwarzen Meer reicht.",
+        "detail": "Der Struve-Bogen ist über 2.820 Kilometer lang und führt durch zehn Länder, vom Arktischen Meer bis zum Schwarzen Meer. Der Astronom Friedrich Georg Wilhelm Struve ließ ihn zwischen 1816 und 1855 vermessen.",
+        "source": "Finnische Landesvermessung",
+        "url": "https://www.maanmittauslaitos.fi/en/node/142",
+        "en": {
+          "fact": "Belarus lies on a survey line that stretches all the way to the Black Sea.",
+          "detail": "The Struve Arc is over 2,820 kilometers long and runs through ten countries, from the Arctic Sea to the Black Sea. The astronomer Friedrich Georg Wilhelm Struve had it surveyed between 1816 and 1855."
+        }
+      },
+      {
+        "fact": "In Belarus liegt ein Teil des Białowieża-Urwalds mit frei lebenden Wisenten.",
+        "detail": "Der Wald erstreckt sich über Belarus und Polen und steht seit 1992 auf der Welterbeliste. Laut IUCN lebt dort die größte frei lebende Population des Europäischen Bisons.",
+        "source": "IUCN",
+        "url": "https://worldheritageoutlook.iucn.org/node/963",
+        "en": {
+          "fact": "Part of the Białowieża primeval forest, home to free-roaming bison, lies in Belarus.",
+          "detail": "The forest spans Belarus and Poland and has been on the World Heritage List since 1992. According to the IUCN, it holds the largest free-roaming population of European bison."
+        }
+      }
+    ]
+  },
+  "ET": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Lucy aus Äthiopien ist etwa 3,2 Millionen Jahre alt.",
+        "detail": "Das Skelett wurde am 24. November 1974 bei Hadar in der Region Afar gefunden. Etwa 40 Prozent davon sind erhalten, es gehört zur Art Australopithecus afarensis.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/science/article/lucy-human-evolution-discovery",
+        "en": {
+          "fact": "Lucy from Ethiopia is about 3.2 million years old.",
+          "detail": "The skeleton was found on November 24, 1974, at Hadar in the Afar region. About 40 percent of it is preserved, and it belongs to the species Australopithecus afarensis."
+        }
+      },
+      {
+        "fact": "Äthiopiens Kalender hat 13 Monate.",
+        "detail": "Zwölf Monate haben 30 Tage, der dreizehnte hat fünf Tage, im Schaltjahr sechs. Der Kalender liegt sieben bis acht Jahre hinter dem gregorianischen zurück.",
+        "source": "timeanddate.com",
+        "url": "https://www.timeanddate.com/calendar/ethiopia-calendar.html",
+        "en": {
+          "fact": "Ethiopia's calendar has 13 months.",
+          "detail": "Twelve months have 30 days, and the thirteenth has five days, or six in a leap year. The calendar runs seven to eight years behind the Gregorian one."
+        }
+      }
+    ]
+  },
+  "IR": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In der iranischen Wüste Lut maß ein Satellit 2005 eine Bodentemperatur von 70,7 Grad.",
+        "detail": "Die Messung stammt vom Instrument MODIS und betrifft die Temperatur der Bodenoberfläche, nicht der Luft. In fünf von sieben untersuchten Jahren war die Lut der heißeste Ort.",
+        "source": "NASA",
+        "url": "https://science.nasa.gov/earth/earth-observatory/the-hottest-spot-on-earth-77627",
+        "en": {
+          "fact": "In Iran's Lut Desert, a satellite measured a ground temperature of 70.7 degrees in 2005.",
+          "detail": "The reading comes from the MODIS instrument and refers to the temperature of the ground surface, not the air. In five of the seven years studied, the Lut was the hottest spot."
+        }
+      }
+    ]
+  },
+  "KR": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Auf Jeju tauchen Frauen ohne Sauerstoffgerät nach Muscheln und Seeigeln.",
+        "detail": "Die Haenyeo tauchen etwa zehn Meter tief und halten pro Tauchgang rund eine Minute die Luft an. Manche sind in ihren Achtzigern, die UNESCO führt die Tradition seit 2016.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/culture-of-jeju-haenyeo-women-divers-01068",
+        "en": {
+          "fact": "On Jeju, women dive for shellfish and sea urchins without oxygen equipment.",
+          "detail": "The haenyeo dive about ten meters deep and hold their breath for around one minute per dive. Some are in their eighties, and UNESCO has listed the tradition since 2016."
+        }
+      },
+      {
+        "fact": "Koreaner machen Kimchi gemeinsam, und das ist UNESCO-Kulturerbe.",
+        "detail": "Das Kimjang findet im späten Herbst statt, die Vorbereitung beginnt schon im Frühjahr mit dem Sammeln von Meeresfrüchten. Die UNESCO hat es 2013 in die Liste des immateriellen Kulturerbes aufgenommen.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/kimjang-making-and-sharing-kimchi-in-the-republic-of-korea-00881",
+        "en": {
+          "fact": "Koreans make kimchi together, and it is UNESCO cultural heritage.",
+          "detail": "Kimjang takes place in late autumn, and preparation starts as early as spring with gathering seafood. UNESCO added it to the list of intangible cultural heritage in 2013."
+        }
+      }
+    ]
+  },
+  "ZA": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Südafrika wurde der größte je gefundene Rohdiamant in Edelsteinqualität entdeckt.",
+        "detail": "Der Cullinan wog 3.106 Karat und wurde 1905 in der Premier-Mine östlich von Pretoria gefunden. Die Mine heißt seit 2003 Cullinan-Mine.",
+        "source": "EARTH Magazine",
+        "url": "https://www.earthmagazine.org/article/january-26-1905-worlds-largest-gem-quality-diamond-unearthed/",
+        "en": {
+          "fact": "The largest gem-quality rough diamond ever found came from South Africa.",
+          "detail": "The Cullinan weighed 3,106 carats and was found in 1905 at the Premier Mine east of Pretoria. The mine has been called the Cullinan Diamond Mine since 2003."
+        }
+      },
+      {
+        "fact": "Südafrika hat drei Hauptstädte.",
+        "detail": "Pretoria ist die Hauptstadt der Regierung, Kapstadt die des Parlaments und Bloemfontein die der Justiz.",
+        "source": "Regierung von Südafrika",
+        "url": "https://www.gov.za/about-government",
+        "en": {
+          "fact": "South Africa has three capital cities.",
+          "detail": "Pretoria is the executive capital, Cape Town the legislative capital, and Bloemfontein the judicial capital."
+        }
+      }
+    ]
+  },
+  "BE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Belgien hat fast 1.500 Biersorten – und seine Bierkultur ist UNESCO-Kulturerbe.",
+        "detail": "Die UNESCO nahm die belgische Bierkultur 2016 in die Liste des immateriellen Kulturerbes der Menschheit auf. Im Land werden fast 1.500 Biersorten mit unterschiedlichen Gärverfahren gebraut.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/beer-culture-in-belgium-01062",
+        "en": {
+          "fact": "Belgium has almost 1,500 beer types, and its beer culture is UNESCO heritage.",
+          "detail": "UNESCO added Belgian beer culture to the Representative List of the Intangible Cultural Heritage of Humanity in 2016. Almost 1,500 types of beer are brewed in the country using different fermentation methods."
+        }
+      },
+      {
+        "fact": "Das Saxofon hat ein Belgier erfunden: Adolphe Sax aus Dinant.",
+        "detail": "Sax führte das Instrument 1841 auf einer internationalen Ausstellung in Brüssel vor. Patentieren ließ er es 1846 in Paris.",
+        "source": "Brussels Times",
+        "url": "https://www.brusselstimes.com/195643/hidden-belgium-maison-sax",
+        "en": {
+          "fact": "A Belgian invented the saxophone: Adolphe Sax from Dinant.",
+          "detail": "Sax first performed the instrument at an international exhibition in Brussels in 1841. He patented it in Paris in 1846."
+        }
+      }
+    ]
+  },
+  "CD": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Das Okapi, einziger lebender Verwandter der Giraffe, lebt wild nur in der DR Kongo.",
+        "detail": "Der Waldbewohner hat gestreifte Hinterbeine und wird deshalb manchmal Waldgiraffe genannt. In freier Wildbahn findet man ihn nur im Regenwald der Demokratischen Republik Kongo, etwa im Ituri-Wald.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/okapi",
+        "en": {
+          "fact": "The okapi, the giraffe's only living relative, lives in the wild only in DR Congo.",
+          "detail": "The forest dweller has striped hindquarters and is sometimes called the forest giraffe. In the wild it is found only in the rainforest of the Democratic Republic of the Congo, such as the Ituri Forest."
+        }
+      }
+    ]
+  },
+  "FJ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Auf der Insel Beqa laufen Männer über glühende Steine, ein Geschenk eines Waldgeistes.",
+        "detail": "Der Überlieferung nach tauschte der Geist Tui Namoliwai die Macht über das Feuer gegen sein Leben. Das Feuerlaufen namens Vilavilairevo gilt als exklusiver Besitz des Sawau-Stammes.",
+        "source": "Fiji Times",
+        "url": "https://www.fijitimes.com.fj/beqa-islands-unique-firewalking-gift/",
+        "en": {
+          "fact": "On Beqa Island, men walk over glowing stones, a gift from a forest spirit.",
+          "detail": "According to legend, the spirit Tui Namoliwai traded power over fire for his life. The firewalking, called Vilavilairevo, is regarded as the exclusive possession of the Sawau people."
+        }
+      },
+      {
+        "fact": "Auf Taveuni verläuft der 180. Längengrad über Land – die Datumsgrenze macht einen Bogen.",
+        "detail": "Der Längengrad geht mitten durch die Insel. Die internationale Datumsgrenze wurde nach Osten verlegt und verläuft deshalb nicht mehr über Taveuni.",
+        "source": "NZ Herald",
+        "url": "https://nzherald.co.nz/travel/straddling-time-on-the-island-of-taveuni/YYVIDGEIAB6DKFKEEXFH6J6KLM",
+        "en": {
+          "fact": "On Taveuni, the 180th meridian crosses land, and the date line detours around it.",
+          "detail": "The meridian runs right through the island. The International Date Line was shifted east, so it no longer runs through Taveuni."
+        }
+      }
+    ]
+  },
+  "MG": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Lemuren leben von Natur aus nur auf Madagaskar und einigen winzigen Nachbarinseln.",
+        "detail": "Diese Primaten gibt es sonst nirgends in freier Wildbahn. Madagaskar ist ihre Heimat.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/ring-tailed-lemur",
+        "en": {
+          "fact": "Lemurs live naturally only on Madagascar and some tiny neighboring islands.",
+          "detail": "These primates are found nowhere else in the wild. Madagascar is their home."
+        }
+      },
+      {
+        "fact": "Kattas tragen Stinkkämpfe aus: Männchen wedeln mit duftenden Schwänzen.",
+        "detail": "In der Paarungszeit tränken Männchen ihre Schwänze mit Sekret und wedeln damit, um zu zeigen, wer stärker ist. Angeführt wird die Gruppe aber von einem dominanten Weibchen.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/animals/mammals/facts/ring-tailed-lemur",
+        "en": {
+          "fact": "Ring-tailed lemurs hold stink fights: males wave scented tails at each other.",
+          "detail": "During mating season, males coat their tails in smelly secretions and wave them to show who is stronger. The group itself, however, is led by a dominant female."
+        }
+      }
+    ]
+  },
+  "UA": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Der ukrainische Borschtsch steht auf der UNESCO-Liste des dringend schützenswerten Kulturerbes.",
+        "detail": "Die UNESCO nahm die Borschtsch-Kultur 2022 auf. Die Suppe gilt als Ausdruck von Gastfreundschaft und wird in Familien über Generationen weitergegeben.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/USL/culture-of-ukrainian-borscht-cooking-01852",
+        "en": {
+          "fact": "Ukrainian borscht is on UNESCO's list of heritage in need of urgent safeguarding.",
+          "detail": "UNESCO inscribed the culture of borscht cooking in 2022. The soup is seen as an expression of hospitality and is passed down in families across generations."
+        }
+      }
+    ]
+  },
+  "BZ": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Belize lebt die Sprache und Musik der Garifuna, ein UNESCO-Kulturerbe.",
+        "detail": "Die Garifuna entstanden aus einer Mischung indigener karibischer und afrikanischer Kulturen. Ihre Sprache gehört zur Arawak-Familie und wird auch in Honduras, Guatemala und Nicaragua gesprochen.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/language-dance-and-music-of-the-garifuna-00001",
+        "en": {
+          "fact": "Belize is home to the language and music of the Garifuna, a UNESCO heritage element.",
+          "detail": "The Garifuna emerged from a blend of Indigenous Caribbean and African cultures. Their language belongs to the Arawakan family and is also spoken in Honduras, Guatemala and Nicaragua."
+        }
+      }
+    ]
+  },
+  "CR": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Costa Rica hat 1948 seine Armee abgeschafft.",
+        "detail": "José Figueres erklärte am 1. Dezember 1948 die Nationalarmee für aufgelöst. Die Verfassung von 1949 hält in Artikel 12 fest, dass es keine Armee als ständige Einrichtung gibt.",
+        "source": "Future Policy",
+        "url": "https://www.futurepolicy.org/peace-and-security/military-spending/costa-ricas-abolition-of-the-army/",
+        "en": {
+          "fact": "Costa Rica abolished its army in 1948.",
+          "detail": "José Figueres declared the national army abolished on 1 December 1948. Article 12 of the 1949 constitution states that the army as a permanent institution is abolished."
+        }
+      },
+      {
+        "fact": "In Costa Rica liegen rätselhafte Steinkugeln, die zum UNESCO-Welterbe gehören.",
+        "detail": "Gesellschaften der Region Diquís schufen sie zwischen 800 und 1500 nach Christus. Die UNESCO nahm die Fundorte 2014 in die Welterbeliste auf.",
+        "source": "Museo Nacional de Costa Rica",
+        "url": "https://www.museocostarica.go.cr/novedades/recorra-los-sitios-con-esferas/",
+        "en": {
+          "fact": "Costa Rica has mysterious stone spheres that are a UNESCO World Heritage Site.",
+          "detail": "Societies of the Diquís region made them between 800 and 1500 AD. UNESCO added the sites to the World Heritage List in 2014."
+        }
+      }
+    ]
+  },
+  "FI": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die finnische Saunakultur gehört seit 2020 zum UNESCO-Kulturerbe.",
+        "detail": "Herzstück ist der Löyly, der Dampf, wenn Wasser auf heiße Steine fällt. Traditionell galt die Sauna sogar als heiliger Ort, als „Kirche der Natur“.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/sauna-culture-in-finland-01596?RL=01596",
+        "en": {
+          "fact": "Finland's sauna culture has been a UNESCO heritage element since 2020.",
+          "detail": "At its heart is löyly, the steam released when water hits heated stones. Traditionally, the sauna was even seen as a sacred space, a \"church of nature\"."
+        }
+      },
+      {
+        "fact": "In Finnland darfst du fast überall Beeren pflücken, auch auf fremdem Land.",
+        "detail": "Das Jedermannsrecht erlaubt auch, im Wald zu wandern und über Nacht ein Zelt aufzustellen. Gärten und bestellte Felder sind ausgenommen.",
+        "source": "finland.fi (Außenministerium)",
+        "url": "https://finland.fi/life-society/how-every-persons-right-in-finland-evolved-over-more-than-a-century/",
+        "en": {
+          "fact": "In Finland you can pick berries almost anywhere, even on land you don't own.",
+          "detail": "Everyman's right also lets you walk in forests and pitch a tent overnight. Gardens and cultivated fields are excluded."
+        }
+      }
+    ]
+  },
+  "IE": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Newgrange in Irland ist älter als Stonehenge und die Pyramiden von Gizeh.",
+        "detail": "Das Hügelgrab wurde vor etwa 5.000 Jahren gebaut. Das ist rund 500 Jahre vor der großen Pyramide von Gizeh und 1.000 Jahre vor Stonehenge.",
+        "source": "The Irish Times",
+        "url": "https://www.irishtimes.com/news/1-000-years-older-than-stonehenge-1.260873",
+        "en": {
+          "fact": "Newgrange in Ireland is older than Stonehenge and the pyramids of Giza.",
+          "detail": "The passage tomb was built about 5,000 years ago. That is around 500 years before the Great Pyramid of Giza and 1,000 years before Stonehenge."
+        }
+      },
+      {
+        "fact": "Auf der irischen Felseninsel Skellig Michael lebten Mönche in Bienenkorbhütten aus Stein.",
+        "detail": "Das Kloster gehört zu den frühesten Gründungen des Landes. Die Mönche verließen die Insel im 13. Jahrhundert, viele Hütten stehen bis heute.",
+        "source": "Heritage Ireland (OPW)",
+        "url": "https://www.heritageireland.ie/places-to-visit/skellig-michael/",
+        "en": {
+          "fact": "On Ireland's rocky island Skellig Michael, monks lived in stone beehive huts.",
+          "detail": "The monastery is one of the earliest foundations in the country. The monks left the island in the thirteenth century, and many huts still stand today."
+        }
+      }
+    ]
+  },
+  "MW": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Malawi tanzen Männer mit Masken aus Holz und Stroh den „Gule Wamkulu“.",
+        "detail": "Der Maskentanz der Chewa wird von der Nyau-Bruderschaft aufgeführt und ist UNESCO-Kulturerbe. Die Figuren stellen unter anderem wilde Tiere und Totengeister dar.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/gule-wamkulu-00142",
+        "en": {
+          "fact": "In Malawi, men dance the \"Gule Wamkulu\" in masks of wood and straw.",
+          "detail": "The Chewa mask dance is performed by the Nyau brotherhood and is UNESCO heritage. The figures portray, among others, wild animals and spirits of the dead."
+        }
+      },
+      {
+        "fact": "Im Malawisee sind über 500 Buntbarscharten in weniger als 800.000 Jahren entstanden.",
+        "detail": "Forschende gehen davon aus, dass sie alle von einer gemeinsamen Gründerpopulation abstammen. Das beschreibt eine Studie im Fachjournal „Molecular Biology and Evolution“.",
+        "source": "Molecular Biology and Evolution",
+        "url": "https://academic.oup.com/mbe/article/37/4/1100/5671705",
+        "en": {
+          "fact": "Lake Malawi's more than 500 cichlid species arose in less than 800,000 years.",
+          "detail": "Researchers believe they all descend from a common founder population. This is described in a study in the journal \"Molecular Biology and Evolution\"."
+        }
+      },
+      {
+        "fact": "Mit 14 baute William Kamkwamba in Malawi ein Windrad aus Ersatzteilen.",
+        "detail": "Als Vorlage dienten ihm grobe Pläne aus einem Bibliotheksbuch. Das Windrad erzeugte Strom für seine Familie.",
+        "source": "TED",
+        "url": "https://www.ted.com/talks/william_kamkwamba_how_i_built_a_windmill",
+        "en": {
+          "fact": "At 14, William Kamkwamba built a windmill from spare parts in Malawi.",
+          "detail": "He worked from rough plans in a library book. The windmill generated electricity for his family."
+        }
+      }
+    ]
+  },
+  "BA": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Brücke von Mostar wurde 1993 zerstört und 2004 wieder eröffnet.",
+        "detail": "Gebaut wurde die Stari Most 1566 unter Sultan Süleyman dem Prächtigen von einem Schüler des Baumeisters Sinan. Im November 1993 zerstörte Artilleriebeschuss sie, im Juli 2004 wurde die neu errichtete Brücke eingeweiht.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/story-mostar-bridge",
+        "en": {
+          "fact": "Mostar's bridge was destroyed in 1993 and reopened in 2004.",
+          "detail": "Stari Most was built in 1566 under Sultan Suleiman the Magnificent by a pupil of the architect Sinan. Artillery fire destroyed it in November 1993, and the newly built bridge was inaugurated in July 2004."
+        }
+      },
+      {
+        "fact": "Bosnische Stećci-Grabsteine dienten Katholiken, Orthodoxen und der Bosnischen Kirche.",
+        "detail": "Die mittelalterlichen Grabsteine entstanden von der zweiten Hälfte des zwölften bis ins sechzehnte Jahrhundert. Die UNESCO schätzt ihre Zahl auf 70.000 oder mehr, verteilt auf Bosnien und Herzegowina, Kroatien, Montenegro und Serbien.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/1504",
+        "en": {
+          "fact": "Bosnian stećci tombstones were used by Catholics, Orthodox and the Church of Bosnia.",
+          "detail": "The medieval tombstones were made from the second half of the twelfth century to the sixteenth century. UNESCO estimates there are 70,000 or more, spread across Bosnia and Herzegovina, Croatia, Montenegro and Serbia."
+        }
+      },
+      {
+        "fact": "Die Sarajevo-Haggada überstand den Zweiten Weltkrieg dank eines muslimischen Bibliothekars.",
+        "detail": "Die Handschrift stammt von etwa 1350 und wurde wohl in Katalonien geschaffen. Der Bibliothekar Derviš Korkut bewahrte sie vor dem Zugriff der Deutschen, 2017 nahm die UNESCO sie ins Weltdokumentenerbe auf.",
+        "source": "CBC",
+        "url": "https://amp.cbc.ca/news/world/why-sarajevo-could-lose-a-660-year-old-jewish-prayer-book-1.1239904",
+        "en": {
+          "fact": "The Sarajevo Haggadah survived the Second World War thanks to a Muslim librarian.",
+          "detail": "The manuscript dates from around 1350 and was probably made in Catalonia. The librarian Derviš Korkut kept it out of German hands, and in 2017 UNESCO added it to the Memory of the World Register."
+        }
+      }
+    ]
+  },
+  "HR": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Auf Hvar wird ein griechisches Feldsystem seit etwa 2.400 Jahren bewirtschaftet.",
+        "detail": "Griechische Siedler von der Insel Paros teilten die Ebene von Stari Grad im vierten Jahrhundert vor Christus in Parzellen mit Trockenmauern auf. Noch heute wachsen dort Weintrauben und Oliven.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/travel/article/things-to-do-stari-grad-unesco-island-hvar",
+        "en": {
+          "fact": "On Hvar, a Greek field system has been farmed for about 2,400 years.",
+          "detail": "Greek colonists from the island of Paros divided the Stari Grad Plain into parcels bordered by dry stone walls in the fourth century BC. Grapes and olives still grow there today."
+        }
+      },
+      {
+        "fact": "Der Dalmatiner ist nach der kroatischen Region Dalmatien benannt.",
+        "detail": "Dalmatien gilt als seine erste sicher belegte Heimat, sein genauer Ursprung ist aber umstritten. Die Welpen kommen weiß zur Welt, die Flecken entwickeln sich erst nach einigen Wochen.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/animal/Dalmatian-dog",
+        "en": {
+          "fact": "The Dalmatian dog is named after the Croatian region of Dalmatia.",
+          "detail": "Dalmatia is regarded as its first definite home, although the exact origin of the breed is disputed. The puppies are born white, and the spots develop a few weeks later."
+        }
+      },
+      {
+        "fact": "Das Wort „Krawatte“ geht auf die Kroaten zurück.",
+        "detail": "Im Dreißigjährigen Krieg trugen kroatische Söldner Halstücher, die in Frankreich „à la croate“ genannt wurden. Daraus entstand das französische Wort „cravate“, das im Deutschen zu „Krawatte“ wurde.",
+        "source": "NPR",
+        "url": "https://www.npr.org/2026/01/21/nx-s1-5682323/cravat-word-of-the-week",
+        "en": {
+          "fact": "The word \"cravat\" goes back to the Croats.",
+          "detail": "During the Thirty Years' War, Croatian mercenaries wore neck scarves that were called \"à la croate\" in France. This gave rise to the French word \"cravate\", which became \"Krawatte\" in German."
+        }
+      }
+    ]
+  },
+  "GA": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "In Gabun liefen vor rund zwei Milliarden Jahren natürliche Kernreaktoren.",
+        "detail": "Bei Oklo fand man 1972 Uranerz, in dem Uran-235 fehlte, weil es in einer Kettenreaktion verbraucht worden war. Insgesamt kennt man 17 solche Reaktoren, die über Hunderttausende Jahre arbeiteten.",
+        "source": "Scientific American",
+        "url": "https://www.scientificamerican.com/blog/guest-blog/natures-nuclear-reactors-the-2-billion-year-old-natural-fission-reactors-in-gabon-western-africa/",
+        "en": {
+          "fact": "In Gabon, natural nuclear reactors ran about two billion years ago.",
+          "detail": "At Oklo, uranium ore was found in 1972 that lacked uranium-235 because it had been used up in a chain reaction. In total, 17 such reactors are known, and they operated for hundreds of thousands of years."
+        }
+      },
+      {
+        "fact": "Gabun gründete 2002 gleich 13 Nationalparks auf einmal.",
+        "detail": "Präsident Omar Bongo kündigte das Netz im September 2002 beim Weltgipfel in Johannesburg an. Es schützt gut zehn Prozent der Landesfläche.",
+        "source": "Mongabay",
+        "url": "https://news.mongabay.com/2005/09/gabon-sets-aside-10-percent-of-country-as-protected-parks/",
+        "en": {
+          "fact": "In 2002, Gabon created 13 national parks all at once.",
+          "detail": "President Omar Bongo announced the network in September 2002 at the world summit in Johannesburg. It protects a little over ten percent of the country's land area."
+        }
+      },
+      {
+        "fact": "Im Loango-Nationalpark gehen Flusspferde am Strand ins Meer.",
+        "detail": "Der Park im Westen Gabuns wurde 2002 gegründet. Fotos aus National Geographic machten die „surfenden Flusspferde“ bekannt, gesehen werden sie allerdings nur selten.",
+        "source": "Fodor's",
+        "url": "https://www.fodors.com/news/outdoors/can-gabon-ecotourism-kick-start-a-nature-based-economy",
+        "en": {
+          "fact": "In Loango National Park, hippos wade into the sea from the beach.",
+          "detail": "The park in western Gabon was established in 2002. Photos in National Geographic made the \"surfing hippos\" famous, although they are rarely seen."
+        }
+      }
+    ]
+  },
+  "IT": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Kunst des neapolitanischen Pizzabäckers ist UNESCO-Kulturerbe.",
+        "detail": "Die UNESCO nahm das Handwerk 2017 in die Liste des immateriellen Kulturerbes auf. Es umfasst vier Phasen, von der Teigzubereitung bis zum Backen im Holzofen.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/art-of-neapolitan-pizzaiuolo-00722",
+        "en": {
+          "fact": "The art of the Neapolitan pizza maker is UNESCO heritage.",
+          "detail": "UNESCO added the craft to the list of intangible cultural heritage in 2017. It covers four phases, from preparing the dough to baking in a wood-fired oven."
+        }
+      },
+      {
+        "fact": "Venedig steht auf Holzpfählen, die im Lagunenschlamm kaum verrotten.",
+        "detail": "Dicht gesetzte Pfähle, vor allem aus Erle, wurden in den weichen Schlamm gerammt und tragen Bretter und Mauerwerk. Im sauerstoffarmen Wasser halten sie über Jahrhunderte.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/technology/How-Was-Venice-Built-on-Water",
+        "en": {
+          "fact": "Venice stands on wooden piles that barely rot in the lagoon mud.",
+          "detail": "Densely packed piles, mainly of alder, were driven into the soft mud and carry planking and masonry. In the low-oxygen water they last for centuries."
+        }
+      },
+      {
+        "fact": "Der Stromboli ist seit etwa 2.000 Jahren fast ununterbrochen aktiv.",
+        "detail": "Der Vulkan liegt auf einer Insel nördlich von Sizilien. Meist schleudert er mehrmals pro Stunde Gas und glühende Lava in die Luft.",
+        "source": "ESA",
+        "url": "https://earth.esa.int/web/earth-watching/historical-views/content/-/article/stromboli-volcano",
+        "en": {
+          "fact": "Stromboli has been almost continuously active for about 2,000 years.",
+          "detail": "The volcano sits on an island north of Sicily. It usually hurls gas and glowing lava into the air several times an hour."
+        }
+      }
+    ]
+  },
+  "MV": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Regierung der Malediven tagte 2009 unter Wasser.",
+        "detail": "Präsident Nasheed und etwa ein Dutzend Minister tauchten in sechs Metern Tiefe, um auf den steigenden Meeresspiegel aufmerksam zu machen. Sie unterschrieben dort mit wasserfesten Stiften einen Aufruf zum Klimaschutz.",
+        "source": "Taipei Times",
+        "url": "https://www.taipeitimes.com/News/world/archives/2009/10/18/2003456230",
+        "en": {
+          "fact": "The Maldivian government held a cabinet meeting underwater in 2009.",
+          "detail": "President Nasheed and about a dozen ministers dived to a depth of six metres to draw attention to rising sea levels. There they signed a call for climate action with waterproof markers."
+        }
+      },
+      {
+        "fact": "Die maledivische Schrift Thaana wird von rechts nach links geschrieben.",
+        "detail": "Anders als in der arabischen Schrift verbinden sich ihre Buchstaben nicht miteinander. Die früheste bekannte Schriftprobe stammt aus dem Jahr 1599 an einer Freitagsmoschee.",
+        "source": "W3C",
+        "url": "https://r12a.github.io/scripts/thaa/dv",
+        "en": {
+          "fact": "The Maldivian script Thaana is written from right to left.",
+          "detail": "Unlike in Arabic script, its letters do not join one another. The earliest known sample dates from 1599 and is found on a Friday mosque."
+        }
+      },
+      {
+        "fact": "Im Baa-Atoll sammeln sich Mantarochen und Walhaie in einer Plankton-Bucht.",
+        "detail": "Die Form der Hanifaru-Bucht konzentriert Plankton, das in der Regenzeit Mantas und Walhaie anlockt. Das Baa-Atoll ist seit 2011 UNESCO-Biosphärenreservat.",
+        "source": "UNESCO",
+        "url": "https://en.unesco.org/biosphere/aspac/baa-atoll",
+        "en": {
+          "fact": "In Baa Atoll, manta rays and whale sharks gather in a plankton-rich bay.",
+          "detail": "The shape of Hanifaru Bay concentrates plankton, which draws mantas and whale sharks during the wet season. Baa Atoll has been a UNESCO Biosphere Reserve since 2011."
+        }
+      }
+    ]
+  },
+  "NI": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Im Süßwassersee Nicaraguasee leben Bullenhaie.",
+        "detail": "Sie gelangen über den Río San Juan aus der Karibik in den See. Es handelt sich um die gewöhnliche Art Carcharhinus leucas, nicht um eine eigene Seehai-Art.",
+        "source": "Universität Nebraska",
+        "url": "https://digitalcommons.unl.edu/ichthynicar/38",
+        "en": {
+          "fact": "Bull sharks live in the freshwater Lake Nicaragua.",
+          "detail": "They reach the lake from the Caribbean via the San Juan River. They are the ordinary species Carcharhinus leucas, not a separate lake shark species."
+        }
+      },
+      {
+        "fact": "Ometepe im Nicaraguasee ist eine Insel aus zwei Vulkanen.",
+        "detail": "Der Concepción ist aktiv, der Maderas trägt einen Kratersee und Nebelwald. Der Name stammt aus dem Nahuatl und bedeutet „zwei Berge“.",
+        "source": "LAC Geo",
+        "url": "https://lacgeo.com/node/331",
+        "en": {
+          "fact": "Ometepe in Lake Nicaragua is an island made of two volcanoes.",
+          "detail": "Concepción is active, while Maderas has a crater lake and cloud forest. The name comes from Nahuatl and means \"two mountains\"."
+        }
+      },
+      {
+        "fact": "Nicaraguas Währung Córdoba ist nach dem Gründer von Granada benannt.",
+        "detail": "Ein Gesetz von 1912 benannte sie nach dem Eroberer Francisco Hernández de Córdoba, der Granada und León gründete. In Umlauf kam sie wegen politischer Unruhen erst 1913.",
+        "source": "Encyclopedia.com",
+        "url": "https://encyclopedia.com/people/history/explorers-travelers-and-conquerors-biographies/francisco-fernandez-de-cordoba",
+        "en": {
+          "fact": "Nicaragua's currency, the córdoba, is named after the founder of Granada.",
+          "detail": "A law of 1912 named it after the conquistador Francisco Hernández de Córdoba, who founded Granada and León. Political instability delayed its circulation until 1913."
+        }
+      }
+    ]
+  },
+  "KN": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Die Festung Brimstone Hill auf Saint Kitts ist UNESCO-Welterbe.",
+        "detail": "Sie gilt als sehr gut erhaltenes Beispiel militärischer Baukunst des siebzehnten und achtzehnten Jahrhunderts in der Karibik. Gebaut und unterhalten wurde sie von versklavten Afrikanern.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/910",
+        "en": {
+          "fact": "Brimstone Hill Fortress on Saint Kitts is a UNESCO World Heritage Site.",
+          "detail": "It is considered a very well preserved example of seventeenth and eighteenth century military architecture in the Caribbean. It was built and maintained by enslaved Africans."
+        }
+      },
+      {
+        "fact": "Die Grünen Meerkatzen von Saint Kitts stammen ursprünglich aus Westafrika.",
+        "detail": "Franzosen brachten sie vor mehr als 300 Jahren als Haustiere auf die Insel, laut dem nationalen Biodiversitätsprofil. Heute leben dort mehr als 50.000 Tiere.",
+        "source": "UN-Biodiversitätskonvention",
+        "url": "https://www.cbd.int/countries/profile?country=kn",
+        "en": {
+          "fact": "The green monkeys of Saint Kitts originally come from West Africa.",
+          "detail": "According to the national biodiversity profile, the French brought them to the island as pets more than 300 years ago. Today there are more than 50,000 of them."
+        }
+      },
+      {
+        "fact": "Saint Kitts und Nevis gilt als kleinster souveräner Staat der Westlichen Hemisphäre.",
+        "detail": "Das gilt sowohl für die Fläche als auch für die Einwohnerzahl. Die Fläche beträgt etwa 263 Quadratkilometer.",
+        "source": "Britannica",
+        "url": "https://britannica.com/facts/Saint-Kitts-and-Nevis",
+        "en": {
+          "fact": "Saint Kitts and Nevis is considered the smallest sovereign state in the Western Hemisphere.",
+          "detail": "This is true for both area and population. The area is about 263 square kilometres."
+        }
+      }
+    ]
+  },
+  "SD": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Im Sudan stehen mehr Pyramiden als im Nachbarland Ägypten.",
+        "detail": "Etwa 255 Nubische Pyramiden sind bekannt, gebaut von den Herrschern des Reiches Kusch ab 751 vor Christus. Die letzte entstand um 350 nach Christus bei Meroë.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/culture/2019/07/dive-ancient-pyramid-nuri-sudan/",
+        "en": {
+          "fact": "Sudan has more pyramids than its neighbour Egypt.",
+          "detail": "About 255 Nubian pyramids are known, built by the rulers of the Kingdom of Kush from 751 BC. The last one was built around AD 350 at Meroë."
+        }
+      },
+      {
+        "fact": "In Khartum treffen sich der Blaue und der Weiße Nil.",
+        "detail": "Dort fließen die beiden großen Quellflüsse zusammen und bilden den Nil, der von hier nach Norden Richtung Ägypten fließt. Die Stelle liegt mitten in der Hauptstadt.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/place/Khartoum",
+        "en": {
+          "fact": "In Khartoum, the Blue Nile and the White Nile meet.",
+          "detail": "There the two great headstreams join to form the Nile, which flows north from here toward Egypt. The spot lies in the middle of the capital."
+        }
+      },
+      {
+        "fact": "Der Sanganeb-Atoll im Roten Meer gehört zum UNESCO-Welterbe.",
+        "detail": "Der Meeresnationalpark vor der Küste des Sudan wurde 2016 gemeinsam mit der Bucht von Dungonab und der Insel Mukkawar eingetragen. Er schützt Korallenriffe im Roten Meer.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/1555",
+        "en": {
+          "fact": "Sanganeb Atoll in the Red Sea is a UNESCO World Heritage Site.",
+          "detail": "The marine national park off the coast of Sudan was inscribed in 2016 together with Dungonab Bay and Mukkawar Island. It protects coral reefs in the Red Sea."
+        }
+      }
+    ]
+  },
+  "US": {
+    "added": "basis",
+    "facts": [
+      {
+        "fact": "Yellowstone wurde 1872 zum ersten Nationalpark der Welt.",
+        "detail": "Präsident Ulysses Grant unterzeichnete das Schutzgesetz am 1. März 1872. Der amerikanische Nationalparkdienst nennt Yellowstone selbst den ersten Nationalpark der Welt.",
+        "source": "National Park Service",
+        "url": "https://www.nps.gov/yell/learn/historyculture/yellowstoneestablishment.htm",
+        "en": {
+          "fact": "Yellowstone became the world's first national park in 1872.",
+          "detail": "President Ulysses Grant signed the protection act on March 1, 1872. The US National Park Service itself calls Yellowstone the world's first national park."
+        }
+      },
+      {
+        "fact": "Der Mauna Kea auf Hawaii ist vom Fuß bis zum Gipfel höher als der Mount Everest.",
+        "detail": "Von der Basis am Meeresboden aus gemessen ragt er mehr als 10.210 Meter auf, der Everest misst 8.848 Meter über dem Meeresspiegel. Über dem Meeresspiegel ist der Everest dagegen höher.",
+        "source": "NOAA",
+        "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+        "en": {
+          "fact": "Hawaii's Mauna Kea is taller than Mount Everest from base to summit.",
+          "detail": "Measured from its base on the seafloor, it rises more than 10,210 metres, while Everest measures 8,848 metres above sea level. Above sea level, however, Everest is higher."
+        }
+      },
+      {
+        "fact": "Im Death Valley wurden 1913 rund 56,7 Grad Celsius gemessen.",
+        "detail": "Die Weltorganisation für Meteorologie erkennt den Wert vom 10. Juli 1913 in Furnace Creek als höchste zuverlässig gemessene Lufttemperatur der Erde an. Das entspricht 134 Grad Fahrenheit.",
+        "source": "National Park Service",
+        "url": "https://www.nps.gov/deva/planyourvisit/weather.htm",
+        "en": {
+          "fact": "In 1913, Death Valley recorded about 56.7 degrees Celsius.",
+          "detail": "The World Meteorological Organization recognizes the reading from July 10, 1913 at Furnace Creek as the highest reliably measured air temperature on Earth. That equals 134 degrees Fahrenheit."
+        }
+      }
+    ]
   }
 }

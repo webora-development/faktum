@@ -9,14 +9,14 @@ const TXT = {
     search: "Land suchen", hint: "Dreh die Erde und tippe auf ein Land", loading: "Erde wird geladen …",
     back: "Zurück zu faktum", dice: "Zufälliges Land", close: "Schließen",
     facts: (n) => (n === 1 ? "1 Fakt" : `${n} Fakten`), noFacts: "Noch keine Fakten",
-    empty: (c) => `Zu ${c} gibt es noch keine geprüften Fakten. Jeden Tag kommen neue Länder dazu.`,
+    empty: (c) => `Zu ${c} gibt es noch keine geprüften Fakten.`,
     nothing: "Kein Land gefunden", source: "Quelle", error: "Die Erde konnte nicht geladen werden. Bist du online?",
   },
   en: {
     search: "Search a country", hint: "Spin the globe and tap a country", loading: "Loading the globe …",
     back: "Back to faktum", dice: "Random country", close: "Close",
     facts: (n) => (n === 1 ? "1 fact" : `${n} facts`), noFacts: "No facts yet",
-    empty: (c) => `There are no verified facts about ${c} yet. New countries are added every day.`,
+    empty: (c) => `There are no verified facts about ${c} yet.`,
     nothing: "No country found", source: "Source", error: "The globe couldn't be loaded. Are you online?",
   },
 }[LANG];
@@ -63,7 +63,17 @@ const ALIAS = {
   US: ["usa", "amerika", "america", "vereinigte staaten"], GB: ["uk", "england", "großbritannien", "grossbritannien", "britain", "schottland", "wales"],
   AE: ["vae", "uae", "dubai"], NL: ["holland"], CZ: ["tschechei"], KR: ["korea", "südkorea", "sudkorea"], KP: ["nordkorea"],
   CI: ["elfenbeinküste", "ivory coast"], MM: ["birma", "burma"], CD: ["kongo", "congo"], SZ: ["swasiland", "swaziland"],
-  RU: ["russland"], TR: ["turkey", "turkiye"], CH: ["schweiz"], VA: ["vatikan"],
+  RU: ["russland"], TR: ["turkey", "turkiye"], CH: ["schweiz"], VA: ["vatikan", "vatican"], CV: ["kap verde", "cape verde"],
+  FM: ["mikronesien", "micronesia"], TL: ["osttimor", "east timor"], MK: ["mazedonien", "macedonia"], PS: ["palästina", "palestine"],
+};
+
+// Kleinstaaten, die in der groben Natural-Earth-Karte (110m) fehlen → als Punkt auf der Erde (Hauptstadt, lat/lng)
+const SMALL = {
+  AD: [42.51, 1.52], AG: [17.12, -61.85], BH: [26.07, 50.55], BB: [13.1, -59.6], CV: [14.93, -23.51], KM: [-11.7, 43.26],
+  DM: [15.41, -61.37], GD: [12.12, -61.68], KI: [1.45, 173.0], LI: [47.16, 9.55], MV: [4.18, 73.51], MT: [35.9, 14.45],
+  MH: [7.1, 171.38], MU: [-20.2, 57.5], FM: [6.92, 158.16], MC: [43.74, 7.42], NR: [-0.53, 166.92], PW: [7.5, 134.62],
+  KN: [17.3, -62.73], LC: [13.91, -60.98], VC: [13.25, -61.2], WS: [-13.76, -172.1], SM: [43.94, 12.46], ST: [0.25, 6.6],
+  SC: [-4.62, 55.45], SG: [1.35, 103.82], TO: [-21.18, -175.2], TV: [-8.52, 179.2], VA: [41.9, 12.45],
 };
 
 // Mittelpunkt des größten Teilstücks (Fläche gewichtet) – dorthin fliegt die Kamera
@@ -92,9 +102,10 @@ function capColor(f) {
 
 function refreshColors() {
   globe.polygonCapColor(capColor).polygonAltitude((f) => (f.__c === selected ? 0.035 : f.__c === hovered ? 0.018 : 0.006));
+  globe.pointColor(capColor).pointAltitude((p) => (p.__c === selected ? 0.05 : p.__c === hovered ? 0.03 : 0.012));
 }
 
-function buildGlobe(features) {
+function buildGlobe(features, points) {
   const el = $("#globe");
   globe = new Globe(el, { animateIn: true })
     .backgroundColor("rgba(0,0,0,0)")
@@ -115,6 +126,21 @@ function buildGlobe(features) {
       refreshColors();
     })
     .onPolygonClick((f) => select(f.__c))
+    .pointsData(points)
+    .pointLat((p) => p.__c.lat)
+    .pointLng((p) => p.__c.lng)
+    .pointRadius(0.45)
+    .pointResolution(16)
+    .pointColor(capColor)
+    .pointAltitude(0.012)
+    .pointsTransitionDuration(260)
+    .pointLabel((p) => `<div class="w-tip">${flag(p.__c.iso)} ${esc(p.__c.name)}</div>`)
+    .onPointHover((p) => {
+      hovered = p ? p.__c : null;
+      el.style.cursor = p ? "pointer" : "";
+      refreshColors();
+    })
+    .onPointClick((p) => select(p.__c))
     .onGlobeClick(() => closeSheet());
 
   // Ozean: schlichte dunkle Kugel statt Satellitenfoto
@@ -258,7 +284,16 @@ $("#w-dice").addEventListener("click", () => {
       f.__c = c;
       COUNTRIES.push(c);
     }
-    buildGlobe(features);
+    const have = new Set(COUNTRIES.map((c) => c.iso));
+    const points = [];
+    for (const [iso, [lat, lng]] of Object.entries(SMALL)) {
+      if (have.has(iso)) continue;
+      const name = regionName(iso) || iso;
+      const c = { iso, name, alt: [...new Set([name, enName(iso), iso, ...(ALIAS[iso] || [])].filter(Boolean).map(norm))], lat, lng };
+      points.push({ __c: c });
+      COUNTRIES.push(c);
+    }
+    buildGlobe(features, points);
     $("#w-loading").classList.add("gone");
     // Direktlink wie welt.html#JP öffnet gleich das Land
     const start = COUNTRIES.find((c) => c.iso === location.hash.slice(1).toUpperCase());

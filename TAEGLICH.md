@@ -7,7 +7,7 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
 
 1. `facts.json` und `myths.json` in diesem Ordner lesen. Höchste `id` merken, alle vorhandenen Einträge als Ausschlussliste nehmen.
 2. Prüfen, ob es in `facts.json` schon Einträge mit `"added": "<heutiges Datum YYYY-MM-DD>"` gibt. Wenn ja: Fakten-Teil (Schritt 3 bis 6a) überspringen.
-   Dasselbe für `myths.json`: gibt es dort schon Einträge von heute, Mythen-Teil (Schritt 6b) überspringen. Dasselbe für `countries.json` (Schritt 6c). Ist alles erledigt: kurz melden, Ende.
+   Dasselbe für `myths.json`: gibt es dort schon Einträge von heute, Mythen-Teil (Schritt 6b) überspringen. Für `countries.json` (Schritt 6c) gilt die Prüfung dort. Ist alles erledigt: kurz melden, Ende.
 3. **10 neue Fakten** auswählen (je Kategorie höchstens 2):
    - Kategorien (`cat`): weltall, tiere, koerper, geschichte, natur, technik, essen, sprache, alltag.
      Bevorzugt die Kategorien, die in facts.json am wenigsten Einträge haben.
@@ -41,18 +41,20 @@ Hier änderst du, wie viele Fakten kommen und welche Regeln gelten – die Aufga
      `{"id":"m<nächste Zahl>","cat":"...","claim":"Die Behauptung, max. 110 Zeichen","answer":true|false,"explain":"Zwei kurze Sätze, warum.","source":"Name der Quelle","url":"https://…","added":"<heute YYYY-MM-DD>","en":{"claim":"…","explain":"…"}}`
    - `en` = englische Fassung von `claim` und `explain`, inhaltlich identisch.
    - Ans Ende des Arrays anhängen, danach `node -e "require('./myths.json')"` und eindeutige ids prüfen.
-6c. **1 neues Land für die Welt-Seite** in `countries.json` (drehbare Erde, `welt.html`):
-   - Gibt es in `countries.json` schon ein Land mit `"added": "<heute>"`: diesen Schritt überspringen.
-   - Ein Land wählen, das noch fehlt. Schlüssel = ISO-3166-Code mit zwei Großbuchstaben (`"PE"`, `"NZ"`, `"MN"` …), nur souveräne Staaten.
-     Abwechseln zwischen den Kontinenten und bekannte Länder zuerst (die Leute suchen erst nach Italien, dann nach Tuvalu).
-   - **3 Fakten zu diesem Land**, die überraschen und zu genau diesem Land gehören (Geschichte, Natur, Sprache, Kurioses, Alltag).
+6c. **Länder auf der Welt-Seite ausbauen** in `countries.json` (drehbare Erde, `welt.html`):
+   - Ziel: alle 193 UN-Staaten plus Vatikan (VA), Palästina (PS), Taiwan (TW) und Kosovo (XK), je mindestens 3 Fakten. Die Grundausstattung hat `"added": "basis"`.
+   - Gibt es schon ein Land mit `"added"` oder `"updated"` = heute: diesen Schritt überspringen.
+   - **2 Länder** wählen, die am wenigsten Fakten haben (ein Land, das noch ganz fehlt, zählt als 0 und kommt zuerst; neu angelegt mit `"added": "<heute>"`) (bei Gleichstand bekannte Länder zuerst, Kontinente abwechseln), höchstens bis 6 Fakten je Land.
+     Je Land **1 neuen Fakt** ans Ende von `facts` anhängen und beim Land `"updated": "<heute YYYY-MM-DD>"` setzen.
+     Der neue Fakt darf keinem vorhandenen Fakt desselben Landes ähneln.
    - Prüfen wie in Schritt 4, jede Zahl einzeln. Zusätzlich: **nichts, was sich jedes Jahr ändert** (Einwohnerzahl, höchstes Gebäude,
      Platz in einer Rangliste, „aktuell“), und „das einzige Land“, „als erstes“ oder „größte der Welt“ nur, wenn die Quelle genau das sagt.
      Was vor ein paar Jahren noch stimmte, kann heute falsch sein (Beispiel: Island hat seit 2025 doch Mücken). Lieber neue Quellen nehmen.
-   - Format (das ganze Land als ein Eintrag, Felder wie bei den vorhandenen Ländern):
-     `"PE": {"added":"<heute YYYY-MM-DD>","facts":[{"fact":"…","detail":"Zwei kurze Sätze.","source":"…","url":"https://…","en":{"fact":"…","detail":"…"}}, …]}`
+     Politisch heikle Themen (Krieg, Grenzen, Anerkennung, Religion) neutral halten oder meiden.
+   - Format eines Fakts (wie die vorhandenen):
+     `{"fact":"…","detail":"Zwei kurze Sätze.","source":"…","url":"https://…","en":{"fact":"…","detail":"…"}}`
      Gleiche Stilregeln wie bei den Fakten (Deutsch, Du-Ton, `fact` max. 110 Zeichen, `en` inhaltlich identisch).
-   - Datei mit node einlesen, Land ergänzen und mit `JSON.stringify(data, null, 2)` zurückschreiben, danach `node -e "require('./countries.json')"` prüfen.
+   - Datei mit node einlesen, ergänzen und mit `JSON.stringify(data, null, 2)` zurückschreiben, danach `node -e "require('./countries.json')"` prüfen.
 7. **Online stellen:** in diesem Ordner
    `git add facts.json myths.json quiz.json countries.json && git commit -m "Fakten vom <heute YYYY-MM-DD>" && git push`
    ausführen. GitHub Pages veröffentlicht die App danach automatisch unter
