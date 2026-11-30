@@ -3648,5 +3648,35 @@
         }
       }
     ]
+  },
+  "EG": {
+    "added": "2026-11-30",
+    "facts": [
+      {
+        "fact": "Die Al-Azhar in Kairo wurde um das Jahr 970 gegründet und lehrt bis heute.",
+        "detail": "Die Fatimiden gründeten sie 970 und organisierten sie bis 988 als Lehranstalt. Heute ist sie eine Universität.",
+        "source": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/al-Azhar-University",
+        "en": {
+          "fact": "Al-Azhar in Cairo was founded around the year 970 and still teaches today.",
+          "detail": "The Fatimids founded it in 970 and had organized it as a place of learning by 988. Today it is a university."
+        }
+      }
+    ]
+  },
+  "CL": {
+    "added": "2026-11-30",
+    "facts": [
+      {
+        "fact": "Chile ist rund 4.300 Kilometer lang, aber im Schnitt nur etwa 175 Kilometer breit.",
+        "detail": "Damit ist es das Land mit dem größten Unterschied zwischen Länge und Breite. Es zieht sich als schmales Band an der Westküste Südamerikas entlang.",
+        "source": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/90899-narrowest-country",
+        "en": {
+          "fact": "Chile is about 4,300 kilometers long but only about 175 kilometers wide on average.",
+          "detail": "That makes it the country with the biggest gap between length and width. It stretches as a narrow ribbon along the west coast of South America."
+        }
+      }
+    ]
   }
 }
