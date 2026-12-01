@@ -3678,5 +3678,35 @@
         }
       }
     ]
+  },
+  "FR": {
+    "added": "2026-12-01",
+    "facts": [
+      {
+        "fact": "In Frankreich dürfen große Supermärkte genießbare Lebensmittel nicht wegwerfen.",
+        "detail": "Seit dem Gesetz von 2016 müssen sie unverkaufte Ware an Hilfsorganisationen abgeben, statt sie zu vernichten. Es gilt für große Märkte und war damals ein Vorbild für andere Länder.",
+        "source": "Interreg Europe",
+        "url": "https://interregeurope.eu/good-practices/french-law-against-food-waste",
+        "en": {
+          "fact": "In France, large supermarkets are not allowed to throw away edible food.",
+          "detail": "Since the 2016 law they must give unsold goods to charities instead of destroying them. It applies to large stores and became a model for other countries."
+        }
+      }
+    ]
+  },
+  "CN": {
+    "added": "2026-12-01",
+    "facts": [
+      {
+        "fact": "Die Terrakotta-Armee entdeckten 1974 Bauern beim Brunnenbau.",
+        "detail": "Sie gruben bei Xi'an nach Wasser und stießen auf Tonfiguren, die das Grab des ersten Kaisers Qin Shihuangdi bewachen. Die Stätte steht seit 1987 auf der Welterbeliste der UNESCO.",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Terracotta_Army",
+        "en": {
+          "fact": "Farmers found the Terracotta Army in 1974 while digging a well.",
+          "detail": "They were digging for water near Xi'an and hit clay figures that guard the tomb of the first emperor, Qin Shihuangdi. The site has been on UNESCO's World Heritage List since 1987."
+        }
+      }
+    ]
   }
 }
