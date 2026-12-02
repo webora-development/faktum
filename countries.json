@@ -3708,5 +3708,35 @@
         }
       }
     ]
+  },
+  "ID": {
+    "added": "2026-12-02",
+    "facts": [
+      {
+        "fact": "Den Komodowaran gibt es in freier Wildbahn nur in Indonesien.",
+        "detail": "Er lebt auf wenigen Inseln der Kleinen Sundainseln, die größten Bestände sind auf Komodo und Rinca. Außerdem kommt er auf Flores vor.",
+        "source": "Wikipedia (Komodo dragon)",
+        "url": "https://en.wikipedia.org/wiki/Komodo_dragon",
+        "en": {
+          "fact": "The Komodo dragon lives in the wild only in Indonesia.",
+          "detail": "It lives on a few of the Lesser Sunda Islands, with the largest populations on Komodo and Rinca. It also occurs on Flores."
+        }
+      }
+    ]
+  },
+  "PT": {
+    "added": "2026-12-02",
+    "facts": [
+      {
+        "fact": "In Lissabon steht die älteste noch betriebene Buchhandlung der Welt.",
+        "detail": "Die Buchhandlung Bertrand im Stadtteil Chiado wurde 1732 gegründet. Das Guinness-Buch der Rekorde führt sie als älteste noch betriebene Buchhandlung.",
+        "source": "Guinness World Records",
+        "url": "https://www.guinnessworldrecords.com/world-records/longest-running-bookshop",
+        "en": {
+          "fact": "Lisbon is home to the oldest operating bookshop in the world.",
+          "detail": "The Bertrand bookshop in the Chiado district was founded in 1732. Guinness World Records lists it as the oldest operating bookshop."
+        }
+      }
+    ]
   }
 }
