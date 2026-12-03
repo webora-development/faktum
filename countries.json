@@ -3738,5 +3738,40 @@
         }
       }
     ]
+  },
+  "NL": {
+    "added": "2026-12-03",
+    "facts": [
+      {
+        "fact": "Der Abschlussdeich schloss 1932 die Zuiderzee ab und machte sie zum IJsselmeer.",
+        "detail": "Der Deich ist 32 Kilometer lang und verbindet Nordholland mit Friesland. Die letzte Lücke wurde am 28. Mai 1932 geschlossen, zwei Jahre früher als geplant.",
+        "source": "Rijkswaterstaat",
+        "url": "https://www.rijkswaterstaat.nl/en/projects/iconic-structures/the-afsluitdijk",
+        "en": {
+          "fact": "The Afsluitdijk closed off the Zuiderzee in 1932 and turned it into the IJsselmeer.",
+          "detail": "The dike is 32 kilometers long and connects North Holland with Friesland. The final gap was closed on 28 May 1932, two years ahead of schedule."
+        }
+      },
+      {
+        "fact": "In Kinderdijk stehen 19 historische Windmühlen, die zum UNESCO-Welterbe gehören.",
+        "detail": "Sie wurden um 1740 gebaut, um das tief liegende Land zu entwässern. Seit 1997 stehen sie auf der Welterbeliste.",
+        "source": "UNESCO",
+        "url": "https://whc.unesco.org/en/list/818",
+        "en": {
+          "fact": "Kinderdijk has 19 historic windmills that are a UNESCO World Heritage Site.",
+          "detail": "They were built around 1740 to drain the low-lying land. They have been on the World Heritage List since 1997."
+        }
+      },
+      {
+        "fact": "Die Sturmflut von 1953 tötete in den Niederlanden 1.836 Menschen und führte zu den Deltawerken.",
+        "detail": "In der Nacht auf den 1. Februar 1953 brachen vor allem in Zeeland die Deiche. Danach entstand ein riesiges System aus Dämmen und Sturmflutwehren.",
+        "source": "Canon van Nederland",
+        "url": "https://canonvannederland.nl/en/watersnood",
+        "en": {
+          "fact": "The 1953 storm surge killed 1,836 people in the Netherlands and led to the Delta Works.",
+          "detail": "In the night leading into 1 February 1953, dikes broke, above all in Zeeland. Afterwards a huge system of dams and storm surge barriers was built."
+        }
+      }
+    ]
   }
 }
