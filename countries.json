@@ -3773,5 +3773,35 @@
         }
       }
     ]
+  },
+  "PH": {
+    "added": "2026-12-04",
+    "facts": [
+      {
+        "fact": "Die Reisterrassen der Ifugao auf den Philippinen folgen seit rund 2.000 Jahren den Konturen der Berge.",
+        "detail": "Laut UNESCO sind sie ein Welterbe seit 1995. Das Gebiet umfasst fünf Gruppen von Terrassen in der Provinz Ifugao.",
+        "source": "UNESCO-Welterbezentrum",
+        "url": "https://whc.unesco.org/en/list/722/",
+        "en": {
+          "fact": "The Ifugao rice terraces in the Philippines have followed the contours of the mountains for about 2,000 years.",
+          "detail": "According to UNESCO they have been a World Heritage Site since 1995. The area covers five groups of terraces in Ifugao Province."
+        }
+      }
+    ]
+  },
+  "MA": {
+    "added": "2026-12-04",
+    "facts": [
+      {
+        "fact": "Das Wissen rund um den Arganbaum in Marokko ist UNESCO-Kulturerbe.",
+        "detail": "Im Südwesten ernten, trocknen und mahlen vor allem Frauen die Früchte und pressen daraus Öl. Es wird zum Kochen, in der Medizin und für Kosmetik genutzt.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/argan-practices-and-know-how-concerning-the-argan-tree-00955",
+        "en": {
+          "fact": "The know-how around the argan tree in Morocco is UNESCO cultural heritage.",
+          "detail": "In the south-west, mostly women harvest, dry and grind the fruit and press oil from it. It is used for cooking, in medicine and for cosmetics."
+        }
+      }
+    ]
   }
 }
