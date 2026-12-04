@@ -168,6 +168,13 @@ function buildGlobe(features, points) {
   addEventListener("resize", fit);
 }
 
+// Angesehene Länder mit Fakten merken (für die Welt-Abzeichen im Profil)
+function markSeen(iso) {
+  if (!factsOf(iso).length) return;
+  let seen; try { seen = JSON.parse(localStorage.getItem("faktum-welt-seen")) || []; } catch { seen = []; }
+  if (!seen.includes(iso)) { seen.push(iso); localStorage.setItem("faktum-welt-seen", JSON.stringify(seen)); }
+}
+
 function select(c, fly = true) {
   selected = c;
   refreshColors();
@@ -175,6 +182,7 @@ function select(c, fly = true) {
   $("#w-hint").classList.add("gone");
   if (fly) globe.pointOfView({ lat: c.lat - 8, lng: c.lng, altitude: 1.55 }, 1100); // etwas nach unten versetzt, damit das Land über dem Blatt liegt
   renderSheet(c);
+  markSeen(c.iso);
   history.replaceState(null, "", `#${c.iso}`);
 }
 

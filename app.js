@@ -168,7 +168,9 @@ function markLearned() {
   s.last = TODAY;
   store.set("faktum-streak", s);
   syncStreak(); // Worker weiß dann, dass heute keine Abend-Erinnerung nötig ist
-  if (new Date().getHours() < 8) bumpStat((st) => st.early++);
+  const hour = new Date().getHours();
+  if (hour < 8) bumpStat((st) => st.early++);
+  if (hour >= 22) bumpStat((st) => st.night++);
   setTimeout(checkBadges, 1900); // nach dem Serien-Hinweis
   renderStreak(true);
   const btn = $("#feed .post.daily .learn");
@@ -766,7 +768,7 @@ $("#myth-stage").addEventListener("click", (e) => {
 
 // ---------- Profil: Statistik + Abzeichen ----------
 // faktum-stats: Zähler, die es sonst nirgends gibt. faktum-badges: { badgeId: "YYYY-MM-DD" } – wann freigeschaltet.
-const getStats = () => ({ quizAnswered: 0, quizRight: 0, perfectRounds: 0, early: 0, days: 0, lastDay: "", ...store.get("faktum-stats", {}) });
+const getStats = () => ({ quizAnswered: 0, quizRight: 0, perfectRounds: 0, early: 0, night: 0, days: 0, lastDay: "", ...store.get("faktum-stats", {}) });
 function bumpStat(fn) { const st = getStats(); fn(st); store.set("faktum-stats", st); }
 function countDay() { bumpStat((st) => { if (st.lastDay !== TODAY) { st.days++; st.lastDay = TODAY; } }); }
 
@@ -787,6 +789,10 @@ function profileData() {
     if (f) wowCat[f.cat] = (wowCat[f.cat] || 0) + 1;
   }
   const topWow = Object.entries(wowCat).sort((a, b) => b[1] - a[1])[0];
+  // Kategorien, deren feste Fakten alle gelesen sind
+  const unread = {};
+  for (const f of FACTS) if (typeof f.id === "number" && !l[f.id]) unread[f.cat] = true;
+  const rs = store.get("faktum-raetsel-stats", {});
   return {
     wow, known, topWowCat: topWow && topWow[1] >= 3 && CATS[topWow[0]] ? topWow[0] : null,
     ...st,
@@ -796,27 +802,56 @@ function profileData() {
     mythRight: myth.right, mythAnswered: myth.answered,
     saved: saves.size, perCat, totalCat,
     catsTouched: Object.keys(totalCat).filter((k) => perCat[k] >= 3).length,
+    catsDone: Object.keys(totalCat).filter((k) => !unread[k]).length,
+    puzzleWon: rs.won || 0, puzzleBest: rs.best || 0, puzzleAce: (rs.dist || [])[0] || 0,
+    countries: store.get("faktum-welt-seen", []).length,
   };
 }
 
-// Abzeichen: Wert und Ziel. Reihenfolge = Anzeige.
+// Abzeichen: Wert und Ziel, nach Gruppen. Reihenfolge = Anzeige.
+// Welche Abzeichen-Gruppen aufgeklappt sind (bleibt beim Neuzeichnen des Profils erhalten)
+const openGroups = new Set();
+document.addEventListener("toggle", (e) => {
+  const g = e.target.dataset && e.target.dataset.group;
+  if (g) e.target.open ? openGroups.add(g) : openGroups.delete(g);
+}, true);
+const BADGE_GROUPS = ["read", "streak", "memory", "play", "puzzle", "world", "more"];
 const BADGES = [
-  { id: "read1",    icon: "👀", goal: 1,   val: (d) => d.read },
-  { id: "read25",   icon: "📖", goal: 25,  val: (d) => d.read },
-  { id: "read100",  icon: "📚", goal: 100, val: (d) => d.read },
-  { id: "streak3",  icon: "🔥", goal: 3,   val: (d) => d.best },
-  { id: "streak7",  icon: "🗓️", goal: 7,   val: (d) => d.best },
-  { id: "streak30", icon: "🏆", goal: 30,  val: (d) => d.best },
-  { id: "sure10",   icon: "🧠", goal: 10,  val: (d) => d.sure },
-  { id: "sure50",   icon: "🎓", goal: 50,  val: (d) => d.sure },
-  { id: "quiz50",   icon: "💡", goal: 50,  val: (d) => d.quizRight },
-  { id: "myth25",   icon: "🕵️", goal: 25,  val: (d) => d.mythRight },
-  { id: "perfect",  icon: "💯", goal: 1,   val: (d) => d.perfectRounds },
-  { id: "saved10",  icon: "🔖", goal: 10,  val: (d) => d.saved },
-  { id: "allround", icon: "🌍", goal: 9,   val: (d) => d.catsTouched },
-  { id: "early",    icon: "🌅", goal: 1,   val: (d) => d.early },
-  { id: "wow50",    icon: "🤯", goal: 50,  val: (d) => d.wow },
-  { id: "known50",  icon: "🤓", goal: 50,  val: (d) => d.known },
+  { id: "read1",    g: "read",   icon: "👀", goal: 1,   val: (d) => d.read },
+  { id: "read25",   g: "read",   icon: "📖", goal: 25,  val: (d) => d.read },
+  { id: "read100",  g: "read",   icon: "📚", goal: 100, val: (d) => d.read },
+  { id: "read250",  g: "read",   icon: "📜", goal: 250, val: (d) => d.read },
+  { id: "allround", g: "read",   icon: "🌍", goal: 9,   val: (d) => d.catsTouched },
+  { id: "catdone",  g: "read",   icon: "✅", goal: 1,   val: (d) => d.catsDone },
+  { id: "streak3",  g: "streak", icon: "🔥", goal: 3,   val: (d) => d.best },
+  { id: "streak7",  g: "streak", icon: "🗓️", goal: 7,   val: (d) => d.best },
+  { id: "streak14", g: "streak", icon: "⚡", goal: 14,  val: (d) => d.best },
+  { id: "streak30", g: "streak", icon: "🏆", goal: 30,  val: (d) => d.best },
+  { id: "streak100",g: "streak", icon: "💎", goal: 100, val: (d) => d.best },
+  { id: "days30",   g: "streak", icon: "📅", goal: 30,  val: (d) => d.days },
+  { id: "days100",  g: "streak", icon: "🫶", goal: 100, val: (d) => d.days },
+  { id: "sure10",   g: "memory", icon: "🧠", goal: 10,  val: (d) => d.sure },
+  { id: "sure50",   g: "memory", icon: "🎓", goal: 50,  val: (d) => d.sure },
+  { id: "sure100",  g: "memory", icon: "🗝️", goal: 100, val: (d) => d.sure },
+  { id: "quiz50",   g: "play",   icon: "💡", goal: 50,  val: (d) => d.quizRight },
+  { id: "quiz250",  g: "play",   icon: "🏅", goal: 250, val: (d) => d.quizRight },
+  { id: "myth25",   g: "play",   icon: "🕵️", goal: 25,  val: (d) => d.mythRight },
+  { id: "myth100",  g: "play",   icon: "🔍", goal: 100, val: (d) => d.mythRight },
+  { id: "perfect",  g: "play",   icon: "💯", goal: 1,   val: (d) => d.perfectRounds },
+  { id: "perfect10",g: "play",   icon: "✨", goal: 10,  val: (d) => d.perfectRounds },
+  { id: "puzzle1",  g: "puzzle", icon: "🗺️", goal: 1,   val: (d) => d.puzzleWon },
+  { id: "puzzle25", g: "puzzle", icon: "🧭", goal: 25,  val: (d) => d.puzzleWon },
+  { id: "puzzleAce",g: "puzzle", icon: "🎯", goal: 1,   val: (d) => d.puzzleAce },
+  { id: "puzzle7",  g: "puzzle", icon: "🔗", goal: 7,   val: (d) => d.puzzleBest },
+  { id: "world10",  g: "world",  icon: "🌐", goal: 10,  val: (d) => d.countries },
+  { id: "world50",  g: "world",  icon: "✈️", goal: 50,  val: (d) => d.countries },
+  { id: "world150", g: "world",  icon: "🛰️", goal: 150, val: (d) => d.countries },
+  { id: "saved10",  g: "more",   icon: "🔖", goal: 10,  val: (d) => d.saved },
+  { id: "saved50",  g: "more",   icon: "🗃️", goal: 50,  val: (d) => d.saved },
+  { id: "wow50",    g: "more",   icon: "🤯", goal: 50,  val: (d) => d.wow },
+  { id: "known50",  g: "more",   icon: "🤓", goal: 50,  val: (d) => d.known },
+  { id: "early",    g: "more",   icon: "🌅", goal: 1,   val: (d) => d.early },
+  { id: "night",    g: "more",   icon: "🦉", goal: 1,   val: (d) => d.night },
 ];
 
 // Rang nach gelesenen Fakten
@@ -1020,8 +1055,17 @@ function renderProfile() {
     </div>
 
     <h3>${t("pBadges")} <span class="saved-count">${earned}/${BADGES.length}</span></h3>
+    ${BADGE_GROUPS.map((g) => {
+      const list = BADGES.filter((b) => b.g === g), mine = list.filter((b) => got[b.id]);
+      return `
+    <details class="badge-group" data-group="${g}" ${openGroups.has(g) ? "open" : ""}>
+      <summary>
+        <span class="bg-name">${t("bg_" + g)}</span>
+        <span class="bg-icons">${list.map((b) => `<i class="${got[b.id] ? "on" : ""}">${b.icon}</i>`).join("")}</span>
+        <span class="bg-count">${mine.length}/${list.length}</span>
+      </summary>
     <div class="badges">
-      ${BADGES.map((b) => {
+      ${list.map((b) => {
         const v = Math.min(b.val(d), b.goal), on = !!got[b.id];
         const foot = on
           ? `<small>✓ ${new Date(got[b.id] + "T12:00").toLocaleDateString(LOCALE, { day: "numeric", month: "short" })}</small>`
@@ -1035,6 +1079,8 @@ function renderProfile() {
         </div>`;
       }).join("")}
     </div>
+    </details>`;
+    }).join("")}
 
     <h3>${t("pSettings")}</h3>
     <div class="settings">
