@@ -156,17 +156,13 @@ function pickDaily() {
 }
 
 // Serie = Tage am Stück, an denen der Fakt des Tages als „gelernt“ markiert wurde
-const getStreak = () => store.get("faktum-streak", { last: "", count: 0, best: 0 });
+const getStreak = () => Serie.read(); // Serie + Serienschutz liegen in serie.js
 const streakNow = () => { const s = getStreak(); return s.last === TODAY || s.last === YESTERDAY ? s.count : 0; };
 const doneToday = () => getStreak().last === TODAY;
 
 function markLearned() {
-  const s = getStreak();
-  if (s.last === TODAY) return;
-  s.count = s.last === YESTERDAY ? s.count + 1 : 1;
-  s.best = Math.max(s.best || 0, s.count);
-  s.last = TODAY;
-  store.set("faktum-streak", s);
+  if (doneToday()) return;
+  const s = Serie.learn();
   syncStreak(); // Worker weiß dann, dass heute keine Abend-Erinnerung nötig ist
   const hour = new Date().getHours();
   if (hour < 8) bumpStat((st) => st.early++);
@@ -176,12 +172,14 @@ function markLearned() {
   const btn = $("#feed .post.daily .learn");
   if (btn) { btn.classList.add("done"); btn.textContent = t("doneStreak", { n: s.count, d: dayWord(s.count) }); }
   toast(s.count === 1 ? t("streakStart") : s.count === s.best && s.count > 1 ? t("streakRecord", { n: s.count }) : t("streakN", { n: s.count }));
+  if (s.earned) setTimeout(() => toast(t("freezeEarned", { n: s.freeze, m: FREEZE_MAX })), 2800);
 }
 
 function renderStreak(pop = false) {
   const b = $("#btn-streak");
   const n = streakNow();
   b.querySelector("b").textContent = n;
+  b.classList.toggle("frozen", getStreak().freeze > 0 && n > 0);
   b.classList.toggle("lit", doneToday());
   b.setAttribute("aria-label", t("streakAriaN", { n }));
   if (pop) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
@@ -191,9 +189,10 @@ function streakInfo() {
   const s = getStreak(), n = streakNow();
   const msg = doneToday()
     ? t("streakInfoDone", { n, d: dayWord(n), b: s.best })
-    : n ? t("streakInfoRisk", { n })
+    : n ? t(s.freeze ? "streakInfoSafe" : "streakInfoRisk", { n })
     : t("streakInfoNone");
-  toast(msg);
+  const shield = s.freeze ? " · " + t("freezeHave", { n: s.freeze }) : "";
+  toast(msg + shield);
   if (!doneToday()) { showView("feed"); if (activeCat !== "alle") { activeCat = "alle"; renderStories(); resetFeed(); } }
 }
 
@@ -799,6 +798,7 @@ function profileData() {
     read: readIds.length,
     sure: Object.values(l).filter((c) => c.box >= SURE_BOX).length,
     streak: streakNow(), best: Math.max(streak.best || 0, streakNow()),
+    freeze: streak.freeze, freezeSaved: streak.saved,
     mythRight: myth.right, mythAnswered: myth.answered,
     saved: saves.size, perCat, totalCat,
     catsTouched: Object.keys(totalCat).filter((k) => perCat[k] >= 3).length,
@@ -828,6 +828,7 @@ const BADGES = [
   { id: "streak14", g: "streak", icon: "⚡", goal: 14,  val: (d) => d.best },
   { id: "streak30", g: "streak", icon: "🏆", goal: 30,  val: (d) => d.best },
   { id: "streak100",g: "streak", icon: "💎", goal: 100, val: (d) => d.best },
+  { id: "frozen",   g: "streak", icon: "🧊", goal: 1,   val: (d) => d.freezeSaved },
   { id: "days30",   g: "streak", icon: "📅", goal: 30,  val: (d) => d.days },
   { id: "days100",  g: "streak", icon: "🫶", goal: 100, val: (d) => d.days },
   { id: "sure10",   g: "memory", icon: "🧠", goal: 10,  val: (d) => d.sure },
@@ -1028,7 +1029,7 @@ function renderProfile() {
     <div class="quiz-stats profile-stats">
       ${stat(fmt(d.read), t("statRead"))}
       ${stat(fmt(d.sure), t("statSure"))}
-      ${stat(`${d.streak}<small>🔥</small>`, t("pStreak", { b: d.best }))}
+      ${stat(`${d.streak}<small>🔥</small>`, t("pStreak", { b: d.best }) + (d.freeze ? ` · 🧊 ${d.freeze}` : ""))}
       ${stat(rate(d.quizRight, d.quizAnswered), t("pQuiz"))}
       ${stat(rate(d.mythRight, d.mythAnswered), t("pMyth"))}
       ${stat(fmt(d.days), t(d.days === 1 ? "pDays1" : "pDays"))}
@@ -1180,7 +1181,7 @@ async function syncStreak() {
     const sub = await currentSub();
     if (!sub) return;
     const s = getStreak();
-    await postJSON("/streak", { endpoint: sub.endpoint, last: s.last, count: s.count, lang: LANG });
+    await postJSON("/streak", { endpoint: sub.endpoint, last: s.last, count: s.count, freeze: s.freeze, lang: LANG });
   } catch {}
 }
 
@@ -1237,6 +1238,7 @@ async function toggleBell() {
   for (const id of Object.keys(feedSeen)) if (!ids.has(id)) delete feedSeen[id];
   store.set("faktum-seen", feedSeen);
   DAILY = pickDaily();
+  const rescued = Serie.bridge(); // verpasste Tage mit Serienschutz überbrücken
   renderStreak();
   renderStories();
   resetFeed();
@@ -1246,7 +1248,8 @@ async function toggleBell() {
   checkBadges(true);
   renderMeTab();
   const fresh = FACTS.filter((f) => f.added === TODAY).length;
-  if (fresh) toast(t("freshToday", { n: fresh }));
+  if (rescued) toast(t(rescued === 1 ? "freezeUsed1" : "freezeUsed", { n: rescued, s: streakNow() }));
+  else if (fresh) toast(t("freshToday", { n: fresh }));
 })();
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {

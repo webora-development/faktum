@@ -19,6 +19,7 @@ const TXT = {
     share: "Ergebnis teilen", copied: "Ergebnis kopiert – jetzt einfügen und teilen",
     globe: "Auf dem Globus ansehen", factsAbout: (c) => `Das steckte hinter ${c}`, source: "Quelle",
     played: "Gespielt", winRate: "Gelöst", cur: "Serie", best: "Rekord",
+    freezeEarned: "🧊 Serienschutz verdient – er rettet einen verpassten Tag",
     next: "Nächstes Rätsel in", streak: (n) => `🔥 Zählt für deine Serie: ${n} ${n === 1 ? "Tag" : "Tage"}`,
     error: "Das Rätsel konnte nicht geladen werden. Bist du online?",
     cont: { AF: "Afrika", AS: "Asien", EU: "Europa", NA: "Nord- und Mittelamerika", SA: "Südamerika", OC: "Ozeanien" },
@@ -35,6 +36,7 @@ const TXT = {
     share: "Share result", copied: "Result copied – paste it anywhere",
     globe: "See it on the globe", factsAbout: (c) => `The facts about ${c}`, source: "Source",
     played: "Played", winRate: "Solved", cur: "Streak", best: "Best",
+    freezeEarned: "🧊 Streak freeze earned – it saves one missed day",
     next: "Next puzzle in", streak: (n) => `🔥 Counts for your streak: ${n} ${n === 1 ? "day" : "days"}`,
     error: "The puzzle couldn't be loaded. Are you online?",
     cont: { AF: "Africa", AS: "Asia", EU: "Europe", NA: "North & Central America", SA: "South America", OC: "Oceania" },
@@ -87,12 +89,8 @@ const getStats = () => ({ played: 0, won: 0, cur: 0, best: 0, lastWon: 0, dist: 
 
 // Gelöstes oder gespieltes Rätsel zählt wie der Fakt des Tages für die Serie (gleiche Logik wie app.js)
 function markLearned() {
-  const s = store.get("faktum-streak", { last: "", count: 0, best: 0 });
-  if (s.last === TODAY) return s.count;
-  s.count = s.last === YESTERDAY ? s.count + 1 : 1;
-  s.best = Math.max(s.best || 0, s.count);
-  s.last = TODAY;
-  store.set("faktum-streak", s);
+  const s = Serie.learn(); // inkl. Serienschutz, siehe serie.js
+  if (s.earned) setTimeout(() => toast(TXT.freezeEarned), 2800);
   return s.count;
 }
 

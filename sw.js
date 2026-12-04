@@ -1,6 +1,6 @@
 // Einfacher Offline-Cache: App-Dateien einmal speichern, danach auch ohne Netz nutzbar.
-const CACHE = "faktum-v24";
-const FILES = ["./", "index.html", "style.css", "app.js", "i18n.js", "cats.js", "facts.json", "myths.json", "quiz.json", "manifest.json", "icon.svg", "icon-192.png", "welt.html", "welt.css", "welt.js", "raetsel.html", "raetsel.css", "raetsel.js", "raetsel.json", "theme.js"];
+const CACHE = "faktum-v25";
+const FILES = ["./", "index.html", "style.css", "app.js", "i18n.js", "cats.js", "facts.json", "myths.json", "quiz.json", "manifest.json", "icon.svg", "icon-192.png", "welt.html", "welt.css", "welt.js", "raetsel.html", "raetsel.css", "raetsel.js", "raetsel.json", "theme.js", "serie.js"];
 
 // Push-Benachrichtigung vom faktum-push-Worker anzeigen
 self.addEventListener("push", (e) => {

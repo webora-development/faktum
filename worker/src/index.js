@@ -5,7 +5,7 @@
 // POST /streak       Gerät meldet seinen Serienstand (nur für schon gespeicherte Abos)
 // Cron (morgens)     prüft facts.json; gibt es heute neue Fakten und wurde heute noch nicht
 //                    benachrichtigt → Nachricht an alle Abos.
-// Cron (abends)      erinnert Geräte, deren Serie gestern zuletzt weiterlief und heute
+// Cron (abends)      erinnert Geräte, deren Serie (ggf. mit Serienschutz) noch lebt und heute
 //                    reißen würde.
 //
 // Es gibt bewusst keinen "Sende an alle"-Endpunkt: Gesendet wird nur, wenn sich facts.json
@@ -77,18 +77,27 @@ async function sendToAll(env, pick, ttl) {
 
 // Abends: Serie lief zuletzt gestern weiter, heute noch nichts gelernt → sie reißt um Mitternacht
 async function remindStreaks(env) {
-  const today = todayBerlin(), yesterday = dayBerlin(-1);
+  const today = todayBerlin();
   if ((await env.SUBS.get("last-reminded")) === today) return "heute schon erinnert";
   const result = await sendToAll(env, (rec) => {
     const s = rec.streak;
-    if (!s || s.last !== yesterday || !(s.count >= 1)) return null;
+    if (!s || !(s.count >= 1) || !s.last) return null;
+    // Tage seit dem letzten Lernen (1 = gestern). Mit Serienschutz darf die Lücke größer sein.
+    const gap = Math.round((Date.parse(today) - Date.parse(s.last)) / 864e5);
+    const freeze = s.freeze || 0;
+    if (gap < 1 || gap > 1 + freeze) return null;
+    const safe = gap <= freeze; // Schutz reicht auch für heute noch
     const en = rec.lang === "en";
     const n = s.count;
     return {
       title: en ? `🔥 Your ${n}-day streak is at risk` : `🔥 Deine ${n}-Tage-Serie wackelt`,
-      body: en
-        ? "It ends at midnight. One fact is all it takes."
-        : "Um Mitternacht reißt sie. Ein Fakt reicht, um sie zu retten.",
+      body: safe
+        ? en
+          ? "Your streak freeze will cover today – but one fact keeps it for later."
+          : "Dein Serienschutz fängt heute noch ab – mit einem Fakt sparst du ihn dir auf."
+        : en
+          ? "It ends at midnight. One fact is all it takes."
+          : "Um Mitternacht reißt sie. Ein Fakt reicht, um sie zu retten.",
       url: env.APP_URL,
       tag: "faktum-serie",
     };
@@ -152,6 +161,7 @@ export default {
     if (req.method === "POST" && pathname === "/streak") {
       const body = await req.json().catch(() => null);
       const last = String(body?.last || ""), count = Number(body?.count);
+      const freeze = Math.min(2, Math.max(0, Number(body?.freeze) | 0)); // Serienschutz-Vorrat
       // last = "" heißt: noch keine Serie – dann nur die Sprache abgleichen
       const noStreak = last === "" && count === 0;
       if (!body?.endpoint || (!noStreak && !/^\d{4}-\d{2}-\d{2}$/.test(last)) || !Number.isInteger(count) || count < 0 || count > 100000)
@@ -160,9 +170,9 @@ export default {
       const rec = await env.SUBS.get(key, "json");
       if (!rec) return json({ ok: false, error: "kein Abo" }, 404, headers); // nur bekannte Geräte
       const lang = body.lang === "en" ? "en" : "de";
-      if ((noStreak || (rec.streak?.last === last && rec.streak?.count === count)) && rec.lang === lang)
+      if ((noStreak || (rec.streak?.last === last && rec.streak?.count === count && (rec.streak?.freeze || 0) === freeze)) && rec.lang === lang)
         return json({ ok: true, unchanged: true }, 200, headers); // spart KV-Schreibvorgänge
-      if (!noStreak) rec.streak = { last, count };
+      if (!noStreak) rec.streak = { last, count, freeze };
       rec.lang = lang;
       await env.SUBS.put(key, JSON.stringify(rec));
       return json({ ok: true }, 200, headers);
