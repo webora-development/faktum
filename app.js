@@ -959,6 +959,11 @@ $("#me-form").addEventListener("submit", (e) => {
 
 $("#profile-body").addEventListener("click", (e) => {
   if (e.target.closest('[data-act="edit-me"]')) openMeEditor();
+  const th = e.target.closest("[data-theme-set]");
+  if (th) {
+    window.THEME?.set(th.dataset.themeSet);
+    for (const b of document.querySelectorAll("[data-theme-set]")) { const on = b === th; b.classList.toggle("on", on); b.setAttribute("aria-checked", on); }
+  }
 });
 
 function renderProfile() {
@@ -1025,6 +1030,14 @@ function renderProfile() {
           <span>${t("d_" + b.id, { n: b.goal })}</span>
           ${foot}
         </div>`;
+      }).join("")}
+    </div>
+
+    <h3>${t("pTheme")}</h3>
+    <div class="seg" role="radiogroup" aria-label="${t("pTheme")}">
+      ${[["system", "◐"], ["light", "☀︎"], ["dark", "☾"]].map(([v, i]) => {
+        const on = window.THEME?.get() === v;
+        return `<button role="radio" aria-checked="${on}" class="${on ? "on" : ""}" data-theme-set="${v}"><span aria-hidden="true">${i}</span> ${t("th" + v[0].toUpperCase() + v.slice(1))}</button>`;
       }).join("")}
     </div>`;
 }

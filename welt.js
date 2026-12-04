@@ -37,9 +37,14 @@ $("#w-back").setAttribute("aria-label", TXT.back);
 $("#w-dice").setAttribute("aria-label", TXT.dice);
 $("#w-close").setAttribute("aria-label", TXT.close);
 
-const COLORS = {
+// Globusfarben je nach Hell/Dunkel (theme.js setzt data-theme schon im <head>)
+const LIGHT = document.documentElement.dataset.theme === "light";
+const COLORS = LIGHT ? {
+  land: "#cbc5b9", landFacts: "#ff4d6d", hover: "#f2b632", selected: "#f2b632",
+  stroke: "rgba(246,244,239,.95)", side: "rgba(0,0,0,.12)", ocean: "#e7e3da", glow: "#ff8fa3", emissive: "#55524b",
+} : {
   land: "#34323f", landFacts: "#ff4d6d", hover: "#ffd166", selected: "#ffd166",
-  stroke: "rgba(11,11,15,.9)", side: "rgba(0,0,0,.35)", ocean: "#12131b", glow: "#ff4d6d",
+  stroke: "rgba(11,11,15,.9)", side: "rgba(0,0,0,.35)", ocean: "#12131b", glow: "#ff4d6d", emissive: "#0e0f16",
 };
 
 let FACTS = {};
@@ -146,7 +151,7 @@ function buildGlobe(features, points) {
   // Ozean: schlichte dunkle Kugel statt Satellitenfoto
   const mat = globe.globeMaterial();
   mat.color?.set(COLORS.ocean);
-  if (mat.emissive) { mat.emissive.set("#0e0f16"); }
+  if (mat.emissive) { mat.emissive.set(COLORS.emissive); }
   if ("shininess" in mat) mat.shininess = 4;
 
   const controls = globe.controls();
