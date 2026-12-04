@@ -959,6 +959,9 @@ $("#me-form").addEventListener("submit", (e) => {
 
 $("#profile-body").addEventListener("click", (e) => {
   if (e.target.closest('[data-act="edit-me"]')) openMeEditor();
+  if (e.target.closest("#set-push")) toggleBell();
+  const lg = e.target.closest("[data-lang-set]");
+  if (lg && lg.dataset.langSet !== LANG) setLang(lg.dataset.langSet);
   const th = e.target.closest("[data-theme-set]");
   if (th) {
     window.THEME?.set(th.dataset.themeSet);
@@ -1033,13 +1036,30 @@ function renderProfile() {
       }).join("")}
     </div>
 
-    <h3>${t("pTheme")}</h3>
-    <div class="seg" role="radiogroup" aria-label="${t("pTheme")}">
-      ${[["system", "◐"], ["light", "☀︎"], ["dark", "☾"]].map(([v, i]) => {
-        const on = window.THEME?.get() === v;
-        return `<button role="radio" aria-checked="${on}" class="${on ? "on" : ""}" data-theme-set="${v}"><span aria-hidden="true">${i}</span> ${t("th" + v[0].toUpperCase() + v.slice(1))}</button>`;
-      }).join("")}
+    <h3>${t("pSettings")}</h3>
+    <div class="settings">
+      <div class="set-row">
+        <span class="set-label">${t("pTheme")}</span>
+        <div class="seg" role="radiogroup" aria-label="${t("pTheme")}">
+          ${[["system", "◐"], ["light", "☀︎"], ["dark", "☾"]].map(([v, i]) => {
+            const on = window.THEME?.get() === v;
+            return `<button role="radio" aria-checked="${on}" class="${on ? "on" : ""}" data-theme-set="${v}"><span aria-hidden="true">${i}</span> ${t("th" + v[0].toUpperCase() + v.slice(1))}</button>`;
+          }).join("")}
+        </div>
+      </div>
+      <div class="set-row">
+        <span class="set-label">${t("pLang")}</span>
+        <div class="seg seg-2" role="radiogroup" aria-label="${t("pLang")}">
+          ${[["de", "Deutsch"], ["en", "English"]].map(([v, label]) =>
+            `<button role="radio" aria-checked="${LANG === v}" class="${LANG === v ? "on" : ""}" data-lang-set="${v}" lang="${v}">${label}</button>`).join("")}
+        </div>
+      </div>
+      <button class="set-row set-push" id="set-push" role="switch" aria-checked="false">
+        <span class="set-text"><b>${t("pPush")}</b><small>${t("pPushSub")}</small></span>
+        <span class="switch" aria-hidden="true"></span>
+      </button>
     </div>`;
+  setTimeout(updateBell); // Schalter-Zustand nachladen (fragt das Push-Abo ab)
 }
 
 // ---------- Events ----------
@@ -1086,7 +1106,6 @@ document.querySelectorAll(".tab").forEach((t) =>
 
 $("#btn-streak").addEventListener("click", streakInfo);
 $("#btn-shuffle").addEventListener("click", () => { resetFeed(); toast(t("shuffled")); });
-$("#btn-lang").addEventListener("click", () => setLang(LANG === "en" ? "de" : "en"));
 
 new IntersectionObserver((entries) => {
   if (entries[0].isIntersecting && !$("#feed").hidden) loadMore(4);
@@ -1119,14 +1138,14 @@ async function syncStreak() {
   } catch {}
 }
 
+// Schalter „Mitteilungen“ im Profil. Kann das Gerät kein Push, erklärt ein Tipp darauf den Grund.
 async function updateBell() {
-  const bell = $("#btn-bell");
-  // Glocke immer zeigen – kann das Gerät kein Push, erklärt ein Tipp darauf den Grund
-  bell.hidden = false;
-  bell.classList.toggle("unsupported", !pushSupported);
+  const sw = $("#set-push");
+  if (!sw) return;
+  sw.classList.toggle("unsupported", !pushSupported);
   const on = pushSupported && Notification.permission === "granted" && !!(await currentSub());
-  bell.classList.toggle("on", on);
-  bell.setAttribute("aria-label", on ? t("bellOff") : t("bellOn"));
+  sw.classList.toggle("on", on);
+  sw.setAttribute("aria-checked", on);
 }
 
 async function toggleBell() {
@@ -1162,7 +1181,6 @@ async function toggleBell() {
   }
   updateBell();
 }
-$("#btn-bell").addEventListener("click", toggleBell);
 
 // ---------- Start ----------
 (async function init() {

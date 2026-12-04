@@ -1,4 +1,4 @@
-// Sprache: Deutsch oder Englisch. Gewählt wird über den DE/EN-Knopf oben, gemerkt in localStorage.
+// Sprache: Deutsch oder Englisch. Gewählt wird im Profil unter „Einstellungen“, gemerkt in localStorage.
 // Beim ersten Start entscheidet die Browsersprache. Inhalte (Fakten, Quiz, Mythen) tragen ihre englische
 // Fassung im Feld "en" – fehlt sie, wird der Eintrag im englischen Modus ausgeblendet.
 window.LANG = localStorage.getItem("faktum-lang") || (/^de\b/i.test(navigator.language || "") ? "de" : "en");
@@ -20,6 +20,7 @@ const STRINGS = {
     st_explorer: "Entdecker", st_nature: "Naturliebhaber", st_space: "Sternengucker", st_animals: "Tierfreund", st_history: "Geschichtsfan",
     st_tech: "Technikfan", st_foodie: "Feinschmecker", st_curious: "Wissensdurstig", st_myth: "Mythenjäger", st_quiz: "Quizfan",
     st_words: "Wortakrobat", st_nightowl: "Nachteule", st_earlybird: "Frühaufsteher", st_knowitall: "Besserwisser",
+    pSettings: "Einstellungen", pLang: "Sprache", pPush: "Mitteilungen", pPushSub: "Neue Fakten am Morgen, Serien-Erinnerung am Abend",
     pTheme: "Darstellung", thSystem: "Automatisch", thLight: "Hell", thDark: "Dunkel",
     tabProfile: "Profil", profileTitle: "Dein Profil", badgeNew: "{i} Neues Abzeichen: {b}", locked: "noch offen",
     rank0: "Neugierig", rank1: "Entdecker", rank2: "Spurensucher", rank3: "Kenner", rank4: "Gelehrter", rank5: "Wandelndes Lexikon",
@@ -94,6 +95,7 @@ const STRINGS = {
     st_explorer: "Explorer", st_nature: "Nature lover", st_space: "Stargazer", st_animals: "Animal friend", st_history: "History buff",
     st_tech: "Tech fan", st_foodie: "Foodie", st_curious: "Curious mind", st_myth: "Myth hunter", st_quiz: "Quiz fan",
     st_words: "Word nerd", st_nightowl: "Night owl", st_earlybird: "Early bird", st_knowitall: "Know-it-all",
+    pSettings: "Settings", pLang: "Language", pPush: "Notifications", pPushSub: "New facts in the morning, streak reminder in the evening",
     pTheme: "Appearance", thSystem: "Auto", thLight: "Light", thDark: "Dark",
     tabProfile: "Profile", profileTitle: "Your profile", badgeNew: "{i} New badge: {b}", locked: "locked",
     rank0: "Curious", rank1: "Explorer", rank2: "Detective", rank3: "Connoisseur", rank4: "Scholar", rank5: "Walking Encyclopedia",
