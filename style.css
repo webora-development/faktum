@@ -279,6 +279,12 @@ svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width:
 .rank-text span { font-size: 13px; color: var(--muted); }
 .rank-text .bar { margin-top: 4px; }
 .profile-stats { margin: 12px 0 0; }
+.freeze-card { display: flex; gap: 14px; align-items: center; margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.freeze-card .rank-text b { font-size: 17px; }
+.freeze-cubes { display: flex; gap: 2px; font-size: 24px; }
+.freeze-cubes i { font-style: normal; filter: grayscale(1); opacity: .3; }
+.freeze-cubes i.on { filter: none; opacity: 1; }
+.freeze-card small { display: block; margin-top: 6px; font-size: 11px; line-height: 1.35; color: var(--muted); }
 .profile-stats small { font-size: 14px; margin-left: 2px; }
 .react-stats { padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; font-size: 13.5px; color: var(--muted); }
 .react-stats b { color: var(--text); }

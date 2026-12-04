@@ -185,13 +185,17 @@ function renderStreak(pop = false) {
   if (pop) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
 }
 
+// Wie viele gelernte Tage noch fehlen, bis der nächste Serienschutz dazukommt
+const freezeLeft = () => FREEZE_EVERY - (streakNow() % FREEZE_EVERY);
+
 function streakInfo() {
   const s = getStreak(), n = streakNow();
   const msg = doneToday()
     ? t("streakInfoDone", { n, d: dayWord(n), b: s.best })
     : n ? t(s.freeze ? "streakInfoSafe" : "streakInfoRisk", { n })
     : t("streakInfoNone");
-  const shield = s.freeze ? " · " + t("freezeHave", { n: s.freeze }) : "";
+  const left = freezeLeft();
+  const shield = " · " + (s.freeze ? t("freezeHave", { n: s.freeze }) : t("freezeNext", { n: left, d: dayWord(left) }));
   toast(msg + shield);
   if (!doneToday()) { showView("feed"); if (activeCat !== "alle") { activeCat = "alle"; renderStories(); resetFeed(); } }
 }
@@ -1005,6 +1009,22 @@ $("#profile-body").addEventListener("click", (e) => {
   }
 });
 
+// Serienschutz im Profil: Vorrat als Eiswürfel + Fortschritt bis zum nächsten
+function freezeCardHTML(d) {
+  const left = freezeLeft(), full = d.freeze >= FREEZE_MAX;
+  const cubes = Array.from({ length: FREEZE_MAX }, (_, i) => `<i class="${i < d.freeze ? "on" : ""}">🧊</i>`).join("");
+  return `
+    <div class="freeze-card">
+      <div class="freeze-cubes">${cubes}</div>
+      <div class="rank-text">
+        <b>${t("freezeTitle", { n: d.freeze, m: FREEZE_MAX })}</b>
+        <span>${full ? t("freezeFull", { m: FREEZE_MAX }) : t("freezeNext", { n: left, d: dayWord(left) }).replace(/^🧊 /, "")}</span>
+        ${full ? "" : `<div class="bar"><i style="width:${Math.round(((FREEZE_EVERY - left) / FREEZE_EVERY) * 100)}%"></i></div>`}
+        <small>${t("freezeHow", { n: FREEZE_EVERY })}</small>
+      </div>
+    </div>`;
+}
+
 function renderProfile() {
   $('.tab[data-view="profile"]').classList.remove("dot-new");
   const d = profileData();
@@ -1029,11 +1049,13 @@ function renderProfile() {
     <div class="quiz-stats profile-stats">
       ${stat(fmt(d.read), t("statRead"))}
       ${stat(fmt(d.sure), t("statSure"))}
-      ${stat(`${d.streak}<small>🔥</small>`, t("pStreak", { b: d.best }) + (d.freeze ? ` · 🧊 ${d.freeze}` : ""))}
+      ${stat(`${d.streak}<small>🔥</small>`, t("pStreak", { b: d.best }))}
       ${stat(rate(d.quizRight, d.quizAnswered), t("pQuiz"))}
       ${stat(rate(d.mythRight, d.mythAnswered), t("pMyth"))}
       ${stat(fmt(d.days), t(d.days === 1 ? "pDays1" : "pDays"))}
     </div>
+
+    ${freezeCardHTML(d)}
 
     <h3>${t("pReacts")}</h3>
     ${d.wow + d.known ? `
