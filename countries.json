@@ -3803,5 +3803,35 @@
         }
       }
     ]
+  },
+  "ES": {
+    "added": "2026-12-05",
+    "facts": [
+      {
+        "fact": "Der Bau der Sagrada Família begann 1882 – aber nicht mit Gaudí.",
+        "detail": "Der Grundstein wurde am 19. März 1882 gelegt, zuerst plante Architekt Francisco de Paula del Villar. Gaudí übernahm 1883 und änderte den Entwurf grundlegend.",
+        "source": "Sagrada Família (Basílica)",
+        "url": "https://sagradafamilia.org/en/history-of-the-temple",
+        "en": {
+          "fact": "Construction of the Sagrada Família began in 1882 – but not with Gaudí.",
+          "detail": "The foundation stone was laid on 19 March 1882, and architect Francisco de Paula del Villar planned it first. Gaudí took over in 1883 and fundamentally changed the design."
+        }
+      }
+    ]
+  },
+  "TR": {
+    "added": "2026-12-05",
+    "facts": [
+      {
+        "fact": "In der Türkei steht ein Steinheiligtum, das rund 6.000 Jahre älter ist als Stonehenge.",
+        "detail": "Göbekli Tepe stammt laut UNESCO aus der Zeit zwischen 9600 und 8200 vor Christus. Seit 2018 gehört es zum Welterbe.",
+        "source": "UNESCO Welterbezentrum",
+        "url": "https://whc.unesco.org/document/160483",
+        "en": {
+          "fact": "Turkey is home to a stone sanctuary about 6,000 years older than Stonehenge.",
+          "detail": "According to UNESCO, Göbekli Tepe dates from between 9600 and 8200 BC. It has been a World Heritage Site since 2018."
+        }
+      }
+    ]
   }
 }
