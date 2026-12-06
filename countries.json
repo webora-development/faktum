@@ -3833,5 +3833,35 @@
         }
       }
     ]
+  },
+  "NP": {
+    "added": "2026-12-06",
+    "facts": [
+      {
+        "fact": "Nepals Flagge ist die einzige Nationalflagge, die nicht rechteckig ist.",
+        "detail": "Sie besteht aus zwei übereinanderliegenden Wimpeln. Ihre heutige Form hat sie seit dem 16. Dezember 1962.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/topic/flag-of-Nepal",
+        "en": {
+          "fact": "Nepal's flag is the only national flag that isn't rectangular.",
+          "detail": "It is made of two stacked pennants. It has had its current form since December 16, 1962."
+        }
+      }
+    ]
+  },
+  "AT": {
+    "added": "2026-12-06",
+    "facts": [
+      {
+        "fact": "In Wien steht die Kaffeehauskultur auf der Liste des immateriellen Kulturerbes.",
+        "detail": "Seit 2011 ist sie im österreichischen UNESCO-Verzeichnis eingetragen.",
+        "source": "Österreichische UNESCO-Kommission",
+        "url": "https://www.unesco.at/en/culture/intangible-cultural-heritage/inventory/element/viennese-coffee-house-culture",
+        "en": {
+          "fact": "In Vienna, coffeehouse culture is on the list of intangible cultural heritage.",
+          "detail": "Since 2011 it has been entered in Austria's UNESCO inventory."
+        }
+      }
+    ]
   }
 }
