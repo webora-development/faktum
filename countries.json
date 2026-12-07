@@ -3863,5 +3863,35 @@
         }
       }
     ]
+  },
+  "GB": {
+    "added": "2026-12-07",
+    "facts": [
+      {
+        "fact": "„Big Ben“ ist eigentlich der Name der Glocke, nicht des Turms.",
+        "detail": "Der Name gehört zur Großen Glocke im Turm des Parlaments. Der Turm selbst heißt seit 2012 Elizabeth Tower.",
+        "source": "Encyclopaedia Britannica",
+        "url": "https://www.britannica.com/topic/Big-Ben-clock-London",
+        "en": {
+          "fact": "“Big Ben” is actually the name of the bell, not the tower.",
+          "detail": "The name belongs to the Great Bell inside the Parliament tower. The tower itself has been called Elizabeth Tower since 2012."
+        }
+      }
+    ]
+  },
+  "SG": {
+    "added": "2026-12-07",
+    "facts": [
+      {
+        "fact": "In Singapur ist der Verkauf von Kaugummi seit 1992 verboten.",
+        "detail": "Seit 2004 gibt es eine Ausnahme für Gesundheits-Kaugummi wie Zahnpflege- oder Nikotinkaugummi, den man beim Arzt oder in der Apotheke bekommt. Die Einfuhr anderer Sorten bleibt verboten.",
+        "source": "Wikipedia: Chewing gum sales ban in Singapore",
+        "url": "https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore",
+        "en": {
+          "fact": "Selling chewing gum has been banned in Singapore since 1992.",
+          "detail": "Since 2004 there has been an exception for health gum such as dental or nicotine gum, which you get from a doctor or pharmacist. Importing other kinds remains prohibited."
+        }
+      }
+    ]
   }
 }
