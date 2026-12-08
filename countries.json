@@ -3893,5 +3893,37 @@
         }
       }
     ]
+  },
+  "PL": {
+    "added": "2026-12-08",
+    "updated": "2026-12-08",
+    "facts": [
+      {
+        "fact": "Im Salzbergwerk Wieliczka wurde vom 13. Jahrhundert bis 1996 durchgehend Salz abgebaut.",
+        "detail": "Das Bergwerk bei Krakau gehört seit 1978 zum UNESCO-Welterbe. Unter Tage gibt es unter anderem eine große Kapelle für die Schutzheilige der Salzbergleute, die Heilige Kinga.",
+        "source": "Britannica; Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wieliczka_Salt_Mine",
+        "en": {
+          "fact": "At the Wieliczka Salt Mine, salt was mined continuously from the 13th century until 1996.",
+          "detail": "The mine near Kraków has been a UNESCO World Heritage Site since 1978. Underground there is, among other things, a large chapel for Saint Kinga, the patron saint of salt miners."
+        }
+      }
+    ]
+  },
+  "LK": {
+    "added": "2026-12-08",
+    "updated": "2026-12-08",
+    "facts": [
+      {
+        "fact": "Die Felsenfestung Sigiriya in Sri Lanka stammt aus dem 5. Jahrhundert.",
+        "detail": "Sie wird König Kassapa zugeschrieben, der den Felsen zu seiner Residenz machte. Am Fuß liegen Wassergärten, und die Anlage gehört seit 1982 zum UNESCO-Welterbe.",
+        "source": "Britannica",
+        "url": "https://www.britannica.com/place/Sigiriya",
+        "en": {
+          "fact": "The rock fortress of Sigiriya in Sri Lanka dates from the 5th century.",
+          "detail": "It is attributed to King Kasyapa, who made the rock his residence. Water gardens lie at its foot, and the site has been a UNESCO World Heritage Site since 1982."
+        }
+      }
+    ]
   }
 }
