@@ -3925,5 +3925,37 @@
         }
       }
     ]
+  },
+  "RU": {
+    "added": "2026-12-09",
+    "updated": "2026-12-09",
+    "facts": [
+      {
+        "fact": "Russland erstreckt sich über elf Zeitzonen.",
+        "detail": "Sie reichen von UTC+2 in Kaliningrad bis UTC+12 auf Kamtschatka. Der Zeitunterschied zwischen beiden beträgt zehn Stunden.",
+        "source": "timeanddate.com",
+        "url": "https://timeanddate.com/time/zone/russia",
+        "en": {
+          "fact": "Russia spans eleven time zones.",
+          "detail": "They range from UTC+2 in Kaliningrad to UTC+12 on Kamchatka. The time difference between the two is ten hours."
+        }
+      }
+    ]
+  },
+  "NA": {
+    "added": "2026-12-09",
+    "updated": "2026-12-09",
+    "facts": [
+      {
+        "fact": "Die Namib in Namibia gilt als älteste Wüste der Erde.",
+        "detail": "Sie ist rund 55 Millionen Jahre alt. Der Kern der Dünen ist laut ESA mindestens 21 Millionen Jahre alt, der jüngere Sand darauf rund 5 Millionen Jahre.",
+        "source": "ESA",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2020/04/Namib_Desert",
+        "en": {
+          "fact": "The Namib in Namibia is considered the oldest desert on Earth.",
+          "detail": "It is about 55 million years old. According to ESA, the core of the dunes is at least 21 million years old, and the younger sand on top about 5 million years."
+        }
+      }
+    ]
   }
 }
