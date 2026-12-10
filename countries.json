@@ -3957,5 +3957,37 @@
         }
       }
     ]
+  },
+  "HU": {
+    "added": "2026-12-10",
+    "updated": "2026-12-10",
+    "facts": [
+      {
+        "fact": "Der Zauberwürfel wurde 1974 von einem ungarischen Architekturprofessor in Budapest erfunden.",
+        "detail": "Ernő Rubik wollte seinen Studierenden damit Form und Raum greifbar machen. In Ungarn hieß er zuerst „Magic Cube“, bevor er 1980 weltweit als Rubik's Cube auf den Markt kam.",
+        "source": "Guinness World Records / Smithsonian Magazine",
+        "url": "https://www.guinnessworldrecords.com/world-records/463090-first-rubiks-cube",
+        "en": {
+          "fact": "The Rubik's Cube was invented in 1974 in Budapest by a Hungarian professor of architecture.",
+          "detail": "Ernő Rubik wanted to give his students a hands-on model of form and space. In Hungary it was first called the \"Magic Cube\" before reaching the world market in 1980 as the Rubik's Cube."
+        }
+      }
+    ]
+  },
+  "MY": {
+    "added": "2026-12-10",
+    "updated": "2026-12-10",
+    "facts": [
+      {
+        "fact": "Am Berg Kinabalu auf Borneo wachsen Schätzungen zufolge 5.000 bis 6.000 Pflanzenarten.",
+        "detail": "Die Unesco führt den Kinabalu-Park als Welterbe und nennt rund 1.000 Orchideenarten. Das sind mehr als die Hälfte aller Familien der Blütenpflanzen.",
+        "source": "UNESCO-Welterbezentrum",
+        "url": "https://whc.unesco.org/en/list/1012",
+        "en": {
+          "fact": "Mount Kinabalu on Borneo is estimated to be home to 5,000 to 6,000 plant species.",
+          "detail": "UNESCO lists Kinabalu Park as a World Heritage Site and mentions about 1,000 orchid species. The flora covers more than half of all flowering plant families."
+        }
+      }
+    ]
   }
 }
