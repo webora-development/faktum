@@ -3989,5 +3989,37 @@
         }
       }
     ]
+  },
+  "RO": {
+    "added": "2026-12-11",
+    "facts": [
+      {
+        "fact": "Auf dem „Fröhlichen Friedhof“ von Săpânța tragen die Grabkreuze lustige Verse.",
+        "detail": "Der Holzschnitzer Stan Ioan Pătraș begann 1935, bunte Eichenkreuze mit Bildern und humorvollen Grabsprüchen zu gestalten. Die Tradition läuft in der Region Maramureș bis heute weiter.",
+        "source": "Atlas Obscura",
+        "url": "https://www.atlasobscura.com/places/merry-cemetery",
+        "en": {
+          "fact": "On the “Merry Cemetery” of Săpânța, the grave crosses carry funny verses.",
+          "detail": "The woodcarver Stan Ioan Pătraș began making colorful oak crosses with pictures and humorous epitaphs in 1935. The tradition continues in the Maramureș region to this day."
+        }
+      }
+    ],
+    "updated": "2026-12-11"
+  },
+  "TN": {
+    "added": "2026-12-11",
+    "facts": [
+      {
+        "fact": "Der Wüstenplanet Tatooine aus Star Wars ist nach einer tunesischen Stadt benannt.",
+        "detail": "George Lucas lehnte den Namen an die Stadt Tataouine im Süden Tunesiens an. In der Region wurden später Szenen der Star-Wars-Filme gedreht.",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tatooine",
+        "en": {
+          "fact": "The desert planet Tatooine from Star Wars is named after a Tunisian town.",
+          "detail": "George Lucas based the name on the town of Tataouine in southern Tunisia. Scenes of the Star Wars films were later shot in the region."
+        }
+      }
+    ],
+    "updated": "2026-12-11"
   }
 }
