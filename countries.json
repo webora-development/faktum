@@ -4021,5 +4021,37 @@
       }
     ],
     "updated": "2026-12-11"
+  },
+  "MN": {
+    "added": "2026-12-12",
+    "updated": "2026-12-12",
+    "facts": [
+      {
+        "fact": "Das Naadam-Fest der Mongolei dreht sich um drei „Männerspiele“: Ringen, Pferderennen und Bogenschießen.",
+        "detail": "Die Pferderennen sind Querfeldeinrennen über 15 bis 30 Kilometer. Die UNESCO hat das Fest 2010 zum immateriellen Kulturerbe der Menschheit erklärt.",
+        "source": "UNESCO",
+        "url": "https://ich.unesco.org/en/RL/naadam-the-mongolian-festival-of-the-three-manly-games-00395",
+        "en": {
+          "fact": "Mongolia's Naadam festival revolves around three “manly games”: wrestling, horse racing and archery.",
+          "detail": "The horse races are cross-country events over 15 to 30 kilometres. UNESCO listed the festival as intangible cultural heritage of humanity in 2010."
+        }
+      }
+    ]
+  },
+  "LU": {
+    "added": "2026-12-12",
+    "updated": "2026-12-12",
+    "facts": [
+      {
+        "fact": "Luxemburgisch wurde erst 1984 per Gesetz zur Nationalsprache Luxemburgs.",
+        "detail": "Davor hatte die Sprache keinen offiziellen Status, in der Verwaltung waren Deutsch und Französisch üblich. Das Gesetz erkennt bis heute alle drei Sprachen als Verwaltungssprachen an.",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Languages_of_Luxembourg",
+        "en": {
+          "fact": "Luxembourgish only became Luxembourg's national language by law in 1984.",
+          "detail": "Before that, the language had no official status, and German and French were used in administration. The law still recognises all three languages as administrative languages."
+        }
+      }
+    ]
   }
 }
