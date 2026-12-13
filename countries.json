@@ -4053,5 +4053,37 @@
         }
       }
     ]
+  },
+  "AE": {
+    "added": "2026-12-13",
+    "updated": "2026-12-13",
+    "facts": [
+      {
+        "fact": "In den Emiraten brauchen Falken einen eigenen Pass, um zu reisen.",
+        "detail": "Seit 2002 stellen die Behörden Falkenpässe aus, damit Besitzer mit ihrem Vogel die Grenze überqueren können, ohne jedes Mal eine eigene Artenschutz-Genehmigung zu beantragen. Jeder Pass gehört zu einem Vogel mit Ring am Bein.",
+        "source": "Smithsonian Magazine",
+        "url": "https://www.smithsonianmag.com/smart-news/falcons-get-passports-stamp-out-smuggling-180956231/",
+        "en": {
+          "fact": "In the United Arab Emirates, falcons need their own passport to travel.",
+          "detail": "Since 2002 the authorities have issued falcon passports so owners can cross borders with their bird without applying for a separate wildlife-trade permit each time. Each passport belongs to one bird wearing a leg ring."
+        }
+      }
+    ]
+  },
+  "ZW": {
+    "added": "2026-12-13",
+    "updated": "2026-12-13",
+    "facts": [
+      {
+        "fact": "Simbabwe ist nach den Steinruinen von Great Zimbabwe benannt.",
+        "detail": "Der Name gilt meist als Shona-Wort für „Steinhäuser“. Das Land nahm ihn 1980 als Staatsnamen an.",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Zimbabwe_ruins",
+        "en": {
+          "fact": "Zimbabwe is named after the stone ruins of Great Zimbabwe.",
+          "detail": "The name is mostly read as a Shona word for “houses of stone”. The country adopted it as its national name in 1980."
+        }
+      }
+    ]
   }
 }
