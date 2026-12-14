@@ -4085,5 +4085,35 @@
         }
       }
     ]
+  },
+  "SK": {
+    "added": "2026-12-14",
+    "facts": [
+      {
+        "fact": "Bratislava und Wien liegen nur rund 60 Kilometer auseinander.",
+        "detail": "Die Hauptstädte der Slowakei und Österreichs gelten als die am nächsten beieinanderliegenden Hauptstädte Europas, Rom und den Vatikan ausgenommen.",
+        "source": "The Slovak Spectator",
+        "url": "https://spectator.sme.sk/c/20030257/vienna-is-like-a-second-home.html",
+        "en": {
+          "fact": "Bratislava and Vienna are only about 60 kilometers apart.",
+          "detail": "The capitals of Slovakia and Austria are considered the closest pair of capitals in Europe, not counting Rome and the Vatican."
+        }
+      }
+    ]
+  },
+  "PG": {
+    "added": "2026-12-14",
+    "facts": [
+      {
+        "fact": "Papua-Neuguineas Flagge wurde 1971 von einer 15-jährigen Schülerin entworfen.",
+        "detail": "Susan Karike gewann den Wettbewerb. Ihre Flagge zeigt das Kreuz des Südens und einen Paradiesvogel.",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Papua_New_Guinea",
+        "en": {
+          "fact": "Papua New Guinea's flag was designed in 1971 by a 15-year-old schoolgirl.",
+          "detail": "Susan Karike won the competition. Her flag shows the Southern Cross and a bird-of-paradise."
+        }
+      }
+    ]
   }
 }
