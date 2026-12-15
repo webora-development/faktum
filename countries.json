@@ -4115,5 +4115,37 @@
         }
       }
     ]
+  },
+  "BS": {
+    "added": "2026-12-15",
+    "updated": "2026-12-15",
+    "facts": [
+      {
+        "fact": "Auf den Bahamas liegt Dean's Blue Hole – ein Meerwasserloch, das über 200 Meter tief ist.",
+        "detail": "Es befindet sich bei Clarence Town auf der Insel Long Island und ist an der Oberfläche nur 25 bis 35 Meter breit. Wegen seiner Tiefe ist es ein Schauplatz für Freitauch-Weltrekorde.",
+        "source": "Wikipedia – Dean's Blue Hole",
+        "url": "https://en.wikipedia.org/wiki/Dean%27s_Blue_Hole",
+        "en": {
+          "fact": "The Bahamas are home to Dean's Blue Hole – a seawater sinkhole more than 200 meters deep.",
+          "detail": "It lies near Clarence Town on Long Island and is only 25 to 35 meters wide at the surface. Because of its depth, it is a venue for freediving world records."
+        }
+      }
+    ]
+  },
+  "UG": {
+    "added": "2026-12-15",
+    "updated": "2026-12-15",
+    "facts": [
+      {
+        "fact": "In Uganda stehen schneebedeckte Gipfel nur wenige Kilometer vom Äquator entfernt.",
+        "detail": "Der Nationalpark Rwenzori-Berge ist UNESCO-Welterbe. Sein höchster Gipfel, der Margherita Peak, ist 5.109 Meter hoch.",
+        "source": "UNESCO-Welterbezentrum",
+        "url": "https://whc.unesco.org/en/list/684/",
+        "en": {
+          "fact": "In Uganda, snow-capped peaks stand just a few kilometers from the equator.",
+          "detail": "Rwenzori Mountains National Park is a UNESCO World Heritage site. Its highest peak, Margherita Peak, is 5,109 meters high."
+        }
+      }
+    ]
   }
 }
