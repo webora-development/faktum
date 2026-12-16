@@ -4147,5 +4147,37 @@
         }
       }
     ]
+  },
+  "CM": {
+    "added": "2026-12-16",
+    "updated": "2026-12-16",
+    "facts": [
+      {
+        "fact": "1986 setzte der Nyos-See in Kamerun über Nacht eine tödliche Wolke aus Kohlendioxid frei.",
+        "detail": "Das Gas stieg aus dem Kratersee auf und floss in die Täler der Umgebung. Dabei starben rund 1.700 Menschen und Tausende Tiere.",
+        "source": "History.com",
+        "url": "https://www.history.com/this-day-in-history/gas-cloud-kills-cameroon-villagers",
+        "en": {
+          "fact": "In 1986, Lake Nyos in Cameroon released a deadly cloud of carbon dioxide overnight.",
+          "detail": "The gas rose from the crater lake and flowed into the surrounding valleys. Around 1,700 people and thousands of animals died."
+        }
+      }
+    ]
+  },
+  "SI": {
+    "added": "2026-12-16",
+    "updated": "2026-12-16",
+    "facts": [
+      {
+        "fact": "Die Lipizzaner sind nach dem Dorf Lipica in Slowenien benannt – als Fohlen sind sie dunkel.",
+        "detail": "Erzherzog Karl II. gründete das Gestüt Lipica 1580. Die Fohlen kommen dunkel zur Welt und werden erst im Lauf der Jahre grau bis weiß.",
+        "source": "Gestüt Lipica",
+        "url": "https://www.lipica.org/en/?p=8534",
+        "en": {
+          "fact": "The Lipizzaner horses are named after the village of Lipica in Slovenia – as foals they are dark.",
+          "detail": "Archduke Charles II founded the Lipica stud farm in 1580. The foals are born dark and only turn grey to white over the years."
+        }
+      }
+    ]
   }
 }
