@@ -846,8 +846,19 @@
           "fact": "Wombats poop in cubes.",
           "detail": "In the last stretch of the intestine the feces dry out, and walls of varying elasticity press them into cubes. They are just under an inch across."
         }
+      },
+      {
+        "fact": "Der Dingozaun in Australien ist rund 5.600 Kilometer lang.",
+        "detail": "Er soll Dingos von den Schafweiden im Südosten fernhalten. Der Zaun reicht von Queensland bis nach South Australia.",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dingo_Fence",
+        "en": {
+          "fact": "Australia's Dingo Fence is around 5,600 kilometres long.",
+          "detail": "It is meant to keep dingoes away from the sheep pastures in the southeast. The fence runs from Queensland to South Australia."
+        }
       }
-    ]
+    ],
+    "updated": "2026-12-17"
   },
   "EC": {
     "added": "basis",
@@ -1116,8 +1127,19 @@
           "fact": "UNESCO calls the Kumbh Mela the largest peaceful gathering of pilgrims on Earth.",
           "detail": "It rotates every four years among four places: Allahabad, Haridwar, Ujjain and Nasik. UNESCO added it to the Intangible Cultural Heritage list in 2017."
         }
+      },
+      {
+        "fact": "Schach stammt vermutlich aus Indien – aus dem Spiel Chaturanga.",
+        "detail": "Die früheste klare Erwähnung stammt aus dem Gupta-Reich im sechsten Jahrhundert. Der Name steht für die vier Heeresteile Fußvolk, Reiter, Elefanten und Streitwagen.",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Chaturanga",
+        "en": {
+          "fact": "Chess probably comes from India – from a game called chaturanga.",
+          "detail": "The earliest clear reference comes from the Gupta Empire in the sixth century. The name stands for the four parts of an army: infantry, cavalry, elephants and chariots."
+        }
       }
-    ]
+    ],
+    "updated": "2026-12-17"
   },
   "BY": {
     "added": "basis",
