@@ -4201,5 +4201,37 @@
         }
       }
     ]
+  },
+  "QA": {
+    "added": "2026-12-18",
+    "updated": "2026-12-18",
+    "facts": [
+      {
+        "fact": "Bevor das Öl kam, lebte Katar vom Perlentauchen.",
+        "detail": "Perlen waren Katars erstes großes Exportgut, die Taucher arbeiteten ohne Atemgerät. Zuchtperlen setzten dem Geschäft zu, und Anfang der 1940er-Jahre löste das Öl die Perlenfischerei ab.",
+        "source": "Visit Qatar",
+        "url": "https://visitqatar.com/intl-en/about-qatar/traditions/pearls",
+        "en": {
+          "fact": "Before oil, Qatar lived off pearl diving.",
+          "detail": "Pearls were Qatar's first major export, and the divers worked without breathing equipment. Cultured pearls hit the trade hard, and in the early 1940s oil replaced pearling."
+        }
+      }
+    ]
+  },
+  "LT": {
+    "added": "2026-12-18",
+    "updated": "2026-12-18",
+    "facts": [
+      {
+        "fact": "Litauen war 1990 die erste Sowjetrepublik, die ihre Unabhängigkeit erklärte.",
+        "detail": "Am 11. März 1990 stimmte der Oberste Sowjet mit 124 zu 0 Stimmen bei 6 Enthaltungen dafür. Die Sowjetregierung antwortete im April 1990 mit einer Wirtschaftsblockade.",
+        "source": "EBSCO Research Starters",
+        "url": "https://www.ebsco.com/research-starters/history/lithuania-declares-independence-soviet-union",
+        "en": {
+          "fact": "In 1990, Lithuania became the first Soviet republic to declare its independence.",
+          "detail": "On 11 March 1990, the Supreme Soviet voted for it by 124 to 0 with 6 abstentions. The Soviet government responded in April 1990 with an economic blockade."
+        }
+      }
+    ]
   }
 }
