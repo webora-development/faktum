@@ -4233,5 +4233,37 @@
         }
       }
     ]
+  },
+  "PY": {
+    "added": "2026-12-19",
+    "updated": "2026-12-19",
+    "facts": [
+      {
+        "fact": "In Paraguay sind Spanisch und Guaraní gleichberechtigte Amtssprachen.",
+        "detail": "Guaraní ist eine indigene Sprache, die auch viele Paraguayer ohne indigene Wurzeln sprechen. Dazu kommt das Mischidiom Jopará aus Guaraní und Spanisch.",
+        "source": "Harvard Review of Latin America (DRCLAS)",
+        "url": "https://revista.drclas.harvard.edu/?p=22179",
+        "en": {
+          "fact": "In Paraguay, Spanish and Guaraní are equal official languages.",
+          "detail": "Guaraní is an indigenous language that many Paraguayans without indigenous roots speak as well. There is also the mixed idiom Jopará, combining Guaraní and Spanish."
+        }
+      }
+    ]
+  },
+  "CI": {
+    "added": "2026-12-19",
+    "updated": "2026-12-19",
+    "facts": [
+      {
+        "fact": "Offizielle Hauptstadt der Elfenbeinküste ist Yamoussoukro, nicht Abidjan.",
+        "detail": "Die Hauptstadt wurde im März 1983 in die Heimatstadt von Präsident Houphouët-Boigny verlegt. Abidjan blieb das wirtschaftliche Zentrum.",
+        "source": "Africanews",
+        "url": "https://www.africanews.com/2023/03/13/ivory-coast-the-city-of-yamoussoukro-in-its-40th-year",
+        "en": {
+          "fact": "The official capital of Côte d'Ivoire is Yamoussoukro, not Abidjan.",
+          "detail": "The capital was moved in March 1983 to the hometown of President Houphouët-Boigny. Abidjan remained the economic center."
+        }
+      }
+    ]
   }
 }
