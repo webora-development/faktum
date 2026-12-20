@@ -4265,5 +4265,37 @@
         }
       }
     ]
+  },
+  "MC": {
+    "added": "2026-12-20",
+    "updated": "2026-12-20",
+    "facts": [
+      {
+        "fact": "Monaco ist nach dem Vatikan der zweitkleinste Staat der Welt.",
+        "detail": "Das Fürstentum liegt an der französischen Riviera und ist nur rund 2 Quadratkilometer groß.",
+        "source": "CIA World Factbook",
+        "url": "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/monaco/",
+        "en": {
+          "fact": "After the Vatican, Monaco is the second-smallest state in the world.",
+          "detail": "The principality lies on the French Riviera and covers only about 2 square kilometers."
+        }
+      }
+    ]
+  },
+  "IQ": {
+    "added": "2026-12-20",
+    "updated": "2026-12-20",
+    "facts": [
+      {
+        "fact": "Die ältesten bekannten Schriftzeichen entstanden im Gebiet des heutigen Irak.",
+        "detail": "Die frühen Tafeln aus Uruk in Mesopotamien sind mehr als 5.000 Jahre alt. Sie hielten meist Rationen wie Getreide, Fisch und Tiere fest.",
+        "source": "Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/en/essays/the-origins-of-writing",
+        "en": {
+          "fact": "The oldest known written signs arose in what is now Iraq.",
+          "detail": "The early tablets from Uruk in Mesopotamia are more than 5,000 years old. They mostly recorded rations such as grain, fish and animals."
+        }
+      }
+    ]
   }
 }
