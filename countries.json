@@ -3683,8 +3683,19 @@
           "fact": "Al-Azhar in Cairo was founded around the year 970 and still teaches today.",
           "detail": "The Fatimids founded it in 970 and had organized it as a place of learning by 988. Today it is a university."
         }
+      },
+      {
+        "fact": "Der Sueskanal ist heute rund 30 Kilometer länger als bei seiner Eröffnung 1869.",
+        "detail": "Bei der Eröffnung war er rund 164 Kilometer lang. Durch Ausbauten sind es heute etwa 193 Kilometer.",
+        "source": "WorldAtlas",
+        "url": "https://www.worldatlas.com/aatlas/infopage/suezcanal.htm",
+        "en": {
+          "fact": "The Suez Canal is about 30 kilometers longer today than when it opened in 1869.",
+          "detail": "When it opened it was about 164 kilometers long. Thanks to enlargements it is now about 193 kilometers."
+        }
       }
-    ]
+    ],
+    "updated": "2026-12-21"
   },
   "CL": {
     "added": "2026-11-30",
@@ -3713,8 +3724,19 @@
           "fact": "In France, large supermarkets are not allowed to throw away edible food.",
           "detail": "Since the 2016 law they must give unsold goods to charities instead of destroying them. It applies to large stores and became a model for other countries."
         }
+      },
+      {
+        "fact": "Die Académie française hat nur 40 Sitze – die Mitglieder bleiben meist ein Leben lang.",
+        "detail": "Die Mitglieder heißen „die Unsterblichen“ und wählen ihre Nachfolger selbst. Gegründet wurde die Akademie 1635 unter Kardinal Richelieu.",
+        "source": "Wikipedia (Académie française)",
+        "url": "https://en.wikipedia.org/wiki/Acad%C3%A9mie_Fran%C3%A7aise",
+        "en": {
+          "fact": "The Académie française has only 40 seats – members usually stay for life.",
+          "detail": "The members are called “the Immortals” and elect their own successors. The academy was founded in 1635 under Cardinal Richelieu."
+        }
       }
-    ]
+    ],
+    "updated": "2026-12-21"
   },
   "CN": {
     "added": "2026-12-01",
