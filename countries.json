@@ -4319,5 +4319,37 @@
         }
       }
     ]
+  },
+  "MZ": {
+    "added": "2026-12-22",
+    "facts": [
+      {
+        "fact": "Auf Mosambiks Flagge sind Buch, Hacke und Gewehr abgebildet.",
+        "detail": "Sie stehen laut Verfassung für Bildung, Produktion und Verteidigung. Das Gewehr wird meist als AK-47 mit aufgepflanztem Bajonett beschrieben.",
+        "source": "Wikipedia (Flag of Mozambique)",
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Mozambique",
+        "en": {
+          "fact": "Mozambique’s flag shows a book, a hoe and a rifle.",
+          "detail": "According to the constitution they stand for education, production and defense. The rifle is usually described as an AK-47 with a fixed bayonet."
+        }
+      }
+    ],
+    "updated": "2026-12-22"
+  },
+  "HN": {
+    "added": "2026-12-22",
+    "facts": [
+      {
+        "fact": "In Copán in Honduras steht die längste Inschrift des Maya-Gebiets.",
+        "detail": "Die Hieroglyphentreppe zieht sich über 63 Stufen und trägt mehr als 1.100 Glyphenblöcke. Die UNESCO nennt sie die längste Inschrift in der Maya-Region.",
+        "source": "UNESCO / Harvard Peabody Museum",
+        "url": "https://whc.unesco.org/en/list/129/",
+        "en": {
+          "fact": "In Copán in Honduras stands the longest inscription of the Maya region.",
+          "detail": "The Hieroglyphic Stairway runs over 63 steps and carries more than 1,100 glyph blocks. UNESCO calls it the longest inscribed text in the Maya region."
+        }
+      }
+    ],
+    "updated": "2026-12-22"
   }
 }
