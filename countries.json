@@ -4351,5 +4351,37 @@
       }
     ],
     "updated": "2026-12-22"
+  },
+  "LI": {
+    "added": "2026-12-23",
+    "updated": "2026-12-23",
+    "facts": [
+      {
+        "fact": "Liechtenstein ist eines von nur zwei Ländern der Welt, die nur von Binnenstaaten umgeben sind.",
+        "detail": "Es grenzt nur an die Schweiz und Österreich, die beide kein Meer haben. Das einzige andere Land mit dieser Eigenschaft ist Usbekistan.",
+        "source": "Wikipedia (Landlocked country)",
+        "url": "https://en.wikipedia.org/wiki/Landlocked_country",
+        "en": {
+          "fact": "Liechtenstein is one of only two countries in the world surrounded entirely by landlocked countries.",
+          "detail": "It borders only Switzerland and Austria, neither of which has a coast. The only other country like this is Uzbekistan."
+        }
+      }
+    ]
+  },
+  "LS": {
+    "added": "2026-12-23",
+    "updated": "2026-12-23",
+    "facts": [
+      {
+        "fact": "Lesotho liegt als einziges Land komplett über 1.000 Metern Höhe.",
+        "detail": "Selbst der tiefste Punkt, wo der Makhaleng in den Senqu mündet, liegt auf rund 1.400 Metern. Das ist der höchstgelegene tiefste Punkt aller Länder der Welt.",
+        "source": "Wikipedia (Geography of Lesotho)",
+        "url": "https://en.wikipedia.org/wiki/Geography_of_Lesotho",
+        "en": {
+          "fact": "Lesotho is the only country that lies entirely above 1,000 meters.",
+          "detail": "Even its lowest point, where the Makhaleng meets the Senqu, is at about 1,400 meters. That is the highest lowest point of any country in the world."
+        }
+      }
+    ]
   }
 }
