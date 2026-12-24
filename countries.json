@@ -4383,5 +4383,37 @@
         }
       }
     ]
+  },
+  "HT": {
+    "added": "2026-12-24",
+    "updated": "2026-12-24",
+    "facts": [
+      {
+        "fact": "Haitis Citadelle Laferrière ist seit 1982 UNESCO-Welterbe.",
+        "detail": "Die Bergfestung bei Milot entstand nach der Unabhängigkeit Haitis, die am 1. Januar 1804 ausgerufen wurde. Sie gehört zum Nationalen Historischen Park mit Schloss Sans-Souci und den Ramiers.",
+        "source": "UNESCO-Welterbezentrum",
+        "url": "https://whc.unesco.org/en/list/180",
+        "en": {
+          "fact": "Haiti's Citadelle Laferrière has been a UNESCO World Heritage Site since 1982.",
+          "detail": "The mountain fortress near Milot was built after Haiti's independence, which was declared on 1 January 1804. It is part of the National History Park with Sans-Souci Palace and the Ramiers."
+        }
+      }
+    ]
+  },
+  "LY": {
+    "added": "2026-12-24",
+    "updated": "2026-12-24",
+    "facts": [
+      {
+        "fact": "Der römische Kaiser Septimius Severus wurde im heutigen Libyen geboren.",
+        "detail": "Er stammte aus Leptis Magna und ließ seine Heimatstadt als Kaiser prächtig ausbauen. Die Ruinen gehören seit 1982 zum UNESCO-Welterbe.",
+        "source": "UNESCO-Welterbezentrum",
+        "url": "https://whc.unesco.org/en/list/183",
+        "en": {
+          "fact": "The Roman emperor Septimius Severus was born in what is now Libya.",
+          "detail": "He came from Leptis Magna and, as emperor, had his home town lavishly expanded. The ruins have been a UNESCO World Heritage Site since 1982."
+        }
+      }
+    ]
   }
 }
