@@ -4415,5 +4415,35 @@
         }
       }
     ]
+  },
+  "TT": {
+    "added": "2026-12-25",
+    "facts": [
+      {
+        "fact": "Die Steelpan wurde in Trinidad und Tobago entwickelt – in den 1930er und 1940er Jahren.",
+        "detail": "Vorläufer waren Karnevalsgruppen, die mit Bambusrohren Rhythmus machten und „Tamboo Bamboo“ hießen. Daraus entstand das Instrument, das heute weltweit gespielt wird.",
+        "source": "Wikipedia (Steelpan)",
+        "url": "https://en.wikipedia.org/wiki/Steelpan",
+        "en": {
+          "fact": "The steelpan was developed in Trinidad and Tobago – in the 1930s and 1940s.",
+          "detail": "Its forerunners were carnival groups that made rhythm with bamboo tubes and were called \"tamboo bamboo\". From this grew the instrument that is played around the world today."
+        }
+      }
+    ]
+  },
+  "BH": {
+    "added": "2026-12-25",
+    "facts": [
+      {
+        "fact": "In Bahrain liegen rund 11.800 Grabhügel aus der Dilmun-Zeit.",
+        "detail": "Die UNESCO zählt 21 Stätten im Westen der Hauptinsel mit zusammen etwa 11.774 Hügeln. Sie wurden 2019 ins Welterbe aufgenommen.",
+        "source": "UNESCO Welterbezentrum",
+        "url": "https://whc.unesco.org/en/list/1542",
+        "en": {
+          "fact": "Bahrain holds around 11,800 burial mounds from the Dilmun period.",
+          "detail": "UNESCO counts 21 sites in the west of the main island with about 11,774 mounds in total. They were added to the World Heritage List in 2019."
+        }
+      }
+    ]
   }
 }
