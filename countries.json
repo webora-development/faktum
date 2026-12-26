@@ -4445,5 +4445,37 @@
         }
       }
     ]
+  },
+  "IL": {
+    "added": "2026-12-26",
+    "updated": "2026-12-26",
+    "facts": [
+      {
+        "fact": "Aus einem 2.000 Jahre alten Samen wuchs in Israel wieder eine Dattelpalme.",
+        "detail": "Der Samen stammt aus Ausgrabungen in Masada und lag Jahrzehnte lang in einer Schublade. 2005 pflanzte ihn ein Forschungsteam ein, und er keimte.",
+        "source": "National Geographic",
+        "url": "https://www.nationalgeographic.com/news/2005/11/051122-old-plant-seed-food/",
+        "en": {
+          "fact": "A 2,000-year-old seed grew into a date palm again in Israel.",
+          "detail": "The seed comes from excavations at Masada and spent decades in a drawer. A research team planted it in 2005, and it sprouted."
+        }
+      }
+    ]
+  },
+  "BB": {
+    "added": "2026-12-26",
+    "updated": "2026-12-26",
+    "facts": [
+      {
+        "fact": "Barbados ist keine Vulkaninsel, sondern größtenteils von Korallenkalk bedeckt.",
+        "detail": "Anders als viele Nachbarinseln der Kleinen Antillen entstand Barbados nicht durch Vulkane. Die Insel liegt rund 150 Kilometer östlich des Vulkanbogens und hebt sich langsam.",
+        "source": "Wikipedia (Geology of Barbados)",
+        "url": "https://en.wikipedia.org/wiki/Geology_of_Barbados",
+        "en": {
+          "fact": "Barbados is not a volcanic island but is mostly covered by coral limestone.",
+          "detail": "Unlike many of its neighbors in the Lesser Antilles, Barbados did not form from volcanoes. The island lies about 150 kilometers east of the volcanic arc and is slowly rising."
+        }
+      }
+    ]
   }
 }
