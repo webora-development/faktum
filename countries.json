@@ -4477,5 +4477,37 @@
         }
       }
     ]
+  },
+  "RW": {
+    "added": "2026-12-27",
+    "updated": "2026-12-27",
+    "facts": [
+      {
+        "fact": "Ruanda verbietet Plastiktüten seit 2008 – Herstellung, Einfuhr, Gebrauch und Verkauf.",
+        "detail": "Grundlage war das Gesetz Nr. 57/2008 vom 10. September 2008. Ein neues Gesetz von 2019 löste es ab und weitete das Verbot auf weitere Einwegartikel aus Plastik aus.",
+        "source": "Africa Check",
+        "url": "https://africacheck.org/fact-checks/meta-programme-fact-checks/yes-plastic-bags-illegal-rwanda-punishment-includes-jail",
+        "en": {
+          "fact": "Rwanda has banned plastic bags since 2008 – making, importing, using and selling them.",
+          "detail": "The basis was Law No. 57/2008 of 10 September 2008. A new law in 2019 replaced it and extended the ban to other single-use plastic items."
+        }
+      }
+    ]
+  },
+  "SV": {
+    "added": "2026-12-27",
+    "updated": "2026-12-27",
+    "facts": [
+      {
+        "fact": "In El Salvador ist seit dem 1. Januar 2001 der US-Dollar gesetzliches Zahlungsmittel.",
+        "detail": "Das Gesetz zur Währungsintegration legte den Kurs des Colón auf 8,75 pro Dollar fest. Der Colón blieb zunächst noch neben dem Dollar im Umlauf.",
+        "source": "IMF",
+        "url": "https://www.imf.org/es/Blogs/Articles/2011/09/14/1130",
+        "en": {
+          "fact": "In El Salvador the US dollar has been legal tender since 1 January 2001.",
+          "detail": "The Monetary Integration Law fixed the colón at 8.75 per dollar. At first the colón stayed in circulation alongside the dollar."
+        }
+      }
+    ]
   }
 }
