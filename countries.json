@@ -4509,5 +4509,35 @@
         }
       }
     ]
+  },
+  "TW": {
+    "added": "2026-12-28",
+    "facts": [
+      {
+        "fact": "In Taiwan kündigt Beethovens „Für Elise“ die Müllabfuhr an.",
+        "detail": "Die Müllwagen spielen entweder „Für Elise“ oder „Gebet einer Jungfrau“, damit die Leute ihren Abfall rausbringen. Hinter den Müllwagen fahren Recyclingwagen, bei denen man Wertstoffe sortiert abgibt.",
+        "source": "Classic FM",
+        "url": "https://classicfm.com/composers/beethoven/fur-elise-calls-taiwanese-trash",
+        "en": {
+          "fact": "In Taiwan, Beethoven's “Für Elise” announces the garbage collection.",
+          "detail": "The garbage trucks play either “Für Elise” or “A Maiden's Prayer” so people bring out their trash. Recycling trucks follow behind, where residents hand over sorted recyclables."
+        }
+      }
+    ]
+  },
+  "BJ": {
+    "added": "2026-12-28",
+    "facts": [
+      {
+        "fact": "In Benin steht mit Ganvié ein ganzes Dorf auf Pfählen mitten im Nokoué-See.",
+        "detail": "Die Tofinu zogen auf den See, um vor Sklavenjägern sicher zu sein, denn die Angreifer mieden das heilige Gewässer. Der Name bedeutet in etwa „wir haben überlebt“.",
+        "source": "Euronews",
+        "url": "https://www.euronews.com/2022/04/30/venice-of-africa-this-village-in-the-middle-of-a-lake-has-a-unique-story-to-tell",
+        "en": {
+          "fact": "In Benin, the whole village of Ganvié stands on stilts in the middle of Lake Nokoué.",
+          "detail": "The Tofinu moved onto the lake to be safe from slave raiders, because the attackers avoided the sacred waters. The name roughly means “we survived”."
+        }
+      }
+    ]
   }
 }
