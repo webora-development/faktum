@@ -4539,5 +4539,35 @@
         }
       }
     ]
+  },
+  "LB": {
+    "added": "2026-12-29",
+    "facts": [
+      {
+        "fact": "Byblos im Libanon ist seit der Jungsteinzeit durchgehend bewohnt.",
+        "detail": "Die UNESCO sieht in der Hafenstadt einen herausragenden Zeugen für die Anfänge der phönizischen Kultur. Sie steht seit 1984 auf der Welterbeliste.",
+        "source": "UNESCO-Welterbe",
+        "url": "https://whc.unesco.org/en/list/295",
+        "en": {
+          "fact": "Byblos in Lebanon has been continuously inhabited since Neolithic times.",
+          "detail": "UNESCO sees the port town as outstanding evidence of the beginnings of Phoenician civilization. It has been on the World Heritage List since 1984."
+        }
+      }
+    ]
+  },
+  "GY": {
+    "added": "2026-12-29",
+    "facts": [
+      {
+        "fact": "Die Kaieteur-Fälle in Guyana stürzen rund 226 Meter in einem einzigen Sprung in die Tiefe.",
+        "detail": "Mit den Stufen darunter kommt das Wasser auf etwa 251 Meter Fallhöhe. Im Schnitt fließen dort rund 663 Kubikmeter pro Sekunde.",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kaieteur_Falls",
+        "en": {
+          "fact": "Kaieteur Falls in Guyana plunge about 226 meters in a single drop.",
+          "detail": "Including the steps below, the water falls about 251 meters in total. On average, around 663 cubic meters flow over them per second."
+        }
+      }
+    ]
   }
 }
