@@ -4569,5 +4569,35 @@
         }
       }
     ]
+  },
+  "MM": {
+    "added": "2026-12-30",
+    "facts": [
+      {
+        "fact": "Am Inle-See in Myanmar rudern Fischer mit dem Bein.",
+        "detail": "Die Fischer der Intha stehen auf einem Bein am Heck und schlingen das andere um das Ruder. So haben sie beide Hände für das Netz frei, und diese Rudertechnik üben nur Männer aus.",
+        "source": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Inle_Lake",
+        "en": {
+          "fact": "On Inle Lake in Myanmar, fishermen row with their legs.",
+          "detail": "The Intha fishermen stand on one leg at the stern and wrap the other around the oar. That leaves both hands free for the net, and only men use this rowing technique."
+        }
+      }
+    ]
+  },
+  "LR": {
+    "added": "2026-12-30",
+    "facts": [
+      {
+        "fact": "Liberias Flagge hat elf Streifen – für die Männer, die die Unabhängigkeitserklärung unterzeichneten.",
+        "detail": "Die Unabhängigkeit wurde am 26. Juli 1847 erklärt. Oben links steht ein weißer Stern auf blauem Feld.",
+        "source": "CIA World Factbook",
+        "url": "https://www.cia.gov/the-world-factbook/countries/liberia/flag",
+        "en": {
+          "fact": "Liberia's flag has eleven stripes – for the men who signed the Declaration of Independence.",
+          "detail": "Independence was declared on 26 July 1847. In the upper left corner is a white star on a blue square."
+        }
+      }
+    ]
   }
 }
