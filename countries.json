@@ -4599,5 +4599,37 @@
         }
       }
     ]
+  },
+  "TM": {
+    "added": "2026-12-31",
+    "updated": "2026-12-31",
+    "facts": [
+      {
+        "fact": "Auf Turkmenistans Flagge sind fünf Teppichmuster abgebildet.",
+        "detail": "Die sogenannten Guls stehen in einem senkrechten roten Streifen. Die Flagge wurde 1992 eingeführt, die gekreuzten Olivenzweige kamen 1997 dazu.",
+        "source": "Wikipedia (Flag of Turkmenistan)",
+        "url": "https://en.wikipedia.org/wiki/Flag_of_Turkmenistan",
+        "en": {
+          "fact": "Turkmenistan’s flag shows five carpet patterns.",
+          "detail": "The so-called guls sit in a vertical red stripe. The flag was introduced in 1992, and the crossed olive branches were added in 1997."
+        }
+      }
+    ]
+  },
+  "TO": {
+    "added": "2026-12-31",
+    "updated": "2026-12-31",
+    "facts": [
+      {
+        "fact": "Der Vulkan Hunga löste 2022 das stärkste je gemessene Blitzgewitter aus – bis zu 2.615 Blitze pro Minute.",
+        "detail": "Auf dem Höhepunkt, der knapp fünf Minuten dauerte, zählte man 2.615 Blitze pro Minute. Der alte Rekord lag bei 993 Blitzen pro Minute, gemessen 1999 bei einem Gewitter über dem Süden der USA.",
+        "source": "AGU (American Geophysical Union)",
+        "url": "https://news.agu.org/press-release/tongas-hunga-eruption-produced-the-most-intense-lightning-ever-recorded",
+        "en": {
+          "fact": "In 2022 the Hunga volcano set off the most intense lightning storm ever recorded – up to 2,615 flashes per minute.",
+          "detail": "At its peak, which lasted almost five minutes, 2,615 flashes per minute were counted. The old record was 993 flashes per minute, measured in a 1999 thunderstorm over the southern United States."
+        }
+      }
+    ]
   }
 }
