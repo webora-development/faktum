@@ -4631,5 +4631,37 @@
         }
       }
     ]
+  },
+  "SO": {
+    "added": "2027-01-01",
+    "updated": "2027-01-01",
+    "facts": [
+      {
+        "fact": "Somalia hat die längste Küste auf dem afrikanischen Festland.",
+        "detail": "Je nach Quelle misst sie zwischen gut 3.000 und rund 3.300 Kilometern. Nur die Inselküste Madagaskars ist in Afrika noch länger.",
+        "source": "Wikipedia (Somalia)",
+        "url": "https://en.wikipedia.org/wiki/Somalia",
+        "en": {
+          "fact": "Somalia has the longest coastline on mainland Africa.",
+          "detail": "Depending on the source it measures between just over 3,000 and about 3,300 kilometers. Only the coastline of the island of Madagascar is longer in Africa."
+        }
+      }
+    ]
+  },
+  "SB": {
+    "added": "2027-01-01",
+    "updated": "2027-01-01",
+    "facts": [
+      {
+        "fact": "Auf den Salomonen werden rund 70 einheimische Sprachen gesprochen.",
+        "detail": "So zählt es Ethnologue. Englisch ist Amtssprache, als Verkehrssprache dient das Salomonen-Pijin.",
+        "source": "Ethnologue",
+        "url": "https://www.ethnologue.com/country/SB",
+        "en": {
+          "fact": "Around 70 indigenous languages are spoken in the Solomon Islands.",
+          "detail": "That is the count given by Ethnologue. English is the official language, and Solomons Pijin serves as the common language."
+        }
+      }
+    ]
   }
 }
