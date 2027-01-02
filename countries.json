@@ -41,8 +41,19 @@
           "fact": "Canada has the longest coastline of any country on Earth.",
           "detail": "Depending on how you count, it's about 200,000 to 243,000 kilometres along three oceans – enough to circle the equator roughly five times. Most of it belongs to the tens of thousands of islands in the Arctic north."
         }
+      },
+      {
+        "fact": "Über der Hudson Bay in Kanada fehlt ein Stück Schwerkraft.",
+        "detail": "Der Eisschild der letzten Eiszeit drückte die Erdkruste dort nieder, und sie hebt sich bis heute. Das erklärt aber nur einen Teil der Schwerkraft-Delle, die Satelliten messen.",
+        "source": "HowStuffWorks",
+        "url": "https://science.howstuffworks.com/environmental/earth/geophysics/missing-gravity.htm",
+        "en": {
+          "fact": "Over Canada’s Hudson Bay, a bit of gravity is missing.",
+          "detail": "The ice sheet of the last ice age pressed the crust down there, and it is still rising today. But that explains only part of the gravity dip that satellites measure."
+        }
       }
-    ]
+    ],
+    "updated": "2027-01-02"
   },
   "BT": {
     "added": "2026-11-28",
@@ -81,8 +92,19 @@
           "fact": "Bolivia has two capitals.",
           "detail": "According to the constitution, Sucre is the capital and home to the Supreme Court. But the government and parliament have sat in La Paz since the civil war of 1898/99."
         }
+      },
+      {
+        "fact": "Bolivien hat 37 Amtssprachen: Spanisch und 36 indigene Sprachen.",
+        "detail": "Die Verfassung von 2009 erklärt alle indigenen Sprachen des Landes zu Amtssprachen und zählt sie einzeln auf. Jede Region muss neben Spanisch mindestens eine davon als Amtssprache nutzen.",
+        "source": "Constitute Project (Verfassung Boliviens 2009)",
+        "url": "https://www.constituteproject.org/constitution/Bolivia_2009?lang=en",
+        "en": {
+          "fact": "Bolivia has 37 official languages: Spanish and 36 indigenous languages.",
+          "detail": "The 2009 constitution makes all indigenous languages of the country official and lists them one by one. Besides Spanish, every region must use at least one of them as an official language."
+        }
       }
-    ]
+    ],
+    "updated": "2027-01-02"
   },
   "NZ": {
     "added": "2026-11-29",
